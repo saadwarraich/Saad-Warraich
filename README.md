@@ -1,12 +1,13 @@
 # Sidewalk Sums
 
-Math and English games for children from age 2 to Grade 7, drawn like chalk on a playground.
+Math, Physics and Economics games for children from age 2 to Grade 7, drawn like chalk on a playground.
 
 - Seven games for school-age players: counting, adding, taking away, making a number, hopping on a number line, finding the missing number, and story sums. Levels run from numbers to 5 with pictures up to adding and taking away within 100.
 - Five first games for toddlers: tap to count, how many, which has more, shapes, and big and small.
 - Seven number games for older players, from Grade 3 work to Grade 7 work: adding and subtracting (big numbers, decimals, numbers below zero), times, dividing, fractions and percents, number sense, equations, and word problems. A player in Grade 3 or above gets these by themselves.
-- Five English games for school-age players: letters, first and last sounds, reading words, spelling, and sentences. Two for toddlers: first words and matching letters. The English games reach Grade 2 work.
-- A switch on the home screen chooses Math or English.
+- Three Physics games (Forces & Motion, Energy, Matter) and three Economics games (Choices, Money, Markets) for players from Kindergarten up. Each has four levels, and a level covers two school years: Kindergarten and Grade 1 (mostly picture questions), Grades 2 and 3, Grades 4 and 5, Grades 6 and 7. Some questions are written, and the sums (speed, force, density, change, budgets, interest, percents) are made fresh each time.
+- Five English games for school-age players: letters, first and last sounds, reading words, spelling, and sentences. Two for toddlers: first words and matching letters. The English games reach Grade 2 work. They are hidden unless a grown-up switches them on in the grown-up's corner.
+- Tabs on the home screen choose the subject.
 - Each player has a grade. Every game starts at the level for that grade, aims one school year ahead of it, and moves up or down with how the player is doing.
 - A different lesson every day: two games lead the day's mix, and the pair changes the next day. Questions asked today or the day before do not come back while new ones are left.
 - A little harder after each good day: one more question from the next level, marked Challenge, up to three in a round. A very good day moves the game up a level, and two hard days move it down.

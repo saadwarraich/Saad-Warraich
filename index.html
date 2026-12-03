@@ -275,6 +275,8 @@ button:disabled{cursor:default}
 .answers.rows{grid-template-columns:1fr}
 .answers.rows .ans.ans:not(.card){height:auto;min-height:62px;padding:10px 16px;font-size:min(22px,5.6vw);line-height:1.3;letter-spacing:0;text-align:left}
 .subj{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.subj.n3{grid-template-columns:repeat(3,1fr);gap:6px}
+.subj.n3 .tab{font-size:15px;padding:6px 2px;min-height:48px}
 .tab{appearance:none;display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:6px 10px;border:3px solid var(--seam);border-radius:14px;background:transparent;color:var(--chalk);font-weight:700;font-size:18px;line-height:1.2}
 .tab .tk{font-family:var(--display);font-size:20px;color:var(--dim);white-space:nowrap}
 .tab.on{background:var(--chalk);border-color:var(--chalk);color:var(--ink)}
@@ -379,6 +381,7 @@ button:disabled{cursor:default}
   .answers.rows .ans.ans:not(.card){min-height:84px;font-size:29px}
   .tab{min-height:60px;font-size:22px}
   .tab .tk{font-size:25px}
+  .subj.n3 .tab{font-size:21px;min-height:60px}
   .subh{font-size:26px}
   .lessonNote{font-size:18px}
   .play.stretch .prompt::before{font-size:18px}
@@ -428,9 +431,7 @@ button:disabled{cursor:default}
         <div class="hops" id="hops" role="img" aria-label="Rounds played today"></div>
         <p class="todayNote" id="todayNote"></p>
       </div>
-      <div class="subj" id="subj" role="group" aria-label="Math or English">
-        <button type="button" class="tab" data-subj="math"><span class="tk">1 2 3</span>Math</button>
-        <button type="button" class="tab" data-subj="eng"><span class="tk">A B C</span>English</button>
+      <div class="subj" id="subj" role="group" aria-label="Subjects">
       </div>
       <button id="mixBtn" class="big" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>
@@ -588,6 +589,18 @@ const UPPER = [
   {id:'ufind', n:6, name:'Equations', sub:'Find the missing number', col:'sky'},
   {id:'uword', n:7, name:'Word Problems', sub:'Read, think, solve', col:'rose'}
 ];
+// Physics and Economics: three games each, from Kindergarten up. One level covers two school years.
+const PHYS = [
+  {id:'fforce', n:1, name:'Forces & Motion', sub:'Push, pull, speed', col:'sun'},
+  {id:'fenergy', n:2, name:'Energy', sub:'Heat, light, sound', col:'sky'},
+  {id:'fmatter', n:3, name:'Matter', sub:'What things are made of', col:'rose'}
+];
+const ECON = [
+  {id:'cchoice', n:1, name:'Choices', sub:'Needs, wants, trade-offs', col:'mint'},
+  {id:'cmoney', n:2, name:'Money', sub:'Earn, save, spend', col:'sun'},
+  {id:'cmarket', n:3, name:'Markets', sub:'Buy, sell, prices', col:'sky'}
+];
+const BAND_WORK = ['Kindergarten and Grade 1 work', 'Grades 2 and 3 work', 'Grades 4 and 5 work', 'Grades 6 and 7 work'];
 // Each English level belongs to a school year (g), the same way the number levels do.
 const EL = {
   eabc:{g:[0, 0, 0, 1], label:['big and small letters, the easy ones', 'big and small letters, all of them', 'which letter comes next', 'the missing letter']},
@@ -601,9 +614,16 @@ const EL = {
   ufrac:{g:[3, 4, 5, 6, 7], label:['comparing fractions, equal fractions', 'same bottom number, a fraction of a number', 'different bottom numbers', 'multiplying and dividing fractions, percents', 'proportions and percent change']},
   usense:{g:[3, 4, 5, 6, 7], label:['rounding to 10 and 100', 'place value, rounding to 1,000', 'order of operations', 'powers, common factors and multiples', 'order of operations with negatives']},
   ufind:{g:[3, 4, 5, 6, 7], label:['the missing number in a fact', 'two steps', 'brackets and number patterns', 'one-step equations with x', 'two-step equations, negative numbers']},
-  uword:{g:[3, 4, 5, 6, 7], label:['one step: times or divide', 'two steps', 'money and decimals', 'percents and rates', 'proportions and percent change']}
+  uword:{g:[3, 4, 5, 6, 7], label:['one step: times or divide', 'two steps', 'money and decimals', 'percents and rates', 'proportions and percent change']},
+  // band: each level covers two school years, and g is the first of the two
+  fforce:{band:true, g:[0, 2, 4, 6], label:['heavy and light, fast and slow, push and pull', 'gravity, friction, magnets', 'balanced forces, speed, simple machines', 'Newton’s laws, force, work']},
+  fenergy:{band:true, g:[0, 2, 4, 6], label:['hot and cold, light and sound', 'light, shadows, sound, heat', 'forms of energy, circuits, waves', 'heat transfer, kinetic and potential energy, circuits']},
+  fmatter:{band:true, g:[0, 2, 4, 6], label:['what things are like', 'solids, liquids, gases', 'particles, mixtures, changes', 'atoms, density, reactions']},
+  cchoice:{band:true, g:[0, 2, 4, 6], label:['needs and wants', 'scarcity and choosing', 'opportunity cost, incentives, resources', 'thinking at the margin, kinds of economy']},
+  cmoney:{band:true, g:[0, 2, 4, 6], label:['coins, earning, saving', 'prices, change, saving up', 'budgets, profit, interest', 'percents, inflation, investing']},
+  cmarket:{band:true, g:[0, 2, 4, 6], label:['jobs, shops, buying', 'goods, services, trade', 'supply and demand, competition', 'market prices, government, the whole economy']}
 };
-BIG.concat(LITTLE, ENG, LITTLE_E, UPPER).forEach(G => { BYID[G.id] = G; });
+BIG.concat(LITTLE, ENG, LITTLE_E, UPPER, PHYS, ECON).forEach(G => { BYID[G.id] = G; });
 // Every level belongs to a school year (g): 0 Kindergarten, 1 Grade 1, 2 Grade 2. Below zero: -1 Pre-K, -2 age 3, -3 age 2.
 const LEVELS = [null,
   {max:5, pics:true, g:0, label:'to 5, with pictures'},
@@ -635,6 +655,7 @@ function startOf(id, grade){
   if (isLittle(id)) return grade >= -1 ? 2 : 1;
   if (!EL[id]) return grade >= 3 ? 5 : grade === 2 ? 4 : grade === 1 ? 2 : 1;
   const g = EL[id].g;
+  if (EL[id].band){ let lv = 1; g.forEach((x, i) => { if (x <= grade) lv = i + 1; }); return lv; } // the level that holds the grade
   for (let i = 0; i < g.length; i++) if (g[i] >= grade) return i + 1;
   return g.length;
 }
@@ -642,6 +663,7 @@ function startOf(id, grade){
 function goalLevel(id, stage){ let lv = 1; for (let i = 1; i <= maxLevel(id); i++) if (levelGrade(id, i) <= stage) lv = i; return lv; }
 const gradeName = s => (s <= -3 ? 'age 2' : s === -2 ? 'age 3' : s === -1 ? 'Pre-K' : s === 0 ? 'Kindergarten' : 'Grade ' + s);
 const workName = s => (s <= -3 ? 'age 2 games' : s === -2 ? 'age 3 games' : gradeName(s) + ' work');
+const levelWork = (id, lv) => (EL[id] && EL[id].band ? BAND_WORK[lv - 1] : workName(levelGrade(id, lv)));
 const schoolYearOf = (y, m) => (m >= 9 ? y : y - 1); // a school year starts in September
 const schoolYear = () => { const d = new Date(); return schoolYearOf(d.getFullYear(), d.getMonth() + 1); };
 const GOAL = 3; // rounds a day, about 10 minutes
@@ -1510,6 +1532,489 @@ const gen = {
   }
 };
 
+/* ---------- physics and economics ---------- */
+// Six games, each with four levels: Kindergarten and Grade 1, Grades 2 and 3, Grades 4 and 5, Grades 6 and 7.
+// A question is one line: 'question|right|wrong|wrong|wrong'. A leading @ means the choices are pictures (names from SPIC).
+const SPIC = {
+  elephant:'🐘', mouse:'🐭', bird:'🐦', cat:'🐱', leaf:'🍃', car:'🚗', horse:'🐴', bed:'🛏️', rocket:'🚀', snail:'🐌', turtle:'🐢', bike:'🚲', plane:'✈️', train:'🚆',
+  ball:'⚽', box:'📦', book:'📖', cart:'🛒', tree:'🌳', house:'🏠', moon:'🌙', apple:'🍎', balloon:'🎈', cloud:'☁️', key:'🔑', truck:'🚚', boat:'⛵', fish:'🐟', dog:'🐶',
+  egg:'🥚', cake:'🎂', fire:'🔥', ice:'🧊', snowman:'⛄', icecream:'🍦', sun:'☀️', candle:'🕯️', lamp:'💡', drum:'🥁', sock:'🧦', lion:'🦁', guitar:'🎸', robot:'🤖',
+  ear:'👂', nose:'👃', eye:'👁️', hand:'✋', bell:'🔔', bread:'🍞', coat:'🧥', umbrella:'☂️', spoon:'🥄', shoe:'👟', ring:'💍', duck:'🦆', teddy:'🧸', brick:'🧱',
+  water:'💧', milk:'🥛', glasses:'👓', door:'🚪', honey:'🍯', game:'🎮', crown:'👑', candy:'🍬', cookie:'🍪', money:'💵', bank:'🏦', shell:'🐚', corn:'🌽',
+  doctor:'👩‍⚕️', farmer:'👨‍🌾', cook:'👩‍🍳', pilot:'👨‍✈️', teacher:'👩‍🏫', firefighter:'👨‍🚒', builder:'👷', shop:'🏪', hospital:'🏥', school:'🏫'
+};
+const BANK = {
+fforce:[
+ [ "@Which one is the heaviest?|elephant|mouse|bird|cat",
+  "@Which one is the lightest?|leaf|car|horse|bed",
+  "@Which one is the fastest?|rocket|snail|turtle|bike",
+  "@Which one is the slowest?|snail|plane|train|horse",
+  "@Which one rolls when you push it?|ball|box|book|bed",
+  "@Which one do you push around a store?|cart|tree|house|moon",
+  "@Which one falls to the ground from a tree?|apple|cloud|moon|bird",
+  "@Which one floats up into the sky?|balloon|ball|apple|key",
+  "@Which one is the hardest to push?|truck|ball|box|bike",
+  "@Which one moves on wheels?|bike|boat|fish|horse",
+  "@Which one flies through the air?|plane|car|train|boat",
+  "@Which one moves on water?|boat|car|bike|train",
+  "@Which one does not move by itself?|house|dog|bird|fish",
+  "@Which one can pull a cart?|horse|cat|bird|fish",
+  "@Which one bounces?|ball|egg|book|cake",
+  "@Which one do you throw and catch?|ball|bed|house|tree" ],
+ [ "What is a push or a pull called?|a force|a speed|a weight|a sound",
+  "What force pulls a dropped ball down to the ground?|gravity|magnetism|friction|wind",
+  "What force slows a box sliding across the floor?|friction|gravity|magnetism|light",
+  "Which floor rubs the most against a sliding box?|rough carpet|smooth ice|wet tile|polished wood",
+  "Which of these will a magnet pull?|an iron nail|a wooden stick|a glass cup|a rubber band",
+  "Two magnets have their north ends close together. What do they do?|push apart|stick together|nothing at all|get hot",
+  "A magnet’s north end comes near another magnet’s south end. What do they do?|pull together|push apart|nothing at all|spin away",
+  "You push a toy car harder. What happens?|it goes faster|it goes slower|it stops|it gets heavier",
+  "A ball is rolling. What can stop it?|a push against it|a brighter light|a louder sound|a warmer day",
+  "Which is the easiest to push?|an empty cart|a cart full of bricks|a cart full of water|a cart full of sand",
+  "Both sides of a seesaw weigh the same. What does it do?|it balances|it tips left|it tips right|it spins",
+  "Which way does gravity pull things?|down|up|sideways|around",
+  "The same push is given each time. Where does a puck slide the farthest?|on ice|on grass|on sand|on carpet",
+  "What pushes a kite up into the sky?|the wind|the string|the Sun|the grass",
+  "What do we call how fast something moves?|speed|weight|force|size",
+  "You pull a wagon by its handle. Which way does it move?|toward you|away from you|straight up|it stays still",
+  "Which is the heaviest?|a bowling ball|a balloon|a feather|a leaf",
+  "You throw a ball straight up. What happens next?|it comes back down|it keeps going up|it stops in the air|it floats away" ],
+ [ "What do we call forces that cancel each other out?|balanced forces|unbalanced forces|strong forces|moving forces",
+  "What kind of force changes how an object moves?|an unbalanced force|a balanced force|no force at all|a silent force",
+  "Two teams pull a rope with equal force. What happens to the rope?|it stays still|it moves left|it moves right|it speeds up",
+  "What is speed?|distance divided by time|time divided by distance|distance times time|weight times time",
+  "Which force slows things moving through the air?|air resistance|magnetism|electricity|sunlight",
+  "Why does a parachute fall slowly?|air pushes up on it|gravity turns off|it has no weight|the wind stops",
+  "Gravity pulls objects toward what?|the center of the Earth|the North Pole|the clouds|the nearest wall",
+  "You push a heavy cart and a light cart equally hard. Which speeds up more?|the light cart|the heavy cart|both the same|neither moves",
+  "Which simple machine is a ramp?|an inclined plane|a lever|a pulley|a wheel and axle",
+  "Which simple machine is a seesaw?|a lever|a pulley|a wedge|a screw",
+  "What does a pulley help you do?|lift a load by pulling down|cut wood|measure time|make light",
+  "A ball moving faster has more of what?|energy of motion|weight|friction|color",
+  "Which two things do you need to know to find speed?|distance and time|weight and height|force and color|size and shape",
+  "Which ends of two magnets pull together?|north and south|north and north|south and south|none of them",
+  "A book rests on a table. What holds it up against gravity?|the table pushing up|friction|magnetism|the air",
+  "What tool measures force?|a spring scale|a ruler|a thermometer|a stopwatch",
+  "What unit is used to measure force?|newtons|meters|seconds|grams",
+  "Oil on a bike chain makes pedaling easier. What does the oil reduce?|friction|gravity|speed|weight" ],
+ [ "An object keeps moving the same way unless what acts on it?|an unbalanced force|a balanced force|its own speed|nothing can change it",
+  "What is inertia?|resistance to a change in motion|a kind of energy|the pull of gravity|speed in one direction",
+  "Force equals mass times what?|acceleration|speed|distance|time",
+  "For every action force there is what?|an equal and opposite reaction|a bigger reaction|no reaction|a slower reaction",
+  "What is acceleration?|a change in velocity over time|distance divided by time|force times distance|mass times speed",
+  "What is the unit of force?|newton|joule|watt|meter",
+  "What is the unit of work and energy?|joule|newton|watt|kilogram",
+  "Work equals force times what?|distance moved|time taken|mass|speed",
+  "What is velocity?|speed in a given direction|speed with no direction|a change in mass|a kind of force",
+  "Which has the most inertia?|a loaded truck|an empty truck|a bicycle|a soccer ball",
+  "A rocket pushes gas downward. Why does the rocket go up?|the gas pushes back on it|gravity pushes it up|air pulls it up|it has no weight",
+  "Which force keeps the planets in orbit around the Sun?|gravity|friction|magnetism|air resistance",
+  "The pull of gravity between two objects is stronger when what is true?|their masses are larger|they are farther apart|they are colder|they are moving",
+  "What is mass?|the amount of matter in an object|the pull of gravity on an object|the space an object takes up|how fast an object moves",
+  "What is weight?|the pull of gravity on an object|the amount of matter in it|the space it takes up|how fast it moves",
+  "An astronaut goes to the Moon. Her mass stays the same. What changes?|her weight|her height|her volume|nothing changes",
+  "What is the energy of a moving object called?|kinetic energy|potential energy|thermal energy|chemical energy",
+  "Brakes slow a bike by friction. The bike’s motion energy turns mostly into what?|heat|light|mass|electricity" ]
+],
+fenergy:[
+ [ "@Which one is hot?|fire|ice|snowman|icecream",
+  "@Which one is cold?|icecream|fire|sun|candle",
+  "@Which one gives us light in the daytime?|sun|moon|cloud|tree",
+  "@Which one lights up a dark room?|lamp|key|shoe|book",
+  "@Which one makes a loud sound?|drum|sock|leaf|cloud",
+  "@Which one is the quietest?|mouse|lion|drum|train",
+  "@Which one makes music?|guitar|shoe|key|box",
+  "@Which one warms the Earth?|sun|moon|cloud|tree",
+  "@Which one melts in the warm sun?|icecream|key|shoe|ball",
+  "@Which one runs on electricity?|robot|ball|book|apple",
+  "@Which one do you hear with?|ear|nose|eye|hand",
+  "@Which one do you see with?|eye|ear|nose|hand",
+  "@Which one rings?|bell|sock|bread|leaf",
+  "@Which one gives off heat and light?|candle|ice|spoon|sock",
+  "@Which one keeps you warm on a cold day?|coat|icecream|ice|umbrella",
+  "@Which one is the brightest?|sun|candle|moon|lamp" ],
+ [ "What do we need in order to see things?|light|sound|heat|wind",
+  "What makes sound?|things that vibrate|things that glow|things that melt|things that float",
+  "What is a shadow?|a dark spot where light is blocked|a kind of light|a cold wind|a loud echo",
+  "Which lets light pass through?|clear glass|a brick wall|a wooden door|a metal pan",
+  "Which makes a dark shadow?|a book|clear water|a clean window|the air",
+  "What does a mirror do to light?|bounces it back|soaks it up|turns it off|makes it louder",
+  "Where does most of Earth’s heat and light come from?|the Sun|the Moon|the wind|the ocean",
+  "A cold spoon sits in hot soup. What happens to the spoon?|it warms up|it cools down|it gets lighter|it turns to ice",
+  "A guitar string moves back and forth very fast. What do you hear?|a sound|a light|a smell|nothing",
+  "Which sound is the loudest?|a shout|a whisper|a sigh|a breath",
+  "How can you make a drum sound louder?|hit it harder|hit it softer|paint it|cool it",
+  "What do we call a sound that bounces back to you?|an echo|a shadow|a spark|a beam",
+  "Which one makes its own light?|a flashlight|a mirror|a window|the Moon",
+  "What do batteries store?|energy|water|air|sound",
+  "Which one needs electricity to work?|a lamp|a candle|a campfire|a kite",
+  "You rub your hands together fast. What happens?|they get warm|they get cold|they get wet|they glow",
+  "Which travels the fastest?|light|sound|a car|the wind",
+  "Why is a sunny day warmer than the night?|sunlight warms the Earth|the Moon is cold|stars cool the air|night air is heavier" ],
+ [ "Energy cannot be made or destroyed. What can it do?|change from one form to another|disappear forever|appear from nothing|stop existing when used",
+  "A lamp changes electrical energy into what?|light and heat|sound and motion|chemical energy|wind",
+  "What kind of energy does a moving bike have?|motion energy|stored energy only|light energy|sound energy",
+  "What kind of energy is stored in food and batteries?|chemical energy|light energy|sound energy|wind energy",
+  "What must a circuit be for a bulb to light?|a closed loop|an open loop|a path with a gap|made of rubber",
+  "Which material lets electricity flow easily?|copper|rubber|plastic|glass",
+  "Which is a good insulator for electricity?|rubber|copper|iron|aluminum",
+  "What does a switch do in a circuit?|opens and closes the path|makes the battery bigger|changes the bulb’s color|stores energy",
+  "How does sound travel?|as vibrations through matter|as rays of light|only through empty space|only through metal",
+  "Sound cannot travel through which of these?|empty space|water|air|steel",
+  "What do we call light bouncing off a surface?|reflection|refraction|absorption|vibration",
+  "What do we call light bending as it goes from air into water?|refraction|reflection|an echo|friction",
+  "Which is a renewable source of energy?|sunlight|coal|oil|natural gas",
+  "Which is a nonrenewable source of energy?|coal|wind|sunlight|moving water",
+  "A taller ocean wave carries more of what?|energy|salt|sand|color",
+  "What is the distance from one wave crest to the next called?|wavelength|amplitude|frequency|pitch",
+  "Two rolling balls bump into each other. What happens to their energy?|some passes from one to the other|it is destroyed|it doubles|it turns into mass",
+  "Why does a black shirt feel hotter in the sun than a white one?|it absorbs more light|it reflects more light|it makes its own heat|it blocks the wind" ],
+ [ "Heat moving along a metal spoon is called what?|conduction|convection|radiation|insulation",
+  "Warm air rising while cool air sinks is called what?|convection|conduction|radiation|reflection",
+  "How does heat from the Sun reach Earth?|by radiation|by conduction|by convection|by friction",
+  "In which direction does heat flow by itself?|from warmer to cooler|from cooler to warmer|only upward|only through metal",
+  "What does temperature measure?|the average motion energy of particles|the total mass of particles|the number of atoms|the weight of heat",
+  "Kinetic energy depends on an object’s mass and what else?|its speed|its color|its shape|its height",
+  "What is gravitational potential energy?|energy stored because of height|energy of motion|energy of sound|energy of light",
+  "A roller coaster car waits at the top of a hill. What energy does it mostly have?|potential energy|kinetic energy|sound energy|electrical energy",
+  "A roller coaster rolls downhill. Its potential energy changes into what?|kinetic energy|chemical energy|nuclear energy|more potential energy",
+  "A car’s speed doubles. Its kinetic energy becomes how many times as large?|4 times|2 times|3 times|8 times",
+  "What is the frequency of a wave?|the number of waves each second|the height of a wave|the length of a wave|the speed of a wave",
+  "A louder sound has a larger what?|amplitude|wavelength|speed|pitch",
+  "A higher-pitched sound has a higher what?|frequency|amplitude|mass|temperature",
+  "What carries electric current through a metal wire?|moving electrons|moving protons|moving neutrons|light waves",
+  "One bulb burns out in a series circuit. What happens to the other bulbs?|they all go out|they stay lit|they get brighter|nothing changes",
+  "One bulb burns out in a parallel circuit. What happens to the other bulbs?|they stay lit|they all go out|they all flicker off|the battery stops",
+  "How can you make an electromagnet stronger?|wind more coils of wire|use a plastic core|remove the battery|use thinner string",
+  "A generator changes motion energy into what?|electrical energy|chemical energy|nuclear energy|sound energy",
+  "White light passes through a prism. What comes out?|a spectrum of colors|a single white dot|only heat|only shadows" ]
+],
+fmatter:[
+ [ "@Which one floats on water?|boat|key|ring|spoon",
+  "@Which one sinks in water?|key|duck|boat|leaf",
+  "@Which one is soft?|teddy|key|spoon|brick",
+  "@Which one is hard?|brick|sock|bread|teddy",
+  "@Which one is wet?|water|fire|sun|brick",
+  "@Which one can you pour?|milk|brick|shoe|book",
+  "@Which one is made of metal?|key|sock|bread|leaf",
+  "@Which one is made of paper?|book|key|spoon|ball",
+  "@Which one can you see through?|glasses|brick|door|book",
+  "@Which one is sticky?|honey|key|sock|spoon",
+  "@Which one breaks when you drop it?|egg|ball|sock|teddy",
+  "@Which one bends easily?|sock|key|brick|spoon",
+  "@Which one melts when it gets warm?|ice|brick|key|spoon",
+  "@Which one is full of air?|balloon|brick|key|book" ],
+ [ "What are the three states of matter?|solid, liquid, gas|hot, warm, cold|big, medium, small|rock, water, wood",
+  "Which is a solid?|a rock|milk|air|juice",
+  "Which is a liquid?|water|ice|a spoon|steam",
+  "Which is a gas?|air|water|ice|sand",
+  "What does water turn into when it freezes?|ice|steam|air|sand",
+  "What does ice turn into when it melts?|water|steam|salt|air",
+  "What happens to water when it boils?|it turns into steam|it turns into ice|it gets heavier|it turns into sand",
+  "Which keeps its own shape?|a solid|a liquid|a gas|none of them",
+  "Which takes the shape of the cup it is in?|a liquid|a solid|a rock|a brick",
+  "Which spreads out to fill a whole room?|a gas|a solid|a liquid|a rock",
+  "Which material is best for a window?|glass|wood|metal|paper",
+  "Which material is best for a raincoat?|plastic|paper|cotton wool|cardboard",
+  "Which change can be undone?|melting ice|burning paper|baking a cake|frying an egg",
+  "Which change cannot be undone?|burning wood|freezing water|melting butter|melting ice",
+  "What do we call how much space something takes up?|volume|weight|length|speed",
+  "What tool measures how heavy something is?|a scale|a ruler|a clock|a thermometer",
+  "What tool measures how hot something is?|a thermometer|a ruler|a scale|a clock",
+  "A puddle dries up on a sunny day. Where did the water go?|into the air|into the Sun|it turned to dust|it turned to sand" ],
+ [ "What is all matter made of?|particles too small to see|only water|only air|tiny pieces of light",
+  "What is evaporation?|a liquid turning into a gas|a gas turning into a liquid|a solid turning into a liquid|a liquid turning into a solid",
+  "What is condensation?|a gas turning into a liquid|a liquid turning into a gas|a solid turning into a gas|a liquid turning into a solid",
+  "Sugar stirred into water seems to vanish. What happened to it?|it dissolved|it evaporated|it melted to nothing|it turned into air",
+  "An ice cube melts in a closed jar. What happens to its mass?|it stays the same|it gets smaller|it gets bigger|it drops to zero",
+  "What is a mixture?|substances combined that keep their own properties|one pure substance|a new substance made by burning|a kind of energy",
+  "How can you separate sand from water?|pour it through a filter|stir it|shake it|add more sand",
+  "How can you get the salt back from salt water?|let the water evaporate|pour it through a filter|stir it faster|shake it hard",
+  "Which is a chemical change?|iron rusting|ice melting|paper tearing|water boiling",
+  "Which is a physical change?|cutting paper|burning wood|baking bread|iron rusting",
+  "What shows that a chemical change has happened?|a new substance forms|the shape changes|it gets wet|it breaks in half",
+  "In which state are the particles packed most tightly?|solid|liquid|gas|steam",
+  "In which state do the particles move most freely?|gas|solid|liquid|ice",
+  "At what temperature does water boil at sea level?|100 °C|0 °C|50 °C|37 °C",
+  "At what temperature does water freeze?|0 °C|100 °C|32 °C|10 °C",
+  "Which property tells how much matter is in an object?|mass|volume|color|temperature",
+  "Air is matter because it has mass and does what?|takes up space|gives off light|feels cold|moves fast",
+  "A metal spoon gets hot in soup, but a wooden one does not. Metal is a good what?|conductor of heat|insulator|magnet|filter" ],
+ [ "What is the smallest unit of an element?|an atom|a molecule|a cell|a grain",
+  "What is a molecule?|two or more atoms bonded together|a single proton|a kind of mixture|a tiny cell",
+  "Which particle in an atom has a positive charge?|proton|electron|neutron|molecule",
+  "Which particle in an atom has a negative charge?|electron|proton|neutron|nucleus",
+  "Which particle in an atom has no charge?|neutron|proton|electron|ion",
+  "Where are the protons and neutrons of an atom found?|in the nucleus|in the electron cloud|outside the atom|in the bonds",
+  "What is density?|mass divided by volume|volume divided by mass|mass times volume|weight times height",
+  "A solid floats in water when its density is what?|less than water’s|greater than water’s|the same as iron’s|more than 2 g/cm³",
+  "What is an element?|a substance made of one kind of atom|a mixture of metals|any liquid|two gases mixed together",
+  "Water, H₂O, is which of these?|a compound|an element|a mixture|an atom",
+  "What does the periodic table organize?|the elements|the planets|the states of matter|the simple machines",
+  "In a chemical reaction in a sealed jar, what happens to the total mass?|it stays the same|it always increases|it always decreases|it disappears",
+  "What happens to the particles of a substance when it is heated?|they move faster|they move slower|they stop moving|they get heavier",
+  "What is the change from a solid straight to a gas called?|sublimation|condensation|evaporation|freezing",
+  "Which is a pure substance?|gold|salt water|air|soil",
+  "Salt water is which of these?|a solution|an element|a compound|a pure substance",
+  "Which state of matter has a fixed volume but no fixed shape?|liquid|solid|gas|none of them",
+  "What are the substances that go into a chemical reaction called?|reactants|products|solutions|elements" ]
+],
+cchoice:[
+ [ "@Which one is a need?|bread|game|teddy|crown",
+  "@Which one is a need?|house|ball|robot|guitar",
+  "@Which one is a need?|water|candy|crown|drum",
+  "@Which one is a need?|coat|game|ring|robot",
+  "@Which one is a want?|game|bread|house|water",
+  "@Which one is a want?|candy|bread|house|coat",
+  "@Which one is a want?|teddy|water|bread|coat",
+  "@Which one is a want?|robot|house|water|bread",
+  "@You are hungry. Which one do you need?|bread|ball|book|crown",
+  "@It is raining. Which one do you need?|umbrella|ball|guitar|cake",
+  "@It is very cold outside. Which one do you need?|coat|icecream|ball|drum",
+  "@You are thirsty. Which one do you need?|water|shoe|book|drum",
+  "@You can have a ball or a robot. You pick the ball. Which one do you give up?|robot|ball|sun|tree",
+  "@You can have a cake or a cookie. You pick the cookie. Which one do you give up?|cake|cookie|moon|shoe",
+  "@You can have a game or a teddy. You pick the teddy. Which one do you give up?|game|teddy|cloud|leaf",
+  "@Which one do you need for sleeping?|bed|drum|ball|guitar" ],
+ [ "What do we call things we must have to live?|needs|wants|toys|prices",
+  "What do we call things we would like but can live without?|wants|needs|jobs|taxes",
+  "Which is a need?|clean water|a video game|a toy car|candy",
+  "Which is a want?|a new skateboard|food|a home|warm clothes",
+  "What does scarcity mean?|not enough for everyone to have all they want|everything is free|too much of everything|nobody wants anything",
+  "Because of scarcity, what must people do?|make choices|stop working|give everything away|buy everything",
+  "You have $5. A ball costs $5 and a kite costs $5. What must you do?|choose one|buy both|get both free|pay $20",
+  "You choose the ball and not the kite. What is the kite?|what you gave up|what you got|a need|a job",
+  "What is a good reason to save money?|to buy something later|so it gets lost|so prices go up|so nobody can use it",
+  "Why can a town not build everything it wants?|its resources are limited|it has too many workers|money is not real|buildings are free",
+  "What is a choice?|picking one thing over another|getting everything|a kind of coin|a tax",
+  "Sam has time to play outside or to watch a show, but not both. His time is what?|limited|endless|a coin|a want",
+  "What is the best way to decide what to buy?|think about what you need most|buy the first thing you see|buy the biggest thing|buy what a friend has",
+  "What is a benefit?|something good you get from a choice|what you give up|a kind of tax|a store",
+  "What is a cost?|what you give up to get something|something you get free|a kind of job|a gift",
+  "Why do families make a plan for their money?|so needs are paid for first|so it is all spent at once|because money never runs out|to make prices fall" ],
+ [ "What is opportunity cost?|the next best choice you give up|the price on the tag|the money you earn|the tax you pay",
+  "You can go to a movie or to a game. You pick the movie. What is your opportunity cost?|going to the game|the movie ticket|the popcorn|nothing at all",
+  "What is a trade-off?|giving up some of one thing to get more of another|getting everything you want|a kind of bank|a free gift",
+  "What is an incentive?|something that encourages a choice|a kind of tax form|a limit on trade|a lost chance",
+  "A store gives a free sticker with every book. What is the sticker?|an incentive|a tax|a cost to the buyer|a resource",
+  "What is a library’s late fee meant to do?|get books returned on time|raise money for toys|stop people reading|make books cost less",
+  "What are the three kinds of productive resources?|natural, human, capital|needs, wants, goods|coins, bills, checks|buy, sell, save",
+  "A farmer’s tractor is which kind of resource?|a capital resource|a natural resource|a human resource|a want",
+  "Water, trees and oil are which kind of resource?|natural resources|capital resources|human resources|services",
+  "A baker’s skill is which kind of resource?|a human resource|a natural resource|a capital resource|a good",
+  "Why does every choice have a cost?|choosing one thing means giving up another|stores charge for choosing|choices are taxed|only children face costs",
+  "What should a good decision compare?|costs and benefits|colors and sizes|friends and brands|coins and bills",
+  "A city can build a park or a parking lot on one piece of land. What does this show?|land is scarce|land is unlimited|resources are free|prices are falling",
+  "What is human capital?|the skills and knowledge people have|the money in a bank|the machines in a factory|the land a farm uses",
+  "Going to school builds your what?|human capital|natural resources|taxes|scarcity",
+  "Mia saves her allowance for a bike and does not buy snacks. What are the snacks?|her opportunity cost|her income|her profit|her interest" ],
+ [ "What does thinking at the margin mean?|comparing the extra benefit with the extra cost|looking only at total cost|ignoring all costs|choosing at random",
+  "One more hour of work makes sense when its extra benefit is what?|at least as large as its extra cost|smaller than its extra cost|zero|impossible to know",
+  "What is money already spent that cannot be recovered called?|a sunk cost|a marginal cost|an opportunity cost|a profit",
+  "Why should sunk costs be left out of a new decision?|the decision cannot change them|they are always small|they are taxes|they are future costs",
+  "What is the basic economic problem?|unlimited wants but limited resources|too much money|too few wants|unlimited resources",
+  "What three questions must every economy answer?|what, how and for whom to produce|who, when and where to sell|why, where and when to tax|how much to print, save and lend",
+  "In a market economy, who mostly decides what is produced?|buyers and sellers|the central government|tradition|a single planner",
+  "In a command economy, who mostly decides what is produced?|the government|buyers and sellers|custom and tradition|small businesses",
+  "What is an economy called that follows custom and the ways of ancestors?|a traditional economy|a market economy|a command economy|a mixed economy",
+  "Which kind of economy mixes markets with some government control?|a mixed economy|a traditional economy|a pure command economy|a barter economy",
+  "A country moves resources from making shoes to making cars. What happens to shoes?|fewer can be made|more can be made|their price must fall|nothing changes",
+  "You game for an hour when you could have studied. What is the opportunity cost?|the studying you gave up|the price of the game|the electricity used|nothing at all",
+  "What do economists call the satisfaction a person gets from a good?|utility|profit|revenue|capital",
+  "Which of these is a positive incentive?|a reward|a penalty|a fine|a late fee",
+  "A fine for littering is which kind of incentive?|a negative incentive|a positive incentive|a subsidy|a wage",
+  "Each extra slice of pizza gives a little less extra satisfaction. What is this called?|diminishing marginal utility|rising marginal cost|a sunk cost|scarcity",
+  "What is productivity?|output for each unit of input|total money in a bank|the price of a product|the number of workers",
+  "What usually raises workers’ productivity?|better tools and training|longer lunch breaks|higher prices|more taxes" ]
+],
+cmoney:[
+ [ "@Which one do people use to buy things?|money|leaf|sock|shell",
+  "@Where do people keep money safe?|bank|tree|cloud|boat",
+  "Which coin is worth the most?|a quarter|a dime|a nickel|a penny",
+  "Which coin is worth the least?|a penny|a nickel|a dime|a quarter",
+  "How many cents is a nickel?|5|1|10|25",
+  "How many cents is a dime?|10|5|1|25",
+  "How many cents is a penny?|1|5|10|25",
+  "How many cents is a quarter?|25|10|5|50",
+  "How do most people get money?|they work at a job|they find it|they make it at home|stores give it away",
+  "What does it mean to save money?|keep it to use later|spend it all today|give it all away|throw it out",
+  "What does it mean to spend money?|use it to buy something|put it in a bank|hide it|earn it" ],
+ [ "What is income?|money you earn|money you spend|money you owe|money you lose",
+  "What is a price?|the amount of money a thing costs|the size of a thing|a kind of coin|a place to shop",
+  "What is saving?|keeping money to use later|spending money now|borrowing money|losing money",
+  "What is a bank?|a business that keeps money safe and lends it|a store that sells toys|a place to play|a kind of coin",
+  "What does it mean to borrow money?|use it now and pay it back later|take it and keep it|earn it at a job|give it as a gift",
+  "Before there was money, how did people get what they needed?|they traded goods|they used bank cards|they went to a bank|they paid taxes",
+  "Why is money easier to use than trading goods?|everyone accepts it|it is heavy|it spoils fast|it is hard to carry",
+  "What do we call money paid to a worker?|wages|taxes|prices|change",
+  "You pay with more money than the price. What do you get back?|change|interest|a tax|a loan",
+  "A bike costs more money than you have. What is a good plan?|save a little each week|spend it all today|wait for it to be free|hide the money and forget it" ],
+ [ "What is a budget?|a plan for earning, spending and saving|a list of prices|a kind of bank account|a tax on shopping",
+  "What is interest on savings?|money a bank pays you for keeping money there|a fee for using cash|a tax on income|the price of a stamp",
+  "What is interest on a loan?|the extra money you pay for borrowing|free money from the bank|a discount|a refund",
+  "What is a loan?|borrowed money that must be paid back|a gift of money|money earned at a job|a tax refund",
+  "What is profit?|money left after costs are paid|all the money a business takes in|the price of a product|money that was borrowed",
+  "What do we call all the money a business takes in from sales?|revenue|profit|cost|interest",
+  "A family spends more than its income this month. What does its budget have?|a deficit|a surplus|a profit|a bonus",
+  "What is money set aside for a surprise cost, like a broken bike?|an emergency fund|a tax|a loan|a wage",
+  "What does a debit card do?|takes money straight from your bank account|borrows money to pay back later|gives you free money|prints cash",
+  "What does a credit card let you do?|borrow money to pay back later|spend from a savings jar|earn wages|avoid all costs" ],
+ [ "What is inflation?|a general rise in prices over time|a fall in all wages|a rise in one store’s prices|a kind of bank loan",
+  "With inflation, what does each dollar buy?|less than before|more than before|exactly the same|nothing at all",
+  "What is compound interest?|interest earned on the deposit and on past interest|interest paid only once|a fee for late payment|interest that never changes",
+  "What does a higher interest rate do to the cost of borrowing?|makes it more expensive|makes it cheaper|has no effect|makes loans free",
+  "What is an exchange rate?|the price of one currency in another|the fee to open a bank account|a tax on imports|the interest on a loan",
+  "What is gross income?|pay before taxes are taken out|pay after taxes|money in savings|money owed",
+  "What is net income, or take-home pay?|pay after taxes and other deductions|pay before taxes|a yearly bonus|interest earned",
+  "What is a stock?|a share of ownership in a company|a loan to the government|a savings account|a kind of tax",
+  "What is a bond?|a loan to a company or government that pays interest|a share of a company|a type of coin|an insurance plan",
+  "Why do people buy insurance?|to protect against large, unexpected losses|to earn wages|to avoid all taxes|to raise prices",
+  "What is spreading savings across different investments called?|diversification|inflation|deflation|speculation",
+  "What are the three jobs of money?|medium of exchange, store of value, unit of account|earn, spend, lose|coins, bills, cards|save, lend, tax" ]
+],
+cmarket:[
+ [ "@Who helps you when you are sick?|doctor|farmer|cook|pilot",
+  "@Who grows our food?|farmer|doctor|pilot|teacher",
+  "@Who teaches children at school?|teacher|farmer|cook|firefighter",
+  "@Who puts out fires?|firefighter|teacher|cook|doctor",
+  "@Who cooks the food in a restaurant?|cook|pilot|farmer|builder",
+  "@Who flies a plane?|pilot|cook|doctor|farmer",
+  "@Who builds houses?|builder|teacher|doctor|pilot",
+  "@Which one can you buy at a food store?|bread|house|moon|cloud",
+  "@Which one is a thing you can buy?|apple|sun|moon|cloud",
+  "@Where do people go to buy things?|shop|bed|tree|cloud",
+  "@Where do sick people go for help?|hospital|shop|school|bank",
+  "@Where do children go to learn?|school|bank|hospital|shop",
+  "@What do you give to buy an apple?|money|leaf|sock|shell",
+  "@Which one does a baker make?|bread|shoe|book|key",
+  "@Which one does a farmer grow?|corn|shoe|key|book" ],
+ [ "What are goods?|things you can buy and touch|jobs people do for you|places to shop|kinds of coins",
+  "What are services?|work that people do for others|things you can hold|coins and bills|kinds of food",
+  "Which is a good?|a bicycle|a haircut|a bus ride|a piano lesson",
+  "Which is a service?|a haircut|a hat|a sandwich|a book",
+  "What do we call a person who buys and uses things?|a consumer|a producer|a banker|a seller",
+  "What do we call a person who makes goods?|a producer|a consumer|a buyer|a saver",
+  "A farmer grows apples to sell. What is the farmer?|a producer|a consumer|a banker|a customer",
+  "You buy an apple and eat it. What are you?|a consumer|a producer|a seller|a farmer",
+  "What is trade?|swapping one thing for another|keeping everything|making coins|paying taxes",
+  "What is trading goods without money called?|barter|banking|saving|shopping",
+  "Why do people trade?|both sides get something they want|one side always loses|to get rid of money|because of taxes",
+  "Why do people work at jobs?|to earn income|to pay higher prices|to lose money|because goods are free",
+  "What do we call a place where buyers and sellers trade?|a market|a vault|a factory|a classroom",
+  "What do taxes pay for?|roads, schools and firefighters|toys for stores|candy for children|private cars",
+  "A store runs out of a toy that many children want. What is the toy now?|scarce|free|unwanted|a service",
+  "What do we call a person who starts a new business?|an entrepreneur|a consumer|a customer|a saver" ],
+ [ "What is demand?|how much buyers want to buy at each price|how much sellers make|the cost of making a good|a tax on buyers",
+  "What is supply?|how much sellers offer at each price|how much buyers want|the money in a bank|a kind of trade",
+  "The price of a toy falls. What usually happens to the number people buy?|it goes up|it goes down|it stays the same|it falls to zero",
+  "The price of a product rises. What do producers usually want to do?|sell more of it|sell less of it|stop selling it|sell the same amount",
+  "Many people want a toy, but stores have only a few. What usually happens to its price?|it rises|it falls|it stays the same|it drops to zero",
+  "Stores have far more umbrellas than people want. What usually happens to the price?|it falls|it rises|it doubles|it stays the same",
+  "What is competition?|sellers trying to win the same buyers|one seller with no rivals|buyers refusing to shop|a kind of tax",
+  "What does more competition among sellers usually bring?|lower prices and better quality|higher prices|fewer choices|worse service",
+  "What is specialization?|doing the job you do best and trading for the rest|doing every job yourself|refusing to trade|making nothing",
+  "What are goods sold to other countries called?|exports|imports|taxes|tariffs",
+  "What are goods bought from other countries called?|imports|exports|profits|wages",
+  "Why do countries trade with each other?|each gets goods it cannot make as cheaply|to make everything cost more|to use up resources|because every law requires it",
+  "What is an entrepreneur?|a person who takes a risk to start a business|a person who only buys goods|a government worker|a bank teller",
+  "A shop lowers its price to sell more than the shop next door. What is this?|competition|a tax|barter|scarcity",
+  "Which is a public good or service?|a city park|a candy bar|a pair of shoes|a movie ticket",
+  "What does division of labor mean?|splitting work into tasks done by different people|every worker doing every task|working without pay|sharing tools",
+  "What is a shortage?|buyers want more than sellers offer at that price|sellers offer more than buyers want|prices are zero|nobody wants the good",
+  "What is a surplus?|sellers offer more than buyers want at that price|buyers want more than sellers offer|prices are zero|every good is sold" ],
+ [ "What is the equilibrium price?|the price where supply equals demand|the highest price a seller can charge|the lowest price a buyer offers|the price set by a tax",
+  "The price is above equilibrium. What does the market have?|a surplus|a shortage|a balance|a subsidy",
+  "The price is below equilibrium. What does the market have?|a shortage|a surplus|a profit|a tariff",
+  "Demand rises and supply stays the same. What tends to happen to the price?|it rises|it falls|it stays the same|it drops to zero",
+  "Supply rises and demand stays the same. What tends to happen to the price?|it falls|it rises|it stays the same|it doubles",
+  "The price of coffee rises. What usually happens to the demand for tea, a substitute?|it increases|it decreases|it stays the same|it disappears",
+  "Peanut butter and jelly are used together. What are they called?|complements|substitutes|exports|public goods",
+  "What is a monopoly?|a market with only one seller|a market with many sellers|a tax on imports|a type of bank",
+  "What is a tariff?|a tax on imported goods|a limit on wages|a payment to farmers|a kind of loan",
+  "What is a subsidy?|a government payment that supports a producer|a tax on imports|a fine for pollution|a bank fee",
+  "What does GDP measure?|the value of all final goods and services made in a country in a year|the number of people with jobs|the amount of money printed|the level of prices",
+  "What is the unemployment rate?|the share of the labor force without a job and looking for one|the share of people who are retired|the number of students|the share of people who own a business",
+  "What is comparative advantage?|making a good at a lower opportunity cost than others|being better at everything|having more money|charging higher prices",
+  "What do central banks, such as the Federal Reserve, mainly manage?|the money supply and interest rates|the price of every product|tax rates|imports and exports",
+  "What is a government’s plan for taxing and spending called?|fiscal policy|monetary policy|trade policy|price control",
+  "What is a recession?|a period when the economy shrinks|a rise in all wages|a kind of tax|a trade agreement",
+  "A good is scarce and many people want it. What can sellers usually do?|charge a higher price|give it away|pay the buyers|ignore the demand",
+  "What is a price ceiling?|a legal maximum price|a legal minimum price|the equilibrium price|a tax on sellers" ]
+]
+};
+// Sums made fresh each time, so the numbers never run out.
+const uShow = u => n => nf(n) + ' ' + u, centShow = n => nf(n) + '¢', usdShow = n => '$' + nf(n), weekShow = n => n + (n === 1 ? ' week' : ' weeks');
+const some = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+const mk = (id, lv, text, right, wrong, show) => asked(id, lv, text, (show || nf)(right), slips(right, wrong, show || nf));
+const MAKE = {
+fforce:[null, null,
+ [ lv => { const s = rnd(4, 12) * 5, t = rnd(2, 5); return mk('fforce', lv, 'A train travels ' + nf(s * t) + ' miles in ' + t + ' hours at a steady speed. What is its speed in miles per hour?', s, [s * t, s + t, s - 5, s + 5]); },
+  lv => { const s = rnd(3, 15), t = rnd(2, 6); return mk('fforce', lv, 'A bike moves at ' + s + ' miles per hour. How many miles does it go in ' + t + ' hours?', s * t, [s + t, s * t + s, s * t - s]); },
+  lv => { const s = rnd(4, 12) * 5, t = rnd(2, 5); return mk('fforce', lv, 'A car drives ' + nf(s * t) + ' miles at ' + s + ' miles per hour. How many hours does the trip take?', t, [t + 1, t - 1, s, t + 2]); } ],
+ [ lv => { const m = rnd(2, 12), a = rnd(2, 6); return mk('fforce', lv, 'A ' + m + ' kg cart speeds up at ' + a + ' m/s². What net force is acting on it?', m * a, [m + a, m * a + m, Math.abs(m - a) || 1], uShow('N')); },
+  lv => { const m = rnd(2, 10), a = rnd(2, 6); return mk('fforce', lv, 'A net force of ' + m * a + ' N pushes a ' + m + ' kg box. What is its acceleration?', a, [m * a, a + 1, a - 1, m], uShow('m/s²')); },
+  lv => { const b = rnd(2, 12), a = b + rnd(2, 15), R = (n, d) => n + ' N to the ' + d; return asked('fforce', lv, 'A box is pushed to the right with ' + a + ' N and to the left with ' + b + ' N. What is the net force?', R(a - b, 'right'), [R(a + b, 'right'), R(a - b, 'left'), R(a, 'right')]); },
+  lv => { const f = rnd(2, 12) * 5, d = rnd(2, 9); return mk('fforce', lv, 'A force of ' + f + ' N moves a crate ' + d + ' meters. How much work is done?', f * d, [f + d, f * d + f, f * d * 10], uShow('J')); },
+  lv => { const s = rnd(2, 9), t = rnd(4, 12) * 5; return mk('fforce', lv, 'A runner covers ' + nf(s * t) + ' meters in ' + t + ' seconds. What is the average speed?', s, [s * t, s + 1, s - 1, t], uShow('m/s')); } ]
+],
+fmatter:[null, null,
+ [ lv => { const w = rnd(4, 20) * 10, salt = rnd(1, 7) * 5; return mk('fmatter', lv, salt + ' g of salt is stirred into ' + w + ' g of water until it dissolves. What is the mass of the salt water?', w + salt, [w, w - salt, salt], uShow('g')); },
+  lv => { const m = rnd(3, 20) * 5; return mk('fmatter', lv, 'A ' + m + ' g ice cube melts in a closed jar. What is the mass of the water?', m, [m - 5, m + 5, m * 2, Math.round(m / 2)], uShow('g')); } ],
+ [ lv => { const d = rnd(2, 9), v = rnd(2, 12) * 5; return mk('fmatter', lv, 'A block has a mass of ' + d * v + ' g and a volume of ' + v + ' cm³. What is its density?', d, [d * v, d + 1, d - 1, v], uShow('g/cm³')); },
+  lv => { const d = rnd(2, 9), v = rnd(2, 12) * 5; return mk('fmatter', lv, 'A metal has a density of ' + d + ' g/cm³. What is the mass of ' + v + ' cm³ of it?', d * v, [d + v, v, d * v + d], uShow('g')); },
+  lv => { const a = rnd(2, 20) * 2, b = rnd(2, 20) * 2 + 1; return mk('fmatter', lv, a + ' g of one substance reacts completely with ' + b + ' g of another in a sealed jar. What is the total mass of the products?', a + b, [Math.abs(a - b), a, b, a + b + 10], uShow('g')); },
+  lv => { const d = pick([0.2, 0.5, 0.7, 0.9, 1.2, 1.5, 2.7, 7.9, 11.3]); return asked('fmatter', lv, 'A solid ball has a density of ' + d + ' g/cm³. Water has a density of 1 g/cm³. What does the ball do in water?', d < 1 ? 'it floats' : 'it sinks', [d < 1 ? 'it sinks' : 'it floats', 'it dissolves', 'it evaporates']); } ]
+],
+cmoney:[
+ [ lv => { const d = rnd(1, 3), p = rnd(1, 5); return mk('cmoney', lv, 'You have ' + some(d, 'dime', 'dimes') + ' and ' + some(p, 'penny', 'pennies') + '. How many cents is that?', 10 * d + p, [d + p, 10 * p + d, 10 * d + p + 1, 10 * d + p - 1], centShow); },
+  lv => { const n = rnd(1, 3), p = rnd(1, 4); return mk('cmoney', lv, 'You have ' + some(n, 'nickel', 'nickels') + ' and ' + some(p, 'penny', 'pennies') + '. How many cents is that?', 5 * n + p, [n + p, 10 * n + p, 5 * n + p + 1], centShow); },
+  lv => { const a = rnd(6, 20), b = rnd(2, a - 2); return mk('cmoney', lv, 'You have ' + a + '¢. A sticker costs ' + b + '¢. How many cents are left after you buy it?', a - b, [a + b, a - b + 1, a - b - 1, b], centShow); },
+  lv => { const a = rnd(3, 12), b = rnd(2, 8); return mk('cmoney', lv, 'You have ' + a + '¢ and you earn ' + b + '¢ more. How many cents do you have now?', a + b, [Math.abs(a - b) || 1, a + b + 1, a + b - 1], centShow); },
+  lv => { const xs = shuffle([3, 5, 8, 10, 12, 15, 20, 25, 30]).slice(0, 4), big = Math.max.apply(null, xs); return asked('cmoney', lv, 'Which is the most money?', big + '¢', xs.filter(x => x !== big).map(x => x + '¢')); } ],
+ [ lv => { const pay = pick([5, 10, 20]), c = rnd(1, pay - 1); return mk('cmoney', lv, 'A toy costs $' + c + '. You pay with a $' + pay + ' bill. How much change do you get?', pay - c, [pay + c, pay - c + 1, pay - c - 1, c], usdShow); },
+  lv => { const pay = pick([25, 50, 100]), c = rnd(1, pay / 5 - 1) * 5; return mk('cmoney', lv, 'Gum costs ' + c + '¢. You pay with ' + (pay === 100 ? 'a dollar, which is 100¢' : pay === 50 ? 'two quarters, which is 50¢' : 'a quarter, which is 25¢') + '. How much change do you get?', pay - c, [pay + c, pay - c + 5, pay - c - 5, c], centShow); },
+  lv => { const a = rnd(2, 9), b = rnd(2, 9); return mk('cmoney', lv, 'A pen costs $' + a + ' and a book costs $' + b + '. How much do they cost together?', a + b, [Math.abs(a - b) || 1, a + b + 1, a + b - 1, a * b], usdShow); },
+  lv => { const a = rnd(2, 5), w = rnd(2, 9); return mk('cmoney', lv, 'You save $' + a + ' every week. How many weeks until you have $' + a * w + '?', w, [w + 1, w - 1, a * w - a, a], weekShow); },
+  lv => { const a = rnd(2, 6), n = rnd(2, 9); return mk('cmoney', lv, 'You earn $' + a + ' for each car you wash. You wash ' + n + ' cars. How much do you earn?', a * n, [a + n, a * n + a, a * n - a], usdShow); } ],
+ [ lv => { const inc = rnd(4, 12) * 10, sp = rnd(2, inc / 10 - 1) * 10 - pick([0, 5]); return mk('cmoney', lv, 'Your income this month is $' + inc + '. You spend $' + sp + '. How much can you save?', inc - sp, [inc + sp, inc - sp + 10, inc - sp - 5, sp], usdShow); },
+  lv => { const n = rnd(2, 6) * 5, p = rnd(2, 4), c = rnd(1, n * p / 5 - 1) * 5; return mk('cmoney', lv, 'A lemonade stand sells ' + n + ' cups at $' + p + ' each. The supplies cost $' + c + '. What is the profit?', n * p - c, [n * p, n * p + c, c, n * p - c + 10], usdShow); },
+  lv => { const n = rnd(3, 9), u = rnd(2, 9); return mk('cmoney', lv, n + ' notebooks cost $' + n * u + ' in all. What is the price of one notebook?', u, [n * u, u + 1, u - 1, n], usdShow); },
+  lv => { const r = rnd(2, 6), h = rnd(2, 9); return mk('cmoney', lv, 'A bank pays $' + r + ' of interest each year for every $100 saved. How much interest does $' + h * 100 + ' earn in one year?', r * h, [r, r * h * 100, r + h, h * 100 + r], usdShow); },
+  lv => { const c = rnd(12, 95) * 5 + 100; return mk('cmoney', lv, 'You buy a snack for ' + money(c) + ' and pay with a $10 bill. How much change do you get?', 1000 - c, [1100 - c, 990 - c, 1010 - c, 905 - c], money); },
+  lv => { const w = rnd(2, 6), k = rnd(3, 8), have = rnd(1, 6) * 5; return mk('cmoney', lv, 'A game costs $' + (have + w * k) + '. You have $' + have + ' and save $' + w + ' each week. How many weeks until you can buy it?', k, [k + 1, k - 1, have + w * k, k + 2], weekShow); },
+  lv => { const n1 = rnd(2, 4), n2 = n1 + rnd(1, 3), u1 = rnd(2, 5), u2 = u1 + pick([-1, 0, 1]), best = u1 < u2 ? 'Pack A' : u2 < u1 ? 'Pack B' : 'they cost the same';
+    return asked('cmoney', lv, 'Pack A: ' + n1 + ' pens for $' + n1 * u1 + '. Pack B: ' + n2 + ' pens for $' + n2 * u2 + '. Which costs less for each pen?', best, ['Pack A', 'Pack B', 'they cost the same', 'there is no way to tell'].filter(x => x !== best)); } ],
+ [ lv => { const p = rnd(2, 12) * 10, t = pick([5, 10]); return mk('cmoney', lv, 'A jacket costs $' + p + '. Sales tax is ' + t + '%. How much is the tax?', p * t, [p * t * 10, t * 100, p * 100 + p * t, p * t + 100], money); },
+  lv => { const p = rnd(2, 12) * 10, t = pick([5, 10]); return mk('cmoney', lv, 'A game costs $' + p + ' before tax. Sales tax is ' + t + '%. What is the total price?', p * 100 + p * t, [p * t, p * 100 + t * 100, p * 100 - p * t, p * 100 + p * t * 10], money); },
+  lv => { const p = pick([20, 40, 60, 80, 120, 200]), d = pick([10, 20, 25, 50]); return mk('cmoney', lv, 'A $' + p + ' bike helmet is on sale for ' + d + '% off. What is the sale price?', p * (100 - d) / 100, [p * d / 100, p - d, p * (100 + d) / 100], usdShow); },
+  lv => { const p = rnd(1, 9) * 100, r = rnd(2, 6), y = rnd(2, 5); return mk('cmoney', lv, 'You deposit $' + p + ' at ' + r + '% simple interest a year. How much interest do you earn in ' + y + ' years?', p * r * y / 100, [p * r / 100, p + p * r * y / 100, r * y, p * r * y / 10], usdShow); },
+  lv => { const p = rnd(1, 9) * 100; return mk('cmoney', lv, 'You deposit $' + p + ' at 10% interest, compounded once a year. How much do you have after 2 years?', p * 121 / 100, [p * 120 / 100, p * 110 / 100, p * 131 / 100, p * 2], usdShow); },
+  lv => { const p = rnd(2, 15) * 10, i = pick([5, 10, 20]); return mk('cmoney', lv, 'Prices rise by ' + i + '% in a year. A basket of food that cost $' + p + ' now costs how much?', p * (100 + i), [(p + i) * 100, p * (100 - i), p * i, p * 100], money); },
+  lv => { let a, pc; do { a = pick([20, 40, 50, 80, 100]); pc = pick([10, 20, 25, 50]); } while ((a * pc) % 100); return mk('cmoney', lv, 'A ticket price rises from $' + a + ' to $' + a * (100 + pc) / 100 + '. What is the percent increase?', pc, [a * pc / 100, pc + 10, 100 - pc, pc + 5], n => nf(n) + '%'); },
+  lv => { const k = rnd(2, 9), n = rnd(3, 20); return mk('cmoney', lv, 'One dollar buys ' + k + ' zeds, the money of a made-up country. How many zeds do you get for $' + n + '?', k * n, [k + n, n, k * n + k, k * n - k], uShow('zeds')); },
+  lv => { const k = rnd(2, 9), n = rnd(3, 20); return mk('cmoney', lv, 'One dollar buys ' + k + ' zeds, the money of a made-up country. How many dollars do you get for ' + k * n + ' zeds?', n, [k * n, k * n * k, n + k, n - 1], usdShow); } ]
+],
+cmarket:[null, null, null,
+ [ lv => { const size = pick([200, 500, 1000]), rate = rnd(2, 12); return mk('cmarket', lv, 'A town has a labor force of ' + nf(size) + ' people. ' + rate * size / 100 + ' of them have no job and are looking for one. What is the unemployment rate?', rate, [100 - rate, rate * 2, rate + 5, rate * 10], n => nf(n) + '%'); } ]
+]
+};
+// How often a level's question is a fresh sum and not one from its list.
+const MAKE_SHARE = {fforce:0.4, fmatter:0.25, cmoney:0.6, cmarket:0.12};
+const sciCard = w => '<svg viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="50" dy=".36em" text-anchor="middle" font-size="64">' + SPIC[w] + '</text></svg>';
+function bankQ(id, level, item){
+  const pic = item.charAt(0) === '@', part = (pic ? item.slice(1) : item).split('|'), text = part[0], right = part[1], wrong = part.slice(2);
+  const o = {game:id, level, key:id + level + hash36(item), prompt:text, long:text.length > 44, say:text, tip:pic ? 'Look at each picture.' : 'Read every choice first.', hint1:'Not that one. Think again.'};
+  if (!pic){ o.yes = 'Yes! ' + cap(right) + '.'; return eq0(o, right, wrong, fitHow([right].concat(wrong))); }
+  const all = shuffle([right].concat(wrong));
+  return q0(Object.assign(o, {answer:all.indexOf(right), fact:'', cards:true, noStage:true, yes:'Yes!', showText:'It is this one. Tap it.', opts:all.map((w, i) => ({v:i, label:w, html:sciCard(w)}))}));
+}
+Object.keys(BANK).forEach(id => {
+  gen[id] = level => {
+    const lv = clamp(level, 1, 4), fresh = MAKE[id] && MAKE[id][lv - 1];
+    return fresh && Math.random() < MAKE_SHARE[id] ? pick(fresh)(lv) : bankQ(id, lv, pick(BANK[id][lv - 1]));
+  };
+});
+
 /* ---------- chalk pictures ---------- */
 const CELL = 30, GAP = 24, TWO = 10 * CELL + GAP;
 const PIPS = {1:[[50,50]], 2:[[27,27],[73,73]], 3:[[27,27],[50,50],[73,73]], 4:[[27,27],[73,27],[27,73],[73,73]], 5:[[27,27],[73,27],[50,50],[27,73],[73,73]], 6:[[27,24],[27,50],[27,76],[73,24],[73,50],[73,76]]};
@@ -1767,7 +2272,16 @@ function checkWin(st, P, k){
 }
 function gamesOf(P){ const k = kindOf(P); return k === 'little' ? LITTLE : k === 'upper' ? UPPER : BIG; }
 // English reaches Grade 2 work so far, so from Grade 3 on there are no English games yet.
-function engOf(P){ const k = kindOf(P); return k === 'little' ? LITTLE_E : k === 'big' || stageOf(P) <= 2 ? ENG : []; }
+function engOf(P){ if (!engOn) return []; const k = kindOf(P); return k === 'little' ? LITTLE_E : k === 'big' || stageOf(P) <= 2 ? ENG : []; }
+// The subjects, in the order of their tabs. English is hidden unless a grown-up turns it on in Mom's corner (kept on this device).
+const SUBJ = {math:{name:'Math', low:'math', mix:'mix', tk:'1 2 3'}, phys:{name:'Physics', low:'physics', mix:'pmix'}, econ:{name:'Economics', low:'economics', mix:'cmix'}, eng:{name:'English', low:'English', mix:'emix', tk:'A B C'}};
+const SUBJ_IDS = ['math', 'phys', 'econ', 'eng'], MIX_OF = {mix:'math', pmix:'phys', cmix:'econ', emix:'eng'};
+const ENG_KEY = 'sidewalk-sums-english';
+let engOn = false;
+// Physics and Economics start at Kindergarten: the little ones have number games only.
+function listOf(P, subj){ return subj === 'math' ? gamesOf(P) : subj === 'eng' ? engOf(P) : kindOf(P) === 'little' ? [] : subj === 'phys' ? PHYS : subj === 'econ' ? ECON : []; }
+const subjOf = id => (PHYS.some(G => G.id === id) ? 'phys' : ECON.some(G => G.id === id) ? 'econ' : ENG.concat(LITTLE_E).some(G => G.id === id) ? 'eng' : 'math');
+function subjNow(P){ return listOf(P, prefs.subj).length ? prefs.subj : 'math'; }
 
 function parseFact(k){
   let m;
@@ -1817,7 +2331,7 @@ function normPlayer(a, i){
   P.pw = a.pw === '-' || okHash(a.pw) ? a.pw : '';
   Object.keys(BYID).forEach(k => {
     const s = a.games && a.games[k], b = P.games[k];
-    if (!s || typeof s !== 'object'){ if (isUpper(k)) b.level = startOf(k, P.grade); return; }
+    if (!s || typeof s !== 'object'){ if (isUpper(k) || (EL[k] && EL[k].band)) b.level = startOf(k, P.grade); return; }
     b.level = num(s.level, 1, maxLevel(k)); b.rounds = num(s.rounds); b.q = num(s.q); b.first = Math.min(num(s.first), b.q);
     b.h = typeof s.h === 'string' ? s.h.replace(/[^01]/g, '').slice(-40) : ''; b.run = num(s.run, 0, 4); b.weak = num(s.weak, 0, 2);
     // The step (harder questions in a round), the day being counted, and that day's answers at this level.
@@ -2150,31 +2664,37 @@ const LESSONS = {
   upper:[['utimes', 'udiv'], ['uplus', 'usense'], ['ufrac', 'uword'], ['ufind', 'utimes'], ['udiv', 'ufrac'], ['usense', 'ufind'], ['uword', 'uplus']]
 };
 // set: 'little', 'big' or 'upper', the games the child plays.
-function lessonOf(set, eng, n){
-  const little = set === 'little', upper = set === 'upper' && !eng, pairs = LESSONS[eng ? 'eng' : upper ? 'upper' : 'math'];
+function lessonOf(set, subj, n){
+  if (subj === 'phys' || subj === 'econ'){
+    // three games: one leads each day, the other two follow
+    const three = (subj === 'phys' ? PHYS : ECON).map(G => G.id), at = n % three.length;
+    return {lead:[three[at]], rest:three.slice(at + 1).concat(three.slice(0, at))};
+  }
+  const eng = subj === 'eng', little = set === 'little', upper = set === 'upper' && !eng, pairs = LESSONS[eng ? 'eng' : upper ? 'upper' : 'math'];
   const list = (little ? (eng ? LITTLE_E : LITTLE) : eng ? ENG : upper ? UPPER : BIG).map(G => G.id);
   const lead = little ? [list[n % list.length]] : pairs[n % pairs.length];
   const rest = list.filter(x => lead.indexOf(x) < 0), k = n % rest.length;
   return {lead, rest:rest.slice(k).concat(rest.slice(0, k))};
 }
 // The mix: three questions from each lead game, the others take turns in the remaining places.
-function mixPlan(set, eng, n){
-  const little = set === 'little', L = lessonOf(set, eng, n), lead = L.lead.reduce((a, g) => a.concat([g, g, g]), []);
+function mixPlan(set, subj, n){
+  const eng = subj === 'eng', little = set === 'little', L = lessonOf(set, subj, n), lead = L.lead.reduce((a, g) => a.concat([g, g, g]), []);
+  if (subj === 'phys' || subj === 'econ') return shuffle(lead.concat([L.lead[0], L.rest[0], L.rest[0], L.rest[1], L.rest[1]])); // 4 + 2 + 2
   return shuffle(lead.concat(little ? (eng ? [L.rest[0], L.rest[0]] : L.rest.slice(0, 3)) : L.rest.slice(0, eng || set === 'upper' ? 2 : 4)));
 }
-function lessonLine(set, eng){
-  return 'Today’s lesson: ' + lessonOf(set, eng, dayNum(dayKey())).lead.map(id => '<b>' + esc(BYID[id].name) + '</b>').join(' and ') + '. A new one comes tomorrow.';
+function lessonLine(set, subj){
+  return 'Today’s lesson: ' + lessonOf(set, subj, dayNum(dayKey())).lead.map(id => '<b>' + esc(BYID[id].name) + '</b>').join(' and ') + '. A new one comes tomorrow.';
 }
 function weakFacts(P){
   return Object.keys(P.facts).filter(k => { const F = P.facts[k]; return F.l === 0 || (F.s >= 2 && F.m / F.s > 0.34); })
     .sort((a, b) => { const A = P.facts[a], B = P.facts[b]; return (A.l - B.l) || (B.m - A.m) || (B.d - A.d); });
 }
 function buildRound(game){
-  const P = me(), mix = game === 'mix' || game === 'emix', eng = game === 'emix' || !!(BYID[game] && ENG.concat(LITTLE_E).indexOf(BYID[game]) >= 0), little = mix ? kindOf(P) === 'little' : isLittle(game);
-  const upper = mix ? !eng && kindOf(P) === 'upper' : isUpper(game);
-  const plan = mix ? mixPlan(little ? 'little' : upper ? 'upper' : 'big', eng, dayNum(dayKey())) : Array(little ? 5 : 8).fill(game);
+  const P = me(), mix = !!MIX_OF[game], subj = MIX_OF[game] || subjOf(game), little = mix ? kindOf(P) === 'little' : isLittle(game);
+  const upper = mix ? subj === 'math' && kindOf(P) === 'upper' : isUpper(game);
+  const plan = mix ? mixPlan(little ? 'little' : upper ? 'upper' : 'big', subj, dayNum(dayKey())) : Array(little ? 5 : 8).fill(game);
   const N = plan.length, review = {};
-  if (!little && !eng && !upper){
+  if (!little && subj === 'math' && !upper){
     // A missed fact comes back only where it still fits the level that game is set to.
     const weak = weakFacts(P);
     let wi = 0;
@@ -2581,12 +3101,14 @@ function renderHome(){
     return '<button type="button" class="box" data-game="' + id + '"><span class="num" style="color:var(--' + G.col + ')">' + G.n + '</span><span class="gname">' + G.name + '</span><span class="gsub">' + G.sub + '</span><span class="lv" id="lv-' + id + '">' + pips + ' Level ' + lv + '</span></button>';
   };
   const pair = (a, b) => '<div class="pair">' + box(a) + box(b) + '</div>';
-  const kind = kindOf(P), lit = kind === 'little', hasEng = engOf(P).length > 0, eng = hasEng && prefs.subj === 'eng';
-  $('#subj').hidden = !hasEng;
-  $$('#subj .tab').forEach(b => { const on = (b.dataset.subj === 'eng') === eng; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-  $('#mixText').textContent = eng ? 'Play today’s English mix' : 'Play today’s math mix';
-  $('#lessonNote').innerHTML = lessonLine(eng && !lit ? 'big' : kind, eng);
-  $('#court').innerHTML = (eng ? (lit ? pair('lword', 'labc') : box('eabc') + pair('esound', 'eread') + pair('espell', 'esent'))
+  const kind = kindOf(P), lit = kind === 'little', subs = SUBJ_IDS.filter(x => listOf(P, x).length), subj = subjNow(P), eng = subj === 'eng', tabs = $('#subj');
+  tabs.hidden = subs.length < 2; tabs.className = 'subj n' + subs.length;
+  tabs.innerHTML = subs.map(x => '<button type="button" class="tab' + (x === subj ? ' on' : '') + '" data-subj="' + x + '" aria-pressed="' + (x === subj ? 'true' : 'false') + '">' +
+    (subs.length === 2 && SUBJ[x].tk ? '<span class="tk">' + SUBJ[x].tk + '</span>' : '') + SUBJ[x].name + '</button>').join('');
+  $('#mixText').textContent = 'Play today’s ' + SUBJ[subj].low + ' mix';
+  $('#lessonNote').innerHTML = lessonLine(eng && !lit ? 'big' : kind, subj);
+  $('#court').innerHTML = (subj === 'phys' ? box('fforce') + pair('fenergy', 'fmatter') : subj === 'econ' ? box('cchoice') + pair('cmoney', 'cmarket')
+    : eng ? (lit ? pair('lword', 'labc') : box('eabc') + pair('esound', 'eread') + pair('espell', 'esent'))
     : lit ? box('ltap') + pair('lmany', 'lmore') + pair('lshape', 'lsize')
     : kind === 'upper' ? box('uplus') + pair('utimes', 'udiv') + box('ufrac') + pair('usense', 'ufind') + box('uword') : box('count') + pair('add', 'sub') + box('make') + pair('hop', 'miss') + box('story')) +
     '<button type="button" class="dome" id="momBtn"><b>For Mom</b><span>See how it is going</span></button>';
@@ -2635,7 +3157,7 @@ function renderMom(){
   let h = '<div class="who" id="who2" role="group" aria-label="Whose progress">' + chips(true) + '</div><p class="lead">' + lead + '</p>' +
     '<p class="aim">' + nm + ' is ' + (stage >= -1 ? 'in ' : '') + '<b>' + gradeName(stage) + '</b>. The games aim one year ahead: <b>' + workName(Math.min(aim, topG)) + '</b>.' +
     (upper && aim > topG ? ' Grade 7 is the hardest work in the app so far.' : !little && !upper && aim > topG ? ' Grade 2 is the top of these games.' + (P.kind === 'big' ? '' : ' When most of them reach Level 6, the older kids’ games (Grade 3 work) open by themselves.') : '') +
-    (!engList.length ? ' The English games stop at Grade 2 work, so ' + nm + ' has number games only for now.' : '') + '</p>';
+    (engOn && !engList.length ? ' The English games stop at Grade 2 work, so ' + nm + ' has none for now.' : '') + '</p>';
 
   // This week's task, Mom's choices for it, and the surprises still to give.
   const W = weekNow(P), monKey = keyOfNum(W.mon), lastMon = keyOfNum(W.mon - 7), auto = autoTreat(W.mon), owe = [];
@@ -2657,7 +3179,7 @@ function renderMom(){
     '<p class="key"><span class="k"><span class="wc full mini"></span>' + GOAL + ' rounds or more</span><span class="k"><span class="wc some mini"></span>played a little</span><span>The number is rounds finished.</span></p>' +
     '<dl class="trio"><div><dt>Rounds this week</dt><dd>' + sum('r') + '</dd></div><div><dt>Stars this week</dt><dd>' + sum('s') + '</dd></div><div><dt>Days in a row</dt><dd>' + streak(P) + '</dd></div></dl></section>';
 
-  h += '<section><h2>How each game is going</h2><p class="hint">The bar shows answers right on the first try, over the last 40 questions.</p>' + [['Math', list], ['English', engList]].filter(grp => grp[1].length).map(grp => '<h3 class="subh">' + grp[0] + '</h3>' + grp[1].map(G => {
+  h += '<section><h2>How each game is going</h2><p class="hint">The bar shows answers right on the first try, over the last 40 questions.</p>' + [['Math', list], ['Physics', listOf(P, 'phys')], ['Economics', listOf(P, 'econ')], ['English', engList]].filter(grp => grp[1].length).map(grp => '<h3 class="subh">' + grp[0] + '</h3>' + grp[1].map(G => {
     const g = P.games[G.id], n = g.h.length, p = n ? Math.round(100 * (g.h.split('1').length - 1) / n) : 0, top = maxLevel(G.id), goal = goalLevel(G.id, aim);
     const st = !n ? ['none', 'Not played yet'] : n < 8 ? ['none', 'Just started'] : p >= 85 ? ['good', 'Strong'] : p >= 60 ? ['mid', 'Getting there'] : ['low', 'Needs practice'];
     return '<div class="grow"><div class="ghead"><span class="gnum">' + G.n + '</span><b>' + esc(G.name) + '</b><span class="pill ' + st[0] + '">' + st[1] + '</span></div>' +
@@ -2665,7 +3187,7 @@ function renderMom(){
       '<div class="lvl"><button type="button" class="step" data-step="-1" data-game="' + G.id + '" aria-label="Lower the level of ' + esc(G.name) + '"' + (g.level <= 1 ? ' disabled' : '') + '>' + MINUS + '</button>' +
       '<span class="lvtxt">Level ' + g.level + ' of ' + top + '<small>' + levelLabel(G.id, g.level) + '</small></span>' +
       '<button type="button" class="step" data-step="1" data-game="' + G.id + '" aria-label="Raise the level of ' + esc(G.name) + '"' + (g.level >= top ? ' disabled' : '') + '>+</button></div>' +
-      '<p class="goal" data-goal="' + goal + '">' + (g.level >= goal ? 'Goal reached: Level ' + goal + ' is one year ahead.' : 'Goal: <b>Level ' + goal + '</b>, ' + workName(levelGrade(G.id, goal)) + '.') + '</p>' +
+      '<p class="goal" data-goal="' + goal + '">' + (g.level >= goal ? 'Goal reached: Level ' + goal + ' is one year ahead.' : 'Goal: <b>Level ' + goal + '</b>, ' + levelWork(G.id, goal) + '.') + '</p>' +
       (g.s > 0 && g.level < top ? '<p class="stepnote">Getting harder: ' + Math.min(g.s, little ? 2 : 3) + ' of ' + (little ? 5 : 8) + ' questions in a round now come from Level ' + (g.level + 1) + '.</p>' : '') + '</div>';
   }).join('')).join('') + '<p class="hint">Each game starts at the level for ' + nm + '’s grade. The lesson changes every day. After a good day, the next day brings one more question from the next level, up to 3 in a round. After a very good day the game moves up a level, and after two hard days it moves down. A perfect round also moves a game up right away until it reaches the goal. After that it takes two strong rounds. Two weak rounds in a row move it down one level, so the practice fits. Use the buttons to change a level yourself.</p></section>';
 
@@ -2726,6 +3248,8 @@ function renderMom(){
   h += '<section><h2>This device</h2>' +
     '<label class="check" for="soundChk"><input id="soundChk" type="checkbox"' + (prefs.sound ? ' checked' : '') + '>Sounds</label>' +
     (canSpeak ? '<label class="check" for="readChk"><input id="readChk" type="checkbox"' + (prefs.read ? ' checked' : '') + '>Read each question aloud</label>' : '') +
+    '<label class="check" for="engChk"><input id="engChk" type="checkbox"' + (engOn ? ' checked' : '') + '>Show the English games</label>' +
+    '<p class="hint">' + (engOn ? 'The English games (letters, reading, spelling) go up to Grade 2 work.' : 'English is switched off. Its games (letters, reading, spelling, up to Grade 2 work) and the progress in them are kept, and this switch brings them back on this device.') + '</p>' +
     '<p class="hint" id="syncNote">' + esc(syncText()) + '</p></section>';
 
   $('#momBody').innerHTML = h;
@@ -2764,8 +3288,8 @@ function wire(){
     const b = e.target.closest('button'); if (!b) return;
     if (b.id === 'momBtn') askMom(); else if (b.dataset.game) startRound(b.dataset.game);
   });
-  $('#mixBtn').addEventListener('click', () => { startRound(prefs.subj === 'eng' && engOf(me()).length ? 'emix' : 'mix'); });
-  $('#subj').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b){ prefs.subj = b.dataset.subj === 'eng' ? 'eng' : 'math'; persist(); renderHome(); sfx('tick'); } });
+  $('#mixBtn').addEventListener('click', () => { startRound(SUBJ[subjNow(me())].mix); });
+  $('#subj').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b){ prefs.subj = SUBJ[b.dataset.subj] ? b.dataset.subj : 'math'; persist(); renderHome(); sfx('tick'); } });
   $('#momTop').addEventListener('click', askMom);
   $('#soundBtn').addEventListener('click', () => { prefs.sound = !prefs.sound; persist(); renderHome(); sfx('ok'); });
   $('#quitBtn').addEventListener('click', quit);
@@ -2822,6 +3346,11 @@ function wire(){
     else if (t.id === 'wkDays'){ commit({t:'wdays', p:P.id, n:+t.value, day:dayKey()}); renderMom(); }
     else if (t.id === 'wkTreat'){ commit({t:'wpick', k:keyOfNum(mondayOf(dayKey())), treat:t.value}); renderMom(); }
     else if (t.id === 'pwChk'){ commit({t:'pw', p:P.id, h:t.checked ? '' : '-'}); if (unlocked === P.id) unlocked = ''; renderMom(); }
+    else if (t.id === 'engChk'){
+      engOn = t.checked; try { localStorage.setItem(ENG_KEY, engOn ? '1' : '0'); } catch (e){}
+      if (!engOn && prefs.subj === 'eng'){ prefs.subj = 'math'; persist(); }
+      renderMom();
+    }
     else if (t.id === 'soundChk'){ prefs.sound = t.checked; persist(); sfx('ok'); }
     else if (t.id === 'readChk'){ prefs.read = t.checked; persist(); if (t.checked) say('I will read each question to you.'); }
   });
@@ -2853,9 +3382,10 @@ function start(hot){
     if (saved.prefs && typeof saved.prefs === 'object'){
       prefs.sound = saved.prefs.sound !== false; prefs.read = saved.prefs.read === true;
       if (typeof saved.prefs.player === 'string') prefs.player = saved.prefs.player;
-      prefs.subj = saved.prefs.subj === 'eng' ? 'eng' : 'math';
+      prefs.subj = SUBJ[saved.prefs.subj] ? saved.prefs.subj : 'math';
     }
   }
+  try { engOn = localStorage.getItem(ENG_KEY) === '1'; } catch (e){ engOn = false; }
   // First open from a personal link: take the players' names and grades from it. Ignored once anyone has played.
   if (STANDALONE && state.updatedAt === 0){
     const m = /[#&]kids=([^&]+)/.exec(location.hash || '');
