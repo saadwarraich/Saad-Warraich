@@ -289,6 +289,70 @@ button:disabled{cursor:default}
 .play.stretch .prompt::before{content:"\2605  Challenge";display:block;margin-bottom:2px;font-size:14px;font-weight:700;letter-spacing:.6px;color:var(--sun)}
 .stepnote{font-size:14.5px;line-height:1.35;color:var(--mint)}
 
+/* eggs, creatures, streaks, the star race and the lightning round */
+.egg{width:24px;height:29px;flex:none;margin-left:4px;transform-origin:50% 90%}
+.egg path{fill:none;stroke:var(--chalk);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.egg .shell{fill:var(--slab)}
+.egg .ck{opacity:0}
+.egg.s1 .c1,.egg.s2 .c1,.egg.s2 .c2,.egg.s3 .ck{opacity:1}
+.egg.s3 .shell{stroke:var(--sun)}
+.egg.tap{animation:wobble .5s}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-16deg)}75%{transform:rotate(16deg)}}
+@keyframes fadeout{to{opacity:0}}
+@keyframes comboup{0%{opacity:0;transform:scale(.4)}15%{opacity:1;transform:scale(1.14)}25%{opacity:1;transform:scale(1)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.play{position:relative}
+.comboBox{position:absolute;right:76px;top:19px;z-index:2;padding:5px 13px;border-radius:17px 17px 4px 17px;background:var(--sun);color:var(--ink);font-weight:700;font-size:16px;line-height:1.5;white-space:nowrap;pointer-events:none;opacity:0;transform-origin:100% 70%}
+.comboBox.on{animation:comboup 1.25s both}
+.hatch{position:relative;width:110px;height:104px;flex:none;display:grid;place-items:center}
+.hatch .egg{position:absolute;width:72px;height:88px;margin:0;animation:wobble .45s 3,fadeout .3s 1.35s forwards}
+.hatch .pet{font-size:76px;line-height:1;animation:hatchpop .55s 1.45s both}
+@keyframes hatchpop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.25);opacity:1}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.hatch .egg,.hatch .pet{animation-delay:0s!important}}
+/* the done screen sits in the middle when there is room, and starts at the top (so it can be scrolled) when there is not */
+#done{position:relative;justify-content:flex-start}
+#done::before,#done::after{content:'';flex:1 1 0;min-height:0}
+#done::before{margin-bottom:-14px}
+#done::after{margin-top:-14px}
+@media (max-height:620px){#done{gap:9px}#done::before{margin-bottom:-9px}#done::after{margin-top:-9px}#done h2{font-size:34px}#done .bigstar{width:48px;height:48px}.hatch{width:92px;height:84px}.hatch .egg{width:58px;height:70px}.hatch .pet{font-size:60px}.hatchLine,#done .doneLine,#done .doneLevel{font-size:17px}#done .doneBtns{margin-top:2px;gap:9px}}
+.confetti{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;pointer-events:none}
+.confetti i{position:absolute;top:-18px;width:9px;height:14px;border-radius:2px;animation:fall 1.8s cubic-bezier(.3,.15,.6,1) both}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translateY(110vh) rotate(600deg);opacity:0}}
+.hatchLine{font-weight:700;font-size:19px;color:var(--sun);max-width:20em}
+.funrow{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.fun{appearance:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:66px;padding:8px 3px;border:2px dashed var(--seam);border-radius:16px 20px 15px 22px/20px 15px 22px 16px;background:transparent;color:var(--chalk);font-weight:700;font-size:14.5px;line-height:1.2;text-align:center}
+.fun .fp{font-size:24px;line-height:1.1}
+.fun small{font-weight:400;font-size:12.5px;color:var(--dim)}
+.hibud{font-size:28px;margin-left:8px;vertical-align:-3px}
+.chip .av.bud{background:transparent!important;font-size:22px}
+.book{gap:14px}
+.book .bar h1{flex:1}
+.bookCount{font-weight:700;color:var(--sun);font-size:18px}
+.budline{font-size:16.5px;color:var(--dim)}
+.budline b{color:var(--chalk)}
+.petset h3{font-size:19px;margin:6px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.petset h3 small{font-family:Andika,sans-serif;font-size:14px;color:var(--dim);font-weight:400}
+.pets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.petc{appearance:none;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:88px;padding:6px 2px;border:2px solid var(--seam);border-radius:14px;background:var(--slab);color:var(--chalk);font-size:12.5px;line-height:1.15;text-align:center}
+.petc .pp{font-size:36px;line-height:1.1}
+.petc.none{border-style:dashed;background:transparent}
+.petc.none .pp{font-family:'Cabin Sketch',sans-serif;font-size:30px;color:var(--seam)}
+.petc.gold{border-color:var(--sun)}
+.petc.mine{box-shadow:0 0 0 3px var(--mint)}
+.petc .cnt{position:absolute;top:3px;right:6px;font-size:12px;font-weight:700;color:var(--sun)}
+.lane{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;padding:10px 0 12px;border-bottom:2px dashed var(--seam)}
+.lane .nm{font-weight:700;font-size:17px}
+.lane.me .nm{color:var(--sun)}
+.lane .st{font-weight:700;color:var(--sun);font-size:18px}
+.lane .track{grid-column:1/-1;position:relative;height:36px;border-bottom:3px solid var(--seam)}
+.lane .runner{position:absolute;bottom:0;transform:translateX(-50%);font-size:26px;line-height:1.15}
+.lane .runner.letter{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;color:var(--ink);bottom:4px}
+.bests{display:flex;flex-direction:column;gap:6px;color:var(--dim)}
+.bests b{color:var(--chalk)}
+.pips.z{flex-wrap:nowrap;align-items:center;gap:10px}
+.zbar{flex:1;height:14px;border:2px solid var(--seam);border-radius:9px;overflow:hidden}
+.zbar i{display:block;height:100%;background:var(--sun)}
+.zscore{font-weight:700;font-size:20px;color:var(--sun);min-width:1.6em;text-align:right}
+
 /* secret codes: four dots and a number pad */
 #lock h2{font-size:34px;line-height:1.15}
 #lock .who{justify-content:center;max-width:460px}
@@ -387,6 +451,18 @@ button:disabled{cursor:default}
   .play.stretch .prompt::before{font-size:18px}
   .stepnote{font-size:18px}
   #lock h2{font-size:44px}
+  .fun{font-size:18px;min-height:86px}
+  .fun .fp{font-size:32px}
+  .fun small{font-size:15px}
+  .pets{grid-template-columns:repeat(6,1fr);gap:10px}
+  .petc{min-height:112px;font-size:15px}
+  .petc .pp{font-size:48px}
+  .comboBox{font-size:21px;padding:6px 16px;border-radius:22px 22px 5px 22px}
+  .egg{width:31px;height:37px}
+  .hatch{width:150px;height:140px}
+  .hatch .egg{width:96px;height:116px}
+  .hatch .pet{font-size:104px}
+  .hatchLine{font-size:24px}
   .pad{grid-template-columns:repeat(3,100px);gap:14px}
   .pad button{height:84px;font-size:38px}
   .pad button.soft{font-size:24px}
@@ -426,7 +502,7 @@ button:disabled{cursor:default}
 
     <div class="hero">
       <div class="who" id="who" role="group" aria-label="Who is playing"></div>
-      <p class="hi">Hi, <span id="hiName"></span>!</p>
+      <p class="hi">Hi, <span id="hiName"></span>!<span id="hiBud" class="hibud" aria-hidden="true"></span></p>
       <div class="today">
         <div class="hops" id="hops" role="img" aria-label="Rounds played today"></div>
         <p class="todayNote" id="todayNote"></p>
@@ -438,6 +514,7 @@ button:disabled{cursor:default}
         <span id="mixText">Play today's math mix</span>
       </button>
       <p class="lessonNote" id="lessonNote"></p>
+      <div class="funrow" id="funrow"></div>
     </div>
 
     <div class="wkcard" id="wkcard">
@@ -468,6 +545,7 @@ button:disabled{cursor:default}
       </button>
       <span id="saySpacer" class="spacer" hidden></span>
     </div>
+    <div id="comboBox" class="comboBox" aria-live="polite"></div>
     <p id="prompt" class="prompt"></p>
     <div class="stage"><svg id="stage" viewBox="0 0 360 176" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
     <div id="eq" class="eq"></div>
@@ -477,9 +555,11 @@ button:disabled{cursor:default}
 
   <section id="done" class="screen fin" hidden>
     <svg class="cheer" id="cheer" viewBox="-14 -14 28 28" aria-hidden="true"></svg>
+    <div id="hatch" class="hatch" hidden></div>
     <h2 id="doneTitle">Great work!</h2>
     <div id="doneStars" class="bigstars" role="img"></div>
     <p id="doneLine" class="doneLine"></p>
+    <p id="hatchLine" class="hatchLine" hidden></p>
     <p id="doneLevel" class="doneLevel" hidden></p>
     <p id="doneToday" class="doneToday"></p>
     <p id="doneWeek" class="doneLevel" hidden></p>
@@ -487,6 +567,7 @@ button:disabled{cursor:default}
       <button id="giftGo" class="big" type="button" hidden>Open your surprise</button>
       <button id="againBtn" class="big" type="button">Play again</button>
       <button id="homeBtn" class="plain" type="button">Pick another game</button>
+      <button id="bookGo" class="link" type="button" hidden>See my creatures</button>
     </div>
   </section>
 
@@ -499,6 +580,29 @@ button:disabled{cursor:default}
     <div class="doneBtns">
       <button id="giftHome" class="big" type="button">Back to the games</button>
     </div>
+  </section>
+
+  <section id="book" class="screen mom book" hidden>
+    <header class="bar">
+      <button id="bookBack" class="icon" type="button" aria-label="Back to the games">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h1>My creatures</h1>
+      <span id="bookCount" class="bookCount"></span>
+    </header>
+    <p id="budLine" class="budline"></p>
+    <div id="bookBody"></div>
+  </section>
+
+  <section id="race" class="screen mom book" hidden>
+    <header class="bar">
+      <button id="raceBack" class="icon" type="button" aria-label="Back to the games">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h1>Star race</h1>
+    </header>
+    <p class="budline">Stars won in rounds this week. A new race starts every Monday.</p>
+    <div id="raceBody"></div>
   </section>
 
   <section id="lock" class="screen fin" hidden>
@@ -2228,7 +2332,7 @@ let dbDoc = null, pushing = false, cloud = 'wait', localOK = true, gen0 = 0, las
 // grade: the child's school year (0 Kindergarten, 1 Grade 1, -3 age 2) as of the school year that began in gy.
 function newPlayer(id, name, kind, grade, gy){
   const g = {}; Object.keys(BYID).forEach(k => { g[k] = {level:1, rounds:0, q:0, first:0, h:'', run:0, weak:0, s:0, dd:'', dn:0, dc:0, df:0, wd:0}; });
-  return {id, name, kind:KINDS.indexOf(kind) >= 0 ? kind : 'auto', grade:Number.isFinite(grade) ? clamp(Math.round(grade), -3, 8) : 0, gy:Number.isFinite(gy) ? gy : schoolYear(), stars:0, games:g, facts:{}, days:{}, wk:{n:5, b:'', wins:[]}, pl:1, pw:''};
+  return {id, name, kind:KINDS.indexOf(kind) >= 0 ? kind : 'auto', grade:Number.isFinite(grade) ? clamp(Math.round(grade), -3, 8) : 0, gy:Number.isFinite(gy) ? gy : schoolYear(), stars:0, games:g, facts:{}, days:{}, wk:{n:5, b:'', wins:[]}, pl:1, pw:'', bud:'', pets:{}, zap:{b:0, d:'', t:0}};
 }
 // Three players to start with: Grade 1, Kindergarten and age 2, as of fall 2026.
 // This copy sits at a public address, so it names nobody: a personal link (#kids=Name.grade,...) fills the names in.
@@ -2329,6 +2433,9 @@ function normPlayer(a, i){
   const P = newPlayer(id, name, hasGrade ? a.kind : 'auto', grade, hasGrade ? num(a.gy, 2020, 2100) : 2026);
   P.stars = num(a.stars);
   P.pw = a.pw === '-' || okHash(a.pw) ? a.pw : '';
+  if (a.pets && typeof a.pets === 'object') Object.keys(a.pets).forEach(k => { if (CRE[k]) P.pets[k] = num(a.pets[k], 1, 99); });
+  P.bud = typeof a.bud === 'string' && CRE[a.bud] && P.pets[a.bud] ? a.bud : '';
+  if (a.zap && typeof a.zap === 'object'){ P.zap.b = num(a.zap.b, 0, 200); P.zap.d = isDay(a.zap.d) ? a.zap.d : ''; P.zap.t = num(a.zap.t, 0, 999); }
   Object.keys(BYID).forEach(k => {
     const s = a.games && a.games[k], b = P.games[k];
     if (!s || typeof s !== 'object'){ if (isUpper(k) || (EL[k] && EL[k].band)) b.level = startOf(k, P.grade); return; }
@@ -2396,7 +2503,9 @@ function okDelta(d){
   if (d.t === 'lock') return d.h === '' || okHash(d.h);
   if (d.t === 'day') return isDay(d.day);
   if (d.t === 'wopen' || d.t === 'wgiven') return isDay(d.k);
-  return d.t === 'round' && /^\d{4}-\d{2}-\d{2}$/.test(d.day) && Array.isArray(d.res) && d.res.every(r => Array.isArray(r) && !!BYID[r[0]] && (r[1] === '' || !!parseFact(String(r[1]))));
+  if (d.t === 'bud') return d.b === '' || !!CRE[d.b];
+  if (d.t === 'zap') return isDay(d.day) && Number.isInteger(d.n) && d.n >= 0 && d.n <= 200 && (d.pet === undefined || !!CRE[d.pet]);
+  return d.t === 'round' && (d.pet === undefined || !!CRE[d.pet]) && /^\d{4}-\d{2}-\d{2}$/.test(d.day) && Array.isArray(d.res) && d.res.every(r => Array.isArray(r) && !!BYID[r[0]] && (r[1] === '' || !!parseFact(String(r[1]))));
 }
 function prune(P){
   const dk = Object.keys(P.days).sort(); while (dk.length > 70) delete P.days[dk.shift()];
@@ -2463,6 +2572,7 @@ function apply(st, d){
     if (d.done){
       const stars = num(d.stars, 0, 3), N = core;
       day.r++; day.s += stars; P.stars += stars;
+      if (d.pet && CRE[d.pet]) P.pets[d.pet] = Math.min(99, (P.pets[d.pet] || 0) + 1); // the egg this round hatched
       const G = P.games[d.game];
       if (G && N){
         G.rounds++;
@@ -2494,11 +2604,17 @@ function apply(st, d){
   } else if (d.t === 'grade'){
     P.grade = clamp(Math.round(d.grade), -3, 8); P.gy = num(d.gy, 2020, 2100); placeFresh(P);
   } else if (d.t === 'reset'){
-    const n = P.wk.n, pw = P.pw; Object.assign(P, newPlayer(P.id, P.name, P.kind, P.grade, P.gy)); P.wk.n = n; P.pw = pw; placeFresh(P);
+    const n = P.wk.n, pw = P.pw, bud = P.bud, pets = P.pets, zap = P.zap; Object.assign(P, newPlayer(P.id, P.name, P.kind, P.grade, P.gy)); P.wk.n = n; P.pw = pw; P.bud = bud; P.pets = pets; P.zap = zap; placeFresh(P); // creatures are kept
   } else if (d.t === 'remove'){
     if (st.players.length > 1) st.players = st.players.filter(x => x !== P);
   } else if (d.t === 'wdays'){
     P.wk.n = clamp(Math.round(d.n), 3, 7); checkWin(st, P, d.day);
+  } else if (d.t === 'bud'){
+    if (d.b === '' || (CRE[d.b] && P.pets[d.b])) P.bud = d.b;
+  } else if (d.t === 'zap'){
+    // A lightning round: the best score, and how many were played that day. The first one of a day can hatch an egg.
+    const z = P.zap; z.b = Math.max(z.b, d.n); z.t = z.d === d.day ? z.t + 1 : 1; z.d = d.day;
+    if (d.pet && CRE[d.pet]) P.pets[d.pet] = Math.min(99, (P.pets[d.pet] || 0) + 1);
   } else if (d.t === 'pw'){
     P.pw = d.h;
   } else if (d.t === 'day'){
@@ -2611,7 +2727,8 @@ async function initCloud(tries){
   } catch (e){ setCloud('off'); }
 }
 function refreshIdle(){
-  if (screen === 'lock'){ if (lk && !codesOn() && lk.mode !== 'set1' && lk.mode !== 'set2') lockBack(); else drawLock(); }
+  if (screen === 'book' || screen === 'race'){ if (!openFor(me())) lockTo('who'); else if (screen === 'book') renderBook(); else renderRace(); }
+  else if (screen === 'lock'){ if (lk && !codesOn() && lk.mode !== 'set1' && lk.mode !== 'set2') lockBack(); else drawLock(); }
   else if (screen === 'home'){ if (openFor(me())) renderHome(); else lockTo('who'); }
   else if (screen === 'mom'){ if (codesOn() && !momOK) goHome(); else if (!(document.activeElement && document.activeElement.id === 'nameInput')) renderMom(); }
 }
@@ -2634,6 +2751,8 @@ function sfx(n){
     else if (n === 'no') tone(220, t, 0.18, 'sine', 0.12);
     else if (n === 'tick') tone(880, t, 0.05, 'sine', 0.06);
     else if (n === 'win') [523, 659, 784, 1047].forEach((f, i) => tone(f, t + i * 0.12, 0.26, 'triangle'));
+    else if (n === 'combo') [784, 988, 1319].forEach((f, i) => tone(f, t + 0.2 + i * 0.07, 0.16, 'triangle', 0.1));
+    else if (n === 'hatch') [659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, t + 1.42 + i * 0.09, 0.24, 'triangle'));
   } catch (e){}
 }
 let canSpeak = false;
@@ -2653,7 +2772,7 @@ function hush(){ try { if (canSpeak) window.speechSynthesis.cancel(); } catch (e
 
 /* ---------- playing a round ---------- */
 let screen = 'home', round = null, cur = null, busy = false, token = 0, timers = [], lastGame = 'mix';
-function show(id){ ['home', 'game', 'done', 'gift', 'mom', 'lock'].forEach(s => { $('#' + s).hidden = s !== id; }); screen = id; $('#' + id).scrollTop = 0; }
+function show(id){ ['home', 'game', 'done', 'gift', 'mom', 'lock', 'book', 'race'].forEach(s => { $('#' + s).hidden = s !== id; }); screen = id; $('#' + id).scrollTop = 0; }
 function later(fn, ms){ const my = token; timers.push(setTimeout(() => { if (my === token) fn(); }, ms)); }
 function stopTimers(){ timers.forEach(clearTimeout); timers = []; token++; }
 
@@ -2742,8 +2861,9 @@ function buildRound(game){
 }
 function startRound(game){
   if (!openFor(me())){ lockTo('who'); return; } // secret codes: this child's games are closed again
+  if (game === 'zap'){ startZap(); return; }
   lastGame = game;
-  round = {game, p:me().id, qs:buildRound(game), i:0, res:[]};
+  round = {game, p:me().id, qs:buildRound(game), i:0, res:[], combo:0};
   show('game'); showQuestion();
 }
 function setNote(html, cls){ const n = $('#note'); n.className = 'note' + (cls ? ' ' + cls : ''); n.innerHTML = html; }
@@ -2755,8 +2875,17 @@ function idleNote(){
 }
 function renderPips(){
   const p = $('#pips'); let s = '';
+  $('#game').classList.toggle('zap', !!round.zap);
+  if (round.zap){
+    p.className = 'pips z'; p.innerHTML = '<span class="zbar"><i style="width:' + Math.max(0, Math.round(round.left / round.total * 100)) + '%"></i></span><b class="zscore">' + round.score + '</b>';
+    p.setAttribute('aria-label', round.left + ' seconds left, ' + round.score + ' right'); return;
+  }
+  p.className = 'pips';
   round.qs.forEach((q, i) => { const r = round.res[i]; s += '<i class="pip' + (r ? (r[2] ? ' ok' : ' help') : (i === round.i ? ' now' : '')) + '"></i>'; });
-  p.innerHTML = s; p.setAttribute('aria-label', 'Question ' + Math.min(round.i + 1, round.qs.length) + ' of ' + round.qs.length);
+  // the egg cracks a little more with every answer that is right on the first try
+  const got = round.res.filter(r => r && r[2]).length;
+  p.innerHTML = s + eggPic(Math.min(3, Math.floor(got * 3 / round.qs.length + 0.001)), round.wob ? 'tap' : ''); round.wob = false;
+  p.setAttribute('aria-label', 'Question ' + Math.min(round.i + 1, round.qs.length) + ' of ' + round.qs.length);
 }
 function renderEq(){
   const q = cur, e = $('#eq');
@@ -2786,7 +2915,8 @@ function showQuestion(){
   $('#eq').classList.toggle('sent', !!q.sent);
   renderPips(); renderEq(); renderAnswers(); renderStage(); idleNote();
   if (q.flash) later(hideFlash, 2600);
-  if (prefs.read) say(q.say);
+  if (prefs.read && !round.zap) say(q.say); // no reading aloud against the clock
+  if (!round.zap) $('#comboBox').classList.remove('on'); // in a lightning round the bubble outlasts the question
 }
 function hideFlash(){
   const q = cur;
@@ -2855,6 +2985,7 @@ function showMe(){
   later(done, gap * targets.length + 400);
 }
 function answer(v, btn){
+  if (round && round.zap){ zapAnswer(v, btn); return; }
   const q = cur; if (!q || q.solved || busy || q.mode === 'tapall') return;
   if (v === q.answer){
     q.solved = true; q.hidden = false;
@@ -2863,7 +2994,9 @@ function answer(v, btn){
     round.res[round.i] = [q.game, q.fact, ok ? 1 : 0, ok && !q.help ? 1 : 0, q.stretch ? 1 : 0];
     $$('.ans').forEach(b => { b.disabled = true; b.classList.remove('go'); });
     btn.classList.add('ok');
+    round.combo = ok ? (round.combo || 0) + 1 : 0; round.wob = ok;
     sfx('ok'); setNote(esc(q.yes), 'good'); renderEq(); renderPips();
+    if (round.combo === 3 || round.combo === 5 || round.combo >= 8) comboShow(round.combo);
     let wait = q.little ? 1600 : 1350;
     if (q.game === 'hop'){
       if (q.landed) settleHops(q);
@@ -2885,19 +3018,21 @@ function finish(){
   const skipped = res.filter(r => r[4] && !r[2]).length; // Challenge questions that were missed do not cost a star
   const ratio = N - skipped ? first / (N - skipped) : 0, stars = ratio >= 0.875 ? 3 : ratio >= 0.6 ? 2 : 1;
   const game = round.game, pid = round.p, level = () => { const P = byId(pid); return P && P.games[game] ? P.games[game].level : 0; };
-  const before = level();
-  commit({t:'round', p:pid, day:dayKey(), game, res, stars, done:true});
+  const before = level(), P0 = byId(pid), pet = P0 ? hatch(P0, stars) : '', isNew = !!pet && !P0.pets[pet];
+  const d = {t:'round', p:pid, day:dayKey(), game, res, stars, done:true}; if (pet) d.pet = pet;
+  commit(d);
   const after = level();
   round = null; cur = null;
-  showDone(stars, first, N, before, after, game);
+  showDone(stars, first, N, before, after, game, pet, isNew);
 }
 function quit(){
+  if (round && round.zap){ zapStop(); stopTimers(); hush(); round = null; cur = null; goHome(); return; } // a lightning round that is stopped is not saved
   stopTimers(); hush();
   if (round){ const res = round.res.filter(Boolean); if (res.length) commit({t:'round', p:round.p, day:dayKey(), game:round.game, res, stars:0, done:false}); }
   round = null; cur = null;
   goHome();
 }
-function showDone(stars, first, N, before, after, game){
+function showDone(stars, first, N, before, after, game, pet, isNew){
   $('#doneTitle').textContent = stars === 3 ? 'Superstar!' : stars === 2 ? 'Great work!' : 'You did it!';
   const box = $('#doneStars');
   box.innerHTML = [1, 2, 3].map(i => '<svg viewBox="-14 -14 28 28" class="bigstar' + (i <= stars ? ' on' : '') + '" style="animation-delay:' + (i * 180) + 'ms"><path d="' + STAR + '"/></svg>').join('');
@@ -2913,7 +3048,9 @@ function showDone(stars, first, N, before, after, game){
   dw.hidden = !(wait || (!W.win && r === W.need));
   dw.textContent = wait ? 'You filled every box this week!' : 'Today’s box is filled: ' + W.filled + ' of ' + W.target + ' this week.';
   $('#giftGo').hidden = !wait; $('#againBtn').className = wait ? 'plain' : 'big';
-  show('done'); sfx('win');
+  showHatch(pet, isNew, pet ? P.pets[pet] : 0);
+  confetti(stars === 3 || isNew ? (pet ? 1450 : 0) : -1);
+  show('done'); sfx('win'); if (pet) sfx('hatch');
 }
 function goHome(){ if (!openFor(me())){ lockTo('who'); return; } renderHome(); show('home'); pullSoon(); }
 
@@ -2921,10 +3058,140 @@ function goHome(){ if (!openFor(me())){ lockTo('who'); return; } renderHome(); s
 const initial = n => (Array.from(String(n).trim())[0] || '?').toUpperCase();
 function chips(withAdd, none){
   const cur = none ? null : me();
-  return state.players.map((P, i) => '<button type="button" class="chip' + (P === cur ? ' on' : '') + '" data-p="' + P.id + '" aria-pressed="' + (P === cur ? 'true' : 'false') + '"><span class="av" style="background:' + TINTS[i % 4] + '">' + esc(initial(P.name)) + '</span><span class="nm">' + esc(P.name) + '</span></button>').join('') +
+  return state.players.map((P, i) => '<button type="button" class="chip' + (P === cur ? ' on' : '') + '" data-p="' + P.id + '" aria-pressed="' + (P === cur ? 'true' : 'false') + '"><span class="av' + (face(P) ? ' bud' : '') + '" style="background:' + TINTS[i % 4] + '">' + (face(P) || esc(initial(P.name))) + '</span><span class="nm">' + esc(P.name) + '</span></button>').join('') +
     (withAdd && state.players.length < 8 ? '<button type="button" class="chip add" data-add="1">+ Add a player</button>' : '');
 }
 function pickPlayer(id){ if (byId(id)){ prefs.player = id; persist(); } }
+
+/* ---------- eggs and creatures ---------- */
+// Every finished round hatches an egg. Sixty creatures in five sets: tier 1 is easy to find, tier 3 is rare.
+const SETS = [
+  {name:'Farm friends', tier:1, list:'dog:🐶:Puppy|cat:🐱:Kitten|rabbit:🐰:Bunny|hamster:🐹:Hamster|cow:🐮:Cow|pig:🐷:Piglet|chick:🐥:Chick|pony:🐴:Pony|sheep:🐑:Sheep|duck:🦆:Duck|goat:🐐:Goat|rooster:🐓:Rooster'},
+  {name:'Forest folk', tier:1, list:'fox:🦊:Fox|bear:🐻:Bear|owl:🦉:Owl|hedgehog:🦔:Hedgehog|squirrel:🐿️:Squirrel|deer:🦌:Deer|wolf:🐺:Wolf|frog:🐸:Frog|bee:🐝:Bee|butterfly:🦋:Butterfly|ladybug:🐞:Ladybug|raccoon:🦝:Raccoon'},
+  {name:'Jungle crew', tier:2, list:'lion:🦁:Lion|tiger:🐯:Tiger|monkey:🐵:Monkey|elephant:🐘:Elephant|giraffe:🦒:Giraffe|zebra:🦓:Zebra|rhino:🦏:Rhino|parrot:🦜:Parrot|croc:🐊:Crocodile|gorilla:🦍:Gorilla|panda:🐼:Panda|koala:🐨:Koala'},
+  {name:'Ocean pals', tier:2, list:'fish:🐠:Reef Fish|puffer:🐡:Pufferfish|shark:🦈:Shark|octopus:🐙:Octopus|dolphin:🐬:Dolphin|whale:🐳:Whale|crab:🦀:Crab|squid:🦑:Squid|turtle:🐢:Sea Turtle|lobster:🦞:Lobster|penguin:🐧:Penguin|shrimp:🦐:Shrimp'},
+  {name:'Legends', tier:3, list:'trex:🦖:T-Rex|longneck:🦕:Longneck|dragon:🐉:Dragon|jade:🐲:Jade Dragon|unicorn:🦄:Unicorn|alien:👽:Alien|robot:🤖:Robot|invader:👾:Space Monster|ghost:👻:Friendly Ghost|eagle:🦅:Eagle|peacock:🦚:Peacock|bluewhale:🐋:Blue Whale'}
+];
+const CRE = Object.create(null), CRE_LIST = []; // no borrowed keys: only a real creature's id finds anything
+SETS.forEach(S => { S.ids = S.list.split('|').map(t => { const part = t.split(':'), c = {id:part[0], pic:part[1], name:part[2], tier:S.tier}; CRE[c.id] = c; CRE_LIST.push(c); return c.id; }); });
+// Which creature hatches: a better round finds rarer ones, and one the child does not have yet is more likely than a repeat.
+function hatch(P, stars){
+  const r = Math.random(), odds = stars >= 3 ? [0.45, 0.85] : stars === 2 ? [0.62, 0.94] : [0.82, 2];
+  let pool = CRE_LIST.filter(c => c.tier === (r < odds[0] ? 1 : r < odds[1] ? 2 : 3));
+  const unseen = pool.filter(c => !P.pets[c.id]);
+  if (unseen.length && Math.random() < 0.8) pool = unseen;
+  return pick(pool).id;
+}
+const petCount = P => CRE_LIST.filter(c => P.pets[c.id]).length;
+const face = P => (P.bud && CRE[P.bud] ? CRE[P.bud].pic : ''); // the child's buddy, if one is chosen
+const ordinal = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd', 'th', 'th', 'th', 'th', 'th', 'th'][n % 10]);
+// Stars won in rounds since Monday: the star race. Everyone plays at their own level, so the race is fair.
+function weekStars(P){ const mon = mondayOf(dayKey()); let n = 0; for (let i = 0; i < 7; i++){ const v = P.days[keyOfNum(mon + i)]; if (v) n += v.s || 0; } return n; }
+// A chalk egg. stage 0 to 3: how far it has cracked.
+const eggPic = (stage, cls) => '<svg class="egg s' + stage + (cls ? ' ' + cls : '') + '" viewBox="-11 -13 22 27" aria-hidden="true"><path class="shell" d="M0-11C5.5-11 9-3 9 3.5 9 9 5 12.5 0 12.5S-9 9-9 3.5C-9-3-5.5-11 0-11Z"/><path class="ck c1" d="M-8.6 2L-4.5-1-1.5 2.5 2-1 5 2.5 8.6 0"/><path class="ck c2" d="M-3-8L-.5-5 2-7.5"/><path class="ck c3" d="M-6 8L-2.5 6 0 9 3.5 6.5"/></svg>';
+function showHatch(pet, isNew, count, other){
+  const c = pet && CRE[pet], box = $('#hatch'), line = $('#hatchLine');
+  box.hidden = !c; $('#cheer').style.display = c ? 'none' : '';
+  box.innerHTML = c ? eggPic(3) + '<span class="pet">' + c.pic + '</span>' : '';
+  line.hidden = !c && !other;
+  line.textContent = c ? 'Your egg hatched: ' + c.name + '!' + (isNew ? ' It is new.' : ' You have ' + count + ' now.') : other || '';
+  $('#bookGo').hidden = !c;
+}
+// Chalk confetti over the done screen: for a three-star round, a new creature or a new best. It never takes a tap.
+function confetti(wait){
+  const old = $('#confetti'); if (old) old.remove();
+  if (wait < 0 || reduced) return;
+  const box = document.createElement('div'); box.id = 'confetti'; box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
+  let h = '';
+  for (let i = 0; i < 28; i++) h += '<i style="left:' + rnd(2, 96) + '%;background:' + pick(TINTS) + ';animation-delay:' + (wait + rnd(0, 45) * 10) + 'ms;animation-duration:' + (1400 + rnd(0, 70) * 10) + 'ms"></i>';
+  box.innerHTML = h; $('#done').appendChild(box);
+}
+function renderBook(){
+  const P = me(), n = petCount(P), b = P.bud && CRE[P.bud];
+  $('#bookCount').textContent = n + ' of ' + CRE_LIST.length;
+  $('#budLine').innerHTML = b ? 'Your buddy is <b>' + b.pic + ' ' + esc(b.name) + '</b>. Tap another creature to change it.' : n ? 'Tap a creature to make it your buddy.' : 'Finish a round to hatch your first egg.';
+  $('#bookBody').innerHTML = SETS.map(S => '<div class="petset"><h3>' + S.name + '<small>' + S.ids.filter(id => P.pets[id]).length + ' of ' + S.ids.length + (S.tier === 3 ? ', rare' : '') + '</small></h3><div class="pets">' + S.ids.map(id => {
+    const c = CRE[id], k = P.pets[id] || 0;
+    return k ? '<button type="button" class="petc' + (k >= 3 ? ' gold' : '') + (P.bud === id ? ' mine' : '') + '" data-pet="' + id + '" aria-label="' + esc(c.name) + (P.bud === id ? ', your buddy' : '') + '"><span class="pp">' + c.pic + '</span>' + esc(c.name) + (k > 1 ? '<span class="cnt">×' + k + '</span>' : '') + '</button>'
+      : '<span class="petc none"><span class="pp">?</span></span>';
+  }).join('') + '</div></div>').join('');
+}
+function openBook(){ if (!openFor(me())){ lockTo('who'); return; } renderBook(); show('book'); }
+function renderRace(){
+  const cur = me(), rows = state.players.map((P, i) => ({P, i, s:weekStars(P)})).sort((a, b) => b.s - a.s || a.i - b.i), top = Math.max(12, rows[0].s);
+  const bests = state.players.filter(P => P.zap.b > 0).sort((a, b) => b.zap.b - a.zap.b);
+  $('#raceBody').innerHTML = rows.map(r => '<div class="lane' + (r.P === cur ? ' me' : '') + '"><span class="nm">' + esc(r.P.name) + '</span><span class="st">★ ' + r.s + '</span><div class="track"><span class="runner' + (face(r.P) ? '' : ' letter') + '" style="left:' + Math.round(6 + 88 * r.s / top) + '%' + (face(r.P) ? '' : ';background:' + TINTS[r.i % 4]) + '">' + (face(r.P) || esc(initial(r.P.name))) + '</span></div></div>').join('') +
+    (bests.length ? '<section><h2>Lightning bests</h2><div class="bests">' + bests.map(P => '<span><b>' + esc(P.name) + '</b>: ' + P.zap.b + ' right in one minute</span>').join('') + '</div></section>' : '');
+}
+function openRace(){ if (!openFor(me())){ lockTo('who'); return; } renderRace(); show('race'); }
+
+/* ---------- the lightning round ---------- */
+// One minute of quick facts. A wrong tap shows the right answer and moves on. It is a bonus: it does not count as a round.
+let zapNext = 0;
+function zapQuestion(){
+  const P = byId(round.p), up = !!P && kindOf(P) === 'upper';
+  let q = null;
+  for (let i = 0; i < 12; i++){
+    const g = up ? pick(['utimes', 'udiv']) : pick(['add', 'sub', 'add', 'sub', 'make']);
+    q = gen[g](up ? 1 : Math.min(P ? P.games[g].level : 1, 4), null);
+    if (q.key !== round.lastKey) break;
+  }
+  round.lastKey = q.key; round.qs = [q]; round.i = 0; round.res = [];
+  showQuestion();
+}
+function zapTick(){
+  if (!round || !round.zap) return;
+  round.left--; renderPips();
+  if (round.left <= 0) zapEnd(); else round.timer = setTimeout(zapTick, 1000);
+}
+function startZap(){
+  const P = me(); if (kindOf(P) === 'little') return;
+  lastGame = 'zap';
+  round = {game:'zap', zap:true, p:P.id, qs:[], i:0, res:[], score:0, combo:0, left:60, total:60, lastKey:'', timer:0};
+  $('#comboBox').classList.remove('on'); // a bubble left over from the round before
+  show('game'); zapQuestion();
+  round.timer = setTimeout(zapTick, 1000);
+}
+function zapStop(){ if (round && round.timer) clearTimeout(round.timer); clearTimeout(zapNext); }
+function zapAnswer(v, btn){
+  const q = cur; if (!q || q.solved || busy) return;
+  const ok = v === q.answer;
+  q.solved = true;
+  $$('.ans').forEach(b => { b.disabled = true; b.classList.remove('go'); if (!ok && +b.dataset.v === q.answer) b.classList.add('ok'); }); // a miss shows the right one
+  btn.classList.add(ok ? 'ok' : 'no'); sfx(ok ? 'ok' : 'no');
+  if (ok){ round.score++; round.combo++; if (round.combo % 5 === 0) comboShow(round.combo); } else round.combo = 0;
+  renderEq(); renderPips();
+  zapNext = setTimeout(() => { if (round && round.zap) zapQuestion(); }, ok ? 280 : 900);
+}
+function zapEnd(){
+  const n = round.score, pid = round.p, P = byId(pid), day = dayKey();
+  zapStop(); stopTimers(); hush();
+  const best = P ? P.zap.b : 0, firstToday = !!P && P.zap.d !== day, stars = n >= 15 ? 3 : n >= 10 ? 2 : n >= 5 ? 1 : 0;
+  const pet = P && firstToday && n >= 5 ? hatch(P, stars) : '', isNew = !!pet && !P.pets[pet];
+  const d = {t:'zap', p:pid, day, n}; if (pet) d.pet = pet;
+  commit(d);
+  round = null; cur = null;
+  $('#doneTitle').textContent = n > best && best > 0 ? 'A new best!' : 'Time is up!';
+  const box = $('#doneStars');
+  box.innerHTML = [1, 2, 3].map(i => '<svg viewBox="-14 -14 28 28" class="bigstar' + (i <= stars ? ' on' : '') + '" style="animation-delay:' + (i * 180) + 'ms"><path d="' + STAR + '"/></svg>').join('');
+  box.setAttribute('aria-label', stars + ' of 3 stars');
+  $('#doneLine').textContent = n + ' right in one minute.' + (best > 0 ? ' Your best: ' + Math.max(best, n) + '.' : '');
+  $('#doneLevel').hidden = true; $('#doneWeek').hidden = true; $('#giftGo').hidden = true; $('#againBtn').className = 'big';
+  $('#doneToday').textContent = 'A lightning round is a bonus. It does not count as one of today’s rounds.';
+  const P2 = byId(pid);
+  showHatch(pet, isNew, pet && P2 ? P2.pets[pet] : 0, pet ? '' : n < 5 ? 'Get 5 right to hatch an egg.' : 'One lightning egg a day. Come back tomorrow for the next one.');
+  confetti(pet ? 1450 : n > best && best > 0 ? 0 : -1);
+  show('done'); sfx('win'); if (pet) sfx('hatch');
+}
+function comboShow(n){
+  const c = $('#comboBox'), g = $('#game'), e = $('#pips .egg') || $('#pips .zscore'); c.textContent = n + ' in a row!';
+  if (e){ // a bubble beside the egg (or the score), over the dots: clear of the question, the sum and the answers
+    const a = e.getBoundingClientRect(), b = g.getBoundingClientRect();
+    c.style.right = Math.round(b.right - a.left + 5) + 'px';
+    c.style.top = Math.max(2, Math.round(a.top - b.top + g.scrollTop + a.height / 2 - c.offsetHeight / 2)) + 'px';
+  }
+  c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); sfx('combo');
+}
 
 /* ---------- the weekly task ---------- */
 function weekNow(P){
@@ -3084,6 +3351,12 @@ function renderHome(){
     $('#who').insertAdjacentHTML('beforeend', '<button type="button" class="chip add" data-switch="1">Switch player</button>');
   }
   $('#hiName').textContent = P.name;
+  // the buddy, and the three things to play for
+  const others = state.players.length > 1, mine = weekStars(P), place = state.players.filter(X => weekStars(X) > mine).length + 1;
+  $('#hiBud').textContent = face(P);
+  $('#funrow').innerHTML = '<button type="button" class="fun" id="bookBtn"><span class="fp">' + (face(P) || '🥚') + '</span>My creatures<small>' + petCount(P) + ' of ' + CRE_LIST.length + '</small></button>' +
+    (others ? '<button type="button" class="fun" id="raceBtn"><span class="fp">🏁</span>Star race<small>' + (mine ? 'You are ' + ordinal(place) : 'Win a star to start') + '</small></button>' : '') +
+    (kindOf(P) === 'little' ? '' : '<button type="button" class="fun" id="zapBtn"><span class="fp">⚡</span>Lightning<small>' + (P.zap.b ? 'Best: ' + P.zap.b : 'One minute') + '</small></button>');
   $('#starCount').textContent = P.stars;
   $('#starBox').setAttribute('aria-label', P.stars + ' stars earned');
   let h = '';
@@ -3299,6 +3572,12 @@ function wire(){
   $('#note').addEventListener('click', e => { if (e.target.closest('#helpBtn')) onHelp(); });
   $('#againBtn').addEventListener('click', () => { startRound(lastGame); });
   $('#homeBtn').addEventListener('click', goHome);
+  // creatures, the star race and the lightning round
+  $('#funrow').addEventListener('click', e => { const b = e.target.closest('.fun'); if (!b) return; sfx('tick'); if (b.id === 'bookBtn') openBook(); else if (b.id === 'raceBtn') openRace(); else if (b.id === 'zapBtn') startRound('zap'); });
+  $('#bookGo').addEventListener('click', openBook);
+  $('#bookBack').addEventListener('click', goHome);
+  $('#raceBack').addEventListener('click', goHome);
+  $('#bookBody').addEventListener('click', e => { const b = e.target.closest('.petc[data-pet]'); if (!b) return; commit({t:'bud', p:me().id, b:b.dataset.pet}); renderBook(); sfx('ok'); });
   $('#momBack').addEventListener('click', () => { momOK = false; goHome(); });
   $('#giftBtn').addEventListener('click', () => {
     const P = me(), W = weekNow(P), win = W.win || waiting(P, W);

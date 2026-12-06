@@ -12,6 +12,10 @@ Math, Physics and Economics games for children from age 2 to Grade 7, drawn like
 - A different lesson every day: two games lead the day's mix, and the pair changes the next day. Questions asked today or the day before do not come back while new ones are left.
 - A little harder after each good day: one more question from the next level, marked Challenge, up to three in a round. A very good day moves the game up a level, and two hard days move it down.
 - A weekly task: a box fills on each day the day's rounds are done. Enough boxes between Monday and Sunday open a gift that shows the week's surprise: pizza, a burger or bar-b-que.
+- Eggs and creatures: an egg cracks a little more with each answer that is right on the first try, and every finished round hatches it into one of 60 creatures in five sets. A better round finds rarer ones. A player keeps them in a creature book and picks one as a buddy that shows beside their name.
+- Streaks: three or more right in a row shows a bubble beside the egg.
+- A star race: each player's stars for the week, Monday to Sunday, side by side. Everyone plays at their own level, so any player can lead.
+- A lightning round for school-age players: one minute of quick number facts, with a best score to beat. It is a bonus and does not count as one of the day's rounds. The first one of a day with five or more right hatches an egg.
 - Up to eight players, each with their own progress.
 - Secret codes, turned on in the grown-up's corner: each player makes their own 4-number code and opens only their own games, and the grown-up's corner has a code of its own. Codes are saved scrambled, never as typed. They are a family lock that keeps brothers and sisters out of each other's games, not strong security.
 - A grown-up's corner shows the last seven days and how each game is going. It also sets how many days the weekly task needs, lets a grown-up choose the surprise, and keeps a list of surprises still to give.
