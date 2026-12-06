@@ -23,7 +23,9 @@ Math, Physics and Economics games for children from age 2 to Grade 7, drawn like
 ## How it runs
 
 - No sign-in. Progress is saved only on the device the game is played on.
-- On an iPad or iPhone, open the address in Safari, tap Share, then Add to Home Screen. Played from that icon, it keeps working without internet after the first open.
+- On an iPad or iPhone, open the address in Safari, tap Share, then Add to Home Screen.
+- On an Android phone or tablet, open the address in Chrome, tap the ⋮ menu, then Install app (or Add to Home screen).
+- Played from that icon, it opens full screen like an app and keeps working without internet after the first open.
 - To set up players from a link, add `#kids=Name.grade` to the address, with commas between players. Grades: `-3` to `-1` for the years before Kindergarten, `0` for Kindergarten, `1` and up for school grades. Example: `#kids=Sam.1,Ali.0`. The link only works before anyone has played. After that, add players in the grown-up's corner.
 
 ## Updating
@@ -35,3 +37,4 @@ The live site is at https://saadwarraich.github.io/Saad-Warraich/ and is served 
 - `index.html`: the whole game
 - `sw.js`: keeps a copy on the device for playing offline
 - `icon.png`: the Home Screen icon
+- `manifest.json`: lets Android install it as an app
