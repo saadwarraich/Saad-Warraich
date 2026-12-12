@@ -16,6 +16,7 @@ Math, Physics and Economics games for children from age 2 to Grade 7, drawn like
 - Streaks: three or more right in a row shows a bubble beside the egg.
 - A star race: each player's stars for the week, Monday to Sunday, side by side. Everyone plays at their own level, so any player can lead.
 - A lightning round for school-age players: one minute of quick number facts, with a best score to beat. It is a bonus and does not count as one of the day's rounds. The first one of a day with five or more right hatches an egg.
+- Puzzles: a room with four puzzle games, eight levels each. Maze (guide the buddy creature to the star), Pairs (a memory game with pictures, then with sums and their answers), Slide (put the number tiles in order) and Sudoku (4 by 4 with fruit, up to 6 by 6 with numbers). Solving a level opens the next. Puzzles are extra: they give no stars and do not count as the day's rounds. Each puzzle game hatches one egg a day. Pre-K players get Maze and Pairs only.
 - Up to eight players, each with their own progress.
 - Secret codes, turned on in the grown-up's corner: each player makes their own 4-number code and opens only their own games, and the grown-up's corner has a code of its own. Codes are saved scrambled, never as typed. They are a family lock that keeps brothers and sisters out of each other's games, not strong security.
 - A grown-up's corner shows the last seven days and how each game is going. It also sets how many days the weekly task needs, lets a grown-up choose the surprise, and keeps a list of surprises still to give.

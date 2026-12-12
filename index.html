@@ -354,6 +354,88 @@ button:disabled{cursor:default}
 .zbar i{display:block;height:100%;background:var(--sun)}
 .zscore{font-weight:700;font-size:20px;color:var(--sun);min-width:1.6em;text-align:right}
 
+/* puzzles: the room, and the four boards */
+.funrow.n4{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.puzzbody{display:flex;flex-direction:column;gap:14px}
+.pzc{display:flex;flex-direction:column;gap:11px;padding:14px;background:var(--slab);border-radius:22px 18px 24px 16px/18px 24px 16px 22px}
+.pzh{display:flex;align-items:center;gap:12px}
+.pzi{flex:none;width:46px;font-size:36px;line-height:1;text-align:center}
+.pzn{flex:1;min-width:0}
+.pzn h3{margin:0;font-family:var(--display);font-size:25px;line-height:1.1;letter-spacing:.3px}
+.pzn p{font-size:15px;line-height:1.3;color:var(--dim)}
+.pzegg{flex:none;width:62px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;line-height:1.15;text-align:center;color:var(--sun)}
+.pzegg .egg{width:20px;height:24px;margin:0}
+.pzegg.got{font-weight:400;color:var(--dim)}
+.pzlvs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pzlv{appearance:none;height:40px;padding:0;border:2px solid var(--chalk);border-radius:12px;background:transparent;color:var(--chalk);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.pzlv.top{background:var(--chalk);color:var(--ink)}
+.pzlv:disabled{border:2px dashed var(--seam);color:var(--seam)}
+.pzgo{flex-wrap:wrap;column-gap:10px;row-gap:0}
+.pzgo small{font-weight:400;font-size:15px}
+.pzlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pzlist li{display:flex;flex-direction:column;padding:8px 12px;border:2px solid var(--seam);border-radius:12px;font-size:16.5px;line-height:1.3}
+.pzlist small{font-size:14px;color:var(--dim)}
+.pzs{gap:10px}
+.pzt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
+.pzt b{font-family:var(--display);font-size:25px;letter-spacing:.3px}
+.pzt span{font-size:14.5px;color:var(--dim)}
+.pzstat{flex:none;min-width:46px;display:flex;justify-content:flex-end;align-items:center;gap:3px;font-weight:700;font-size:18px;color:var(--sun);font-variant-numeric:tabular-nums}
+.pzstat .ht{width:25px;height:25px;fill:var(--rose);stroke:var(--rose);stroke-width:2;stroke-linejoin:round}
+.pzstat .ht.lost{fill:none;stroke:var(--seam)}
+.pzs>:not(.pzwrap){flex:none}
+.pzs .prompt{min-height:0;font-size:19px}
+.pzwrap{flex:1 1 0;min-height:170px;display:flex;align-items:center;justify-content:center}
+.pzboard{position:relative;flex:none}
+.pzpad{display:grid;justify-content:center;gap:8px}
+.pzs .note{min-height:22px}
+.pzboard.maze{touch-action:none}
+.mzsvg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible}
+.mzw{fill:none;stroke:var(--chalk);stroke-linecap:round;stroke-linejoin:round}
+.mzd{fill:var(--sun);opacity:.4}
+.mzr,.mzg{position:absolute;display:grid;place-items:center;line-height:1;pointer-events:none}
+.mzr{z-index:1;transition:left .055s linear,top .055s linear}
+.mzr.bump{animation:shake .25s}
+.mzr.won{animation:bounce .5s 2}
+.arrows{grid-template-columns:repeat(3,66px);grid-template-rows:repeat(2,54px)}
+.arrow{appearance:none;padding:0;border:3px solid var(--chalk);border-radius:16px 19px 15px 20px/19px 15px 20px 16px;background:var(--slab);color:var(--chalk);display:grid;place-items:center}
+.arrow svg{width:26px;height:26px}
+.arrow:active{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.arrow.u{grid-area:1/2}
+.arrow.l{grid-area:2/1}
+.arrow.d{grid-area:2/2}
+.arrow.r{grid-area:2/3}
+.arrow.r svg{transform:rotate(90deg)}
+.arrow.d svg{transform:rotate(180deg)}
+.arrow.l svg{transform:rotate(-90deg)}
+.pgrid{display:grid;gap:7px;width:100%;height:100%}
+.pcard{appearance:none;min-width:0;padding:0;border:3px solid var(--chalk);border-radius:13px 16px 12px 17px/16px 12px 17px 13px;background:var(--slab);color:var(--ink);display:grid;place-items:center;font-weight:700;line-height:1;overflow:hidden}
+.pcard::before{content:"?";font-family:var(--display);font-size:1.1em;color:var(--seam)}
+.pgrid.sums .pcard::before{font-size:2.2em}
+.pcard .pf{display:none;white-space:nowrap}
+.pcard.up,.pcard.done{background:var(--chalk);animation:flipin .16s}
+.pcard.up::before,.pcard.done::before{content:none}
+.pcard.up .pf,.pcard.done .pf{display:block}
+.pcard.done{border-color:var(--mint);box-shadow:inset 0 0 0 3px var(--mint);opacity:.82}
+@keyframes flipin{from{transform:scaleX(.15)}to{transform:scaleX(1)}}
+.pzboard.slide{outline:2px dashed var(--seam);outline-offset:3px;border-radius:14px}
+.sltile{position:absolute;appearance:none;padding:4px;border:0;background:none;color:var(--chalk);transition:left .12s,top .12s}
+.sltile i{display:grid;place-items:center;width:100%;height:100%;border:3px solid var(--chalk);border-radius:15px 18px 14px 19px/18px 14px 19px 15px;background:var(--slab);font-style:normal;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.sltile.athome i{border-color:var(--mint);color:var(--mint)}
+.sugrid{display:grid;width:100%;height:100%;border:3px solid var(--chalk);border-radius:12px;overflow:hidden}
+.sucell{appearance:none;min-width:0;padding:0;border:0;border-right:1px solid var(--seam);border-bottom:1px solid var(--seam);border-radius:0;background:transparent;color:var(--sun);display:grid;place-items:center;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.sucell.given{background:var(--slab);color:var(--chalk)}
+.sucell.br{border-right:3px solid var(--chalk)}
+.sucell.bb{border-bottom:3px solid var(--chalk)}
+.sucell.er{border-right:0}
+.sucell.eb{border-bottom:0}
+.sucell.picked{box-shadow:inset 0 0 0 4px var(--sun)}
+.sucell.got{animation:pop .3s}
+.sucell.bad{animation:shake .3s}
+.supal{grid-auto-flow:column;grid-auto-columns:minmax(40px,62px)}
+.sukey{appearance:none;height:54px;padding:0;border:3px solid var(--chalk);border-radius:15px 18px 14px 19px/18px 14px 19px 15px;background:var(--slab);color:var(--chalk);font-weight:700;font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.sukey:active{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+@media (max-height:600px){.arrows{grid-template-rows:repeat(2,46px)}.sukey{height:46px}}
+
 /* secret codes: four dots and a number pad */
 #lock h2{font-size:34px;line-height:1.15}
 #lock .who{justify-content:center;max-width:460px}
@@ -464,6 +546,28 @@ button:disabled{cursor:default}
   .hatch .egg{width:96px;height:116px}
   .hatch .pet{font-size:104px}
   .hatchLine{font-size:24px}
+  .funrow.n4{grid-template-columns:repeat(4,1fr)}
+  .pzlvs{grid-template-columns:repeat(8,1fr)}
+  .pzlv{height:50px;font-size:22px}
+  .pzn h3{font-size:31px}
+  .pzn p{font-size:18px}
+  .pzi{width:60px;font-size:48px}
+  .pzegg{width:86px;font-size:15px}
+  .pzegg .egg{width:26px;height:31px}
+  .pzgo small{font-size:18px}
+  .pzlist li{font-size:19px}
+  .pzlist small{font-size:16px}
+  .pzt b{font-size:32px}
+  .pzt span{font-size:18px}
+  .pzstat{font-size:23px}
+  .pzstat .ht{width:32px;height:32px}
+  .pzs .prompt{font-size:24px}
+  .pzs .note{font-size:19px}
+  .arrows{grid-template-columns:repeat(3,96px);grid-template-rows:repeat(2,76px);gap:12px}
+  .arrow svg{width:36px;height:36px}
+  .sukey{height:76px;font-size:36px}
+  .supal{grid-auto-columns:minmax(56px,86px);gap:12px}
+  .pgrid{gap:11px}
   .pad{grid-template-columns:repeat(3,100px);gap:14px}
   .pad button{height:84px;font-size:38px}
   .pad button.soft{font-size:24px}
@@ -604,6 +708,31 @@ button:disabled{cursor:default}
     </header>
     <p class="budline">Stars won in rounds this week. A new race starts every Monday.</p>
     <div id="raceBody"></div>
+  </section>
+
+  <section id="puzz" class="screen mom book" hidden>
+    <header class="bar">
+      <button id="puzzBack" class="icon" type="button" aria-label="Back to the games">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h1>Puzzles</h1>
+    </header>
+    <p class="budline">Solve a puzzle to open its next level. Each puzzle hatches one egg a day. Puzzles are extra: they do not count as rounds.</p>
+    <div id="puzzBody" class="puzzbody"></div>
+  </section>
+
+  <section id="pz" class="screen play pzs" hidden>
+    <div class="gbar">
+      <button id="pzQuit" class="icon" type="button" aria-label="Stop this puzzle">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="pzt"><b id="pzName"></b><span id="pzLv"></span></div>
+      <span id="pzStat" class="pzstat" role="status"></span>
+    </div>
+    <p id="pzHow" class="prompt"></p>
+    <div id="pzWrap" class="pzwrap"><div id="pzBoard" class="pzboard"></div></div>
+    <div id="pzPad" class="pzpad" hidden></div>
+    <p id="pzNote" class="note" aria-live="polite"></p>
   </section>
 
   <section id="lock" class="screen fin" hidden>
@@ -2324,6 +2453,159 @@ function renderStage(){
   q.fresh = false; q.just = false;
 }
 
+/* ---------- puzzles: the boards ---------- */
+// Four puzzle games, eight levels each. They are extra play: no stars, and they do not count as rounds.
+// This part is plain arithmetic on arrays (no screen), so every board can be checked on its own.
+const PZ = Object.assign(Object.create(null), {
+  maze:{name:'Maze', pic:'🧭', unit:'step', kinds:['little', 'big', 'upper'], start:{little:1, big:3, upper:5},
+    levels:[3, 4, 5, 6, 8, 10, 12, 14], label:v => v + ' by ' + v},
+  pairs:{name:'Pairs', pic:'🃏', unit:'turn', kinds:['little', 'big', 'upper'], start:{little:1, big:3, upper:4},
+    levels:[[2, 0], [3, 0], [4, 0], [6, 0], [8, 0], [10, 0], [6, 1], [10, 1]], label:v => v[0] + ' pairs' + (v[1] ? ' of sums' : '')},
+  slide:{name:'Slide', pic:'🔢', unit:'move', kinds:['big', 'upper'], start:{big:1, upper:2},
+    levels:[[2, 3, 8], [3, 3, 10], [3, 3, 30], [3, 3, 80], [3, 4, 40], [4, 4, 20], [4, 4, 40], [4, 4, 80]], label:v => v[0] + ' by ' + v[1]},
+  sudoku:{name:'Sudoku', pic:'🍎', unit:'miss', kinds:['big', 'upper'], start:{big:1, upper:3},
+    levels:[[4, 4, 1], [4, 6, 1], [4, 8, 1], [4, 10, 0], [6, 12, 0], [6, 16, 0], [6, 20, 0], [6, 24, 0]], label:v => v[0] + ' by ' + v[0] + ', ' + v[1] + ' to fill'}
+});
+const PZ_IDS = Object.keys(PZ);
+// What is kept for each puzzle game: lv, the highest level opened by solving (0: none yet); n, puzzles solved;
+// d, the day its egg last hatched; b, the best score at each level, kept as the score plus one (0: none yet).
+const newPz = () => { const o = {}; PZ_IDS.forEach(g => { o[g] = {lv:0, n:0, d:'', b:[]}; }); return o; };
+
+// --- the maze. open[c]: 1 means the way right from cell c is open, 2 the way down.
+const mazeStep = (m, dir) => [-m.w, 1, m.w, -1][dir]; // up, right, down, left
+function mazeCan(m, c, dir){
+  const x = c % m.w;
+  return dir === 0 ? c >= m.w && !!(m.open[c - m.w] & 2) : dir === 1 ? x < m.w - 1 && !!(m.open[c] & 1)
+    : dir === 2 ? c + m.w < m.w * m.h && !!(m.open[c] & 2) : x > 0 && !!(m.open[c - 1] & 1);
+}
+// How many steps every cell is from one cell.
+function mazeFar(m, from){
+  const dist = []; for (let i = 0; i < m.w * m.h; i++) dist.push(-1);
+  dist[from] = 0; const q = [from];
+  for (let i = 0; i < q.length; i++){
+    const c = q[i];
+    for (let d = 0; d < 4; d++){ if (!mazeCan(m, c, d)) continue; const n = c + mazeStep(m, d); if (dist[n] < 0){ dist[n] = dist[c] + 1; q.push(n); } }
+  }
+  return dist;
+}
+// Carved by walking at random and backing up at dead ends: every cell can be reached, and there is one way between any two.
+function mazeMake(w, h){
+  const N = w * h, open = [], seen = [], stack = [0];
+  for (let i = 0; i < N; i++){ open.push(0); seen.push(0); }
+  seen[0] = 1;
+  while (stack.length){
+    const c = stack[stack.length - 1], x = c % w, opts = [];
+    if (x > 0 && !seen[c - 1]) opts.push(c - 1);
+    if (x < w - 1 && !seen[c + 1]) opts.push(c + 1);
+    if (c >= w && !seen[c - w]) opts.push(c - w);
+    if (c + w < N && !seen[c + w]) opts.push(c + w);
+    if (!opts.length){ stack.pop(); continue; }
+    const n = pick(opts); seen[n] = 1;
+    if (n === c + 1) open[c] |= 1; else if (n === c - 1) open[n] |= 1; else if (n === c + w) open[c] |= 2; else open[n] |= 2;
+    stack.push(n);
+  }
+  const m = {w, h, open, start:0, goal:0, best:0};
+  mazeFar(m, 0).forEach((v, c) => { if (v > m.best){ m.best = v; m.goal = c; } }); // the star sits in the cell farthest from the start
+  return m;
+}
+// The cells one move passes through: one step, and in the larger mazes on along a passage until there is a choice to make.
+function mazeRun(m, c, dir, run){
+  const path = [];
+  if (!mazeCan(m, c, dir)) return path;
+  c += mazeStep(m, dir); path.push(c);
+  while (run && c !== m.goal){
+    const back = (dir + 2) % 4, ways = [0, 1, 2, 3].filter(d => d !== back && mazeCan(m, c, d));
+    if (ways.length !== 1) break;
+    dir = ways[0]; c += mazeStep(m, dir); path.push(c);
+  }
+  return path;
+}
+const mazeStars = (steps, best) => (steps <= Math.round(best * 1.15) + 1 ? 3 : steps <= Math.round(best * 1.75) + 3 ? 2 : 1);
+
+// --- pairs. k pairs of cards: two of the same picture, or a sum and its answer (k different answers).
+function pairsMake(k, sums, upper, pics){
+  const faces = [], seen = {};
+  if (!sums) shuffle(pics).slice(0, k).forEach(x => faces.push([x, x]));
+  for (let guard = 0; sums && faces.length < k && guard < 5000; guard++){
+    let a, b, text, ans;
+    if (upper){ a = rnd(2, 9); b = rnd(2, 9); text = a + ' × ' + b; ans = a * b; }
+    else if (Math.random() < 0.5){ a = rnd(2, 9); b = rnd(2, 9); text = a + ' + ' + b; ans = a + b; }
+    else { a = rnd(6, 18); b = rnd(1, a - 2); text = a + ' ' + MINUS + ' ' + b; ans = a - b; }
+    if (seen[ans]) continue;
+    seen[ans] = 1; faces.push([text, String(ans)]);
+  }
+  const cards = []; faces.forEach((f, i) => { cards.push({k:i, f:f[0]}); cards.push({k:i, f:f[1]}); });
+  return shuffle(cards);
+}
+// A player who forgets nothing needs at most 2k - 1 turns, and that always earns three stars.
+const pairsStars = (turns, k) => (turns <= Math.ceil(k * 18 / 10) + 1 ? 3 : turns <= Math.ceil(k * 26 / 10) + 2 ? 2 : 1);
+
+// --- slide. t[i] is the tile at place i, 0 for the gap. In order means 1, 2, 3 ... with the gap last.
+const slideNear = (r, c, i) => { const x = i % c, a = []; if (i >= c) a.push(i - c); if (x < c - 1) a.push(i + 1); if (i + c < r * c) a.push(i + c); if (x > 0) a.push(i - 1); return a; };
+const slideDone = t => t.every((v, i) => v === (i + 1) % t.length);
+// How far the tiles are from home, added up. No board can be solved in fewer moves than this.
+const slideFar = (r, c, t) => t.reduce((n, v, i) => (v ? n + Math.abs((v - 1) % c - i % c) + Math.abs(Math.floor((v - 1) / c) - Math.floor(i / c)) : n), 0);
+// Mixed up by n real moves from the finished board, so it can always be solved.
+function slideMake(r, c, n){
+  const N = r * c; let t;
+  do {
+    t = []; for (let i = 0; i < N; i++) t.push((i + 1) % N);
+    let gap = N - 1, last = -1;
+    for (let i = 0; i < n; i++){ const m = pick(slideNear(r, c, gap).filter(x => x !== last)); t[gap] = t[m]; t[m] = 0; last = gap; gap = m; }
+  } while (slideDone(t));
+  return {r, c, t, par:clamp(Math.round(slideFar(r, c, t) * 1.4), 2, n)}; // par: about the fewest moves it takes
+}
+// A tap on the tile at place i: it slides if it is in line with the gap, pushing the tiles between along. Returns how many moved.
+function slideTap(S, i){
+  const c = S.c, gap = S.t.indexOf(0);
+  if (i < 0 || i === gap) return 0;
+  const row = Math.floor(i / c) === Math.floor(gap / c), col = i % c === gap % c;
+  if (!row && !col) return 0;
+  const step = row ? (i < gap ? -1 : 1) : (i < gap ? -c : c); let g = gap, n = 0;
+  while (g !== i){ S.t[g] = S.t[g + step]; g += step; n++; }
+  S.t[i] = 0;
+  return n;
+}
+const slideStars = (moves, par) => (moves <= 2 * par + 4 ? 3 : moves <= 4 * par + 10 ? 2 : 1);
+
+// --- sudoku. n is 4 (boxes of 2 by 2) or 6 (boxes 2 high and 3 wide). 0 is an empty box.
+const sudokuBox = (n, i) => Math.floor(Math.floor(i / n) / 2) * 10 + Math.floor((i % n) / (n === 6 ? 3 : 2));
+function sudokuFits(n, g, i, v){
+  const r = Math.floor(i / n), c = i % n, b = sudokuBox(n, i);
+  for (let j = 0; j < n * n; j++){ if (j !== i && g[j] === v && (Math.floor(j / n) === r || j % n === c || sudokuBox(n, j) === b)) return false; }
+  return true;
+}
+// In how many ways the grid can be finished, counted only as far as limit.
+function sudokuCount(n, g, limit){
+  let at = -1, opts = null;
+  for (let i = 0; i < n * n; i++){
+    if (g[i]) continue;
+    const o = []; for (let v = 1; v <= n; v++) if (sudokuFits(n, g, i, v)) o.push(v);
+    if (!o.length) return 0;
+    if (!opts || o.length < opts.length){ at = i; opts = o; }
+  }
+  if (at < 0) return 1;
+  let count = 0;
+  for (let j = 0; j < opts.length && count < limit; j++){ g[at] = opts[j]; count += sudokuCount(n, g, limit - count); g[at] = 0; }
+  return count;
+}
+// A full grid, then boxes emptied one at a time for as long as only one answer is left. So a tap is right or wrong, never a matter of taste.
+function sudokuMake(n, blanks){
+  const g = [], all = []; for (let i = 0; i < n * n; i++){ g.push(0); all.push(i); }
+  const vals = []; for (let v = 1; v <= n; v++) vals.push(v);
+  const fill = i => { if (i === n * n) return true; const o = shuffle(vals); for (let j = 0; j < n; j++){ if (sudokuFits(n, g, i, o[j])){ g[i] = o[j]; if (fill(i + 1)) return true; g[i] = 0; } } return false; };
+  fill(0);
+  const sol = g.slice(), given = g.slice(), order = shuffle(all); let left = blanks;
+  for (let j = 0; j < order.length && left > 0; j++){ const i = order[j], v = given[i]; given[i] = 0; if (sudokuCount(n, given, 2) === 1) left--; else given[i] = v; }
+  return {n, given, sol};
+}
+
+// --- which puzzles a child has, and how far along ---
+const pzGames = P => PZ_IDS.filter(g => PZ[g].kinds.indexOf(kindOf(P)) >= 0);
+// The highest level that is open: what solving has opened, or where a child of this age starts, whichever is higher.
+const pzTop = (P, g) => clamp(Math.max(P.pz[g].lv, PZ[g].start[kindOf(P)] || 1), 1, PZ[g].levels.length);
+const pzEggs = P => { const day = dayKey(); return pzGames(P).filter(g => P.pz[g].d !== day).length; }; // puzzle eggs still to hatch today
+
 /* ---------- saved progress ---------- */
 const LS = 'sidewalk-sums-v1';
 const STANDALONE = true; // runs at its own web address, outside Claude
@@ -2333,7 +2615,7 @@ let dbDoc = null, pushing = false, cloud = 'wait', localOK = true, gen0 = 0, las
 // grade: the child's school year (0 Kindergarten, 1 Grade 1, -3 age 2) as of the school year that began in gy.
 function newPlayer(id, name, kind, grade, gy){
   const g = {}; Object.keys(BYID).forEach(k => { g[k] = {level:1, rounds:0, q:0, first:0, h:'', run:0, weak:0, s:0, dd:'', dn:0, dc:0, df:0, wd:0}; });
-  return {id, name, kind:KINDS.indexOf(kind) >= 0 ? kind : 'auto', grade:Number.isFinite(grade) ? clamp(Math.round(grade), -3, 8) : 0, gy:Number.isFinite(gy) ? gy : schoolYear(), stars:0, games:g, facts:{}, days:{}, wk:{n:5, b:'', wins:[]}, pl:1, pw:'', bud:'', pets:{}, zap:{b:0, d:'', t:0}};
+  return {id, name, kind:KINDS.indexOf(kind) >= 0 ? kind : 'auto', grade:Number.isFinite(grade) ? clamp(Math.round(grade), -3, 8) : 0, gy:Number.isFinite(gy) ? gy : schoolYear(), stars:0, games:g, facts:{}, days:{}, wk:{n:5, b:'', wins:[]}, pl:1, pw:'', bud:'', pets:{}, zap:{b:0, d:'', t:0}, pz:newPz()};
 }
 // Three players to start with: Grade 1, Kindergarten and age 2, as of fall 2026.
 // This copy sits at a public address, so it names nobody: a personal link (#kids=Name.grade,...) fills the names in.
@@ -2437,6 +2719,11 @@ function normPlayer(a, i){
   if (a.pets && typeof a.pets === 'object') Object.keys(a.pets).forEach(k => { if (CRE[k]) P.pets[k] = num(a.pets[k], 1, 99); });
   P.bud = typeof a.bud === 'string' && CRE[a.bud] && P.pets[a.bud] ? a.bud : '';
   if (a.zap && typeof a.zap === 'object'){ P.zap.b = num(a.zap.b, 0, 200); P.zap.d = isDay(a.zap.d) ? a.zap.d : ''; P.zap.t = num(a.zap.t, 0, 999); }
+  if (a.pz && typeof a.pz === 'object') PZ_IDS.forEach(g => {
+    const v = a.pz[g], z = P.pz[g]; if (!v || typeof v !== 'object') return;
+    z.lv = num(v.lv, 0, PZ[g].levels.length); z.n = num(v.n); z.d = isDay(v.d) ? v.d : '';
+    z.b = Array.isArray(v.b) ? v.b.slice(0, PZ[g].levels.length).map(x => num(x, 0, 100000)) : [];
+  });
   Object.keys(BYID).forEach(k => {
     const s = a.games && a.games[k], b = P.games[k];
     if (!s || typeof s !== 'object'){ if (isUpper(k) || (EL[k] && EL[k].band)) b.level = startOf(k, P.grade); return; }
@@ -2505,6 +2792,7 @@ function okDelta(d){
   if (d.t === 'day') return isDay(d.day);
   if (d.t === 'wopen' || d.t === 'wgiven') return isDay(d.k);
   if (d.t === 'bud') return d.b === '' || !!CRE[d.b];
+  if (d.t === 'pz') return !!PZ[d.g] && isDay(d.day) && Number.isInteger(d.lv) && d.lv >= 1 && d.lv <= PZ[d.g].levels.length && Number.isInteger(d.sc) && d.sc >= 0 && d.sc < 100000 && (d.pet === undefined || !!CRE[d.pet]);
   if (d.t === 'zap') return isDay(d.day) && Number.isInteger(d.n) && d.n >= 0 && d.n <= 200 && (d.pet === undefined || !!CRE[d.pet]);
   return d.t === 'round' && (d.pet === undefined || !!CRE[d.pet]) && /^\d{4}-\d{2}-\d{2}$/.test(d.day) && Array.isArray(d.res) && d.res.every(r => Array.isArray(r) && !!BYID[r[0]] && (r[1] === '' || !!parseFact(String(r[1]))));
 }
@@ -2605,7 +2893,7 @@ function apply(st, d){
   } else if (d.t === 'grade'){
     P.grade = clamp(Math.round(d.grade), -3, 8); P.gy = num(d.gy, 2020, 2100); placeFresh(P);
   } else if (d.t === 'reset'){
-    const n = P.wk.n, pw = P.pw, bud = P.bud, pets = P.pets, zap = P.zap; Object.assign(P, newPlayer(P.id, P.name, P.kind, P.grade, P.gy)); P.wk.n = n; P.pw = pw; P.bud = bud; P.pets = pets; P.zap = zap; placeFresh(P); // creatures are kept
+    const n = P.wk.n, pw = P.pw, bud = P.bud, pets = P.pets, zap = P.zap, pz = P.pz; Object.assign(P, newPlayer(P.id, P.name, P.kind, P.grade, P.gy)); P.wk.n = n; P.pw = pw; P.bud = bud; P.pets = pets; P.zap = zap; P.pz = pz; placeFresh(P); // creatures and puzzle levels are kept
   } else if (d.t === 'remove'){
     if (st.players.length > 1) st.players = st.players.filter(x => x !== P);
   } else if (d.t === 'wdays'){
@@ -2616,6 +2904,13 @@ function apply(st, d){
     // A lightning round: the best score, and how many were played that day. The first one of a day can hatch an egg.
     const z = P.zap; z.b = Math.max(z.b, d.n); z.t = z.d === d.day ? z.t + 1 : 1; z.d = d.day;
     if (d.pet && CRE[d.pet]) P.pets[d.pet] = Math.min(99, (P.pets[d.pet] || 0) + 1);
+  } else if (d.t === 'pz'){
+    // A puzzle solved: it opens the next level, keeps the best score for its level, and may hatch that puzzle's egg for the day.
+    const z = P.pz[d.g]; z.n++;
+    z.lv = Math.max(z.lv, Math.min(PZ[d.g].levels.length, d.lv + 1));
+    while (z.b.length < d.lv) z.b.push(0);
+    z.b[d.lv - 1] = z.b[d.lv - 1] ? Math.min(z.b[d.lv - 1], d.sc + 1) : d.sc + 1;
+    if (d.pet && CRE[d.pet]){ P.pets[d.pet] = Math.min(99, (P.pets[d.pet] || 0) + 1); z.d = d.day; }
   } else if (d.t === 'pw'){
     P.pw = d.h;
   } else if (d.t === 'day'){
@@ -2728,7 +3023,7 @@ async function initCloud(tries){
   } catch (e){ setCloud('off'); }
 }
 function refreshIdle(){
-  if (screen === 'book' || screen === 'race'){ if (!openFor(me())) lockTo('who'); else if (screen === 'book') renderBook(); else renderRace(); }
+  if (screen === 'book' || screen === 'race' || screen === 'puzz'){ if (!openFor(me())) lockTo('who'); else if (screen === 'book') renderBook(); else if (screen === 'race') renderRace(); else renderPuzz(); }
   else if (screen === 'lock'){ if (lk && !codesOn() && lk.mode !== 'set1' && lk.mode !== 'set2') lockBack(); else drawLock(); }
   else if (screen === 'home'){ if (openFor(me())) renderHome(); else lockTo('who'); }
   else if (screen === 'mom'){ if (codesOn() && !momOK) goHome(); else if (!(document.activeElement && document.activeElement.id === 'nameInput')) renderMom(); }
@@ -2752,6 +3047,10 @@ function sfx(n){
     else if (n === 'no') tone(220, t, 0.18, 'sine', 0.12);
     else if (n === 'tick') tone(880, t, 0.05, 'sine', 0.06);
     else if (n === 'win') [523, 659, 784, 1047].forEach((f, i) => tone(f, t + i * 0.12, 0.26, 'triangle'));
+    else if (n === 'flip') tone(740, t, 0.05, 'triangle', 0.07);
+    else if (n === 'step') tone(560, t, 0.04, 'sine', 0.05);
+    else if (n === 'bump') tone(150, t, 0.1, 'sine', 0.1);
+    else if (n === 'slide') tone(420, t, 0.06, 'triangle', 0.07);
     else if (n === 'combo') [784, 988, 1319].forEach((f, i) => tone(f, t + 0.2 + i * 0.07, 0.16, 'triangle', 0.1));
     else if (n === 'hatch') [659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, t + 1.42 + i * 0.09, 0.24, 'triangle'));
   } catch (e){}
@@ -2773,7 +3072,7 @@ function hush(){ try { if (canSpeak) window.speechSynthesis.cancel(); } catch (e
 
 /* ---------- playing a round ---------- */
 let screen = 'home', round = null, cur = null, busy = false, token = 0, timers = [], lastGame = 'mix';
-function show(id){ ['home', 'game', 'done', 'gift', 'mom', 'lock', 'book', 'race'].forEach(s => { $('#' + s).hidden = s !== id; }); screen = id; $('#' + id).scrollTop = 0; }
+function show(id){ ['home', 'game', 'done', 'gift', 'mom', 'lock', 'book', 'race', 'puzz', 'pz'].forEach(s => { $('#' + s).hidden = s !== id; }); screen = id; $('#' + id).scrollTop = 0; }
 function later(fn, ms){ const my = token; timers.push(setTimeout(() => { if (my === token) fn(); }, ms)); }
 function stopTimers(){ timers.forEach(clearTimeout); timers = []; token++; }
 
@@ -2863,6 +3162,7 @@ function buildRound(game){
 function startRound(game){
   if (!openFor(me())){ lockTo('who'); return; } // secret codes: this child's games are closed again
   if (game === 'zap'){ startZap(); return; }
+  if (game === 'pz'){ startPuzzle(pzAgain.g, pzAgain.lv); return; }
   lastGame = game;
   round = {game, p:me().id, qs:buildRound(game), i:0, res:[], combo:0};
   show('game'); showQuestion();
@@ -3034,6 +3334,7 @@ function quit(){
   goHome();
 }
 function showDone(stars, first, N, before, after, game, pet, isNew){
+  doneButtons('Play again', 'Pick another game', 'home');
   $('#doneTitle').textContent = stars === 3 ? 'Superstar!' : stars === 2 ? 'Great work!' : 'You did it!';
   const box = $('#doneStars');
   box.innerHTML = [1, 2, 3].map(i => '<svg viewBox="-14 -14 28 28" class="bigstar' + (i <= stars ? ' on' : '') + '" style="animation-delay:' + (i * 180) + 'ms"><path d="' + STAR + '"/></svg>').join('');
@@ -3172,6 +3473,7 @@ function zapEnd(){
   const d = {t:'zap', p:pid, day, n}; if (pet) d.pet = pet;
   commit(d);
   round = null; cur = null;
+  doneButtons('Play again', 'Pick another game', 'home');
   $('#doneTitle').textContent = n > best && best > 0 ? 'A new best!' : 'Time is up!';
   const box = $('#doneStars');
   box.innerHTML = [1, 2, 3].map(i => '<svg viewBox="-14 -14 28 28" class="bigstar' + (i <= stars ? ' on' : '') + '" style="animation-delay:' + (i * 180) + 'ms"><path d="' + STAR + '"/></svg>').join('');
@@ -3193,6 +3495,280 @@ function comboShow(n){
   }
   c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); sfx('combo');
 }
+
+/* ---------- puzzles: the screens ---------- */
+let pzRun = null, pzAgain = {g:'maze', lv:1}, doneBack = 'home', pzSwipe = null;
+const SUDOKU_PICS = ['', '🍎', '🍌', '🍇', '🍊'];
+// Pictures for the Pairs cards: creatures, and never two that look alike.
+const PZ_ALIKE = ['dog wolf fox', 'dragon jade', 'whale bluewhale dolphin', 'trex longneck', 'fish puffer', 'lobster shrimp crab', 'chick duck', 'cat tiger lion', 'bear koala panda', 'monkey gorilla', 'octopus squid', 'alien invader'].map(x => x.split(' '));
+function pzPics(){
+  const used = {}, out = [];
+  shuffle(CRE_LIST).forEach(c => { const grp = PZ_ALIKE.findIndex(a => a.indexOf(c.id) >= 0); if (grp >= 0){ if (used[grp]) return; used[grp] = 1; } out.push(c.pic); });
+  return out;
+}
+const pzHow = (P, g) => (g === 'maze' ? 'Help ' + (face(P) ? 'your buddy' : 'the chick') + ' reach the star.' : g === 'pairs' ? 'Find the two cards that go together.'
+  : g === 'slide' ? 'Slide the tiles to put the numbers in order.' : 'Each picture or number goes once in every row, column and box.');
+// The two buttons under a finished round or puzzle, and where the second one leads.
+function doneButtons(again, back, where){ $('#againBtn').textContent = again; $('#homeBtn').textContent = back; doneBack = where; }
+function renderPuzz(){
+  const P = me(), day = dayKey();
+  $('#puzzBody').innerHTML = pzGames(P).map(g => {
+    const Z = PZ[g], top = pzTop(P, g), egg = P.pz[g].d !== day; let lv = '';
+    for (let i = 1; i <= Z.levels.length; i++) lv += '<button type="button" class="pzlv' + (i === top ? ' top' : '') + '" data-g="' + g + '" data-lv="' + i + '"' + (i > top ? ' disabled aria-label="Level ' + i + ', not open yet"' : ' aria-label="Play level ' + i + '"') + '>' + i + '</button>';
+    return '<div class="pzc" data-g="' + g + '"><div class="pzh"><span class="pzi" aria-hidden="true">' + (g === 'maze' && face(P) ? face(P) : Z.pic) + '</span>' +
+      '<div class="pzn"><h3>' + Z.name + '</h3><p>' + pzHow(P, g) + '</p></div>' +
+      '<span class="pzegg' + (egg ? '' : ' got') + '">' + (egg ? eggPic(0) + 'Egg today' : 'Hatched today') + '</span></div>' +
+      '<div class="pzlvs" role="group" aria-label="Levels of ' + Z.name + '">' + lv + '</div>' +
+      '<button type="button" class="big pzgo" data-g="' + g + '" data-lv="' + top + '">Play level ' + top + '<small>' + Z.label(Z.levels[top - 1]) + '</small></button></div>';
+  }).join('');
+}
+function openPuzz(){ if (!openFor(me())){ lockTo('who'); return; } stopTimers(); pzRun = null; renderPuzz(); show('puzz'); }
+function pzNote(text, cls){ const n = $('#pzNote'); n.className = 'note' + (cls ? ' ' + cls : ''); n.textContent = text; }
+function pzOver(){ const R = pzRun; R.over = R.won = true; $('#pzBoard').dataset.over = '1'; }
+function startPuzzle(g, lv){
+  const P = me(); if (!openFor(P)){ lockTo('who'); return; }
+  if (!PZ[g] || pzGames(P).indexOf(g) < 0){ openPuzz(); return; }
+  lv = clamp(Math.round(lv) || 1, 1, pzTop(P, g));
+  stopTimers(); hush();
+  const Z = PZ[g], v = Z.levels[lv - 1], R = pzRun = {g, lv, p:P.id, n:0, busy:false, over:false, cols:1, rows:1, tall:1};
+  lastGame = 'pz'; pzAgain = {g, lv};
+  let how = pzHow(P, g), tip = '';
+  if (g === 'maze'){
+    R.m = mazeMake(v, v); R.at = R.m.start; R.cols = R.rows = v; R.run = v >= 6; R.pic = face(P) || '🐥'; R.trail = {};
+    tip = 'Tap an arrow, or tap where you want to go.';
+  } else if (g === 'pairs'){
+    R.cards = pairsMake(v[0], !!v[1], kindOf(P) === 'upper', pzPics()).map(c => ({k:c.k, f:c.f, up:false, done:false}));
+    R.k = R.left = v[0]; R.open = []; R.turn = 0; R.wait = false; R.sums = !!v[1];
+    const N = R.cards.length; R.cols = N <= 4 ? 2 : N <= 6 ? 3 : N <= 16 ? 4 : 5; R.rows = Math.ceil(N / R.cols); R.tall = 1.15;
+    if (R.sums) how = 'Find each sum and its answer.';
+    tip = 'Tap two cards.';
+  } else if (g === 'slide'){
+    R.s = slideMake(v[0], v[1], v[2]); R.rows = v[0]; R.cols = v[1];
+    tip = 'Tap a tile next to the gap.';
+  } else {
+    R.s = sudokuMake(v[0], v[1]); R.cur = R.s.given.slice(); R.cols = R.rows = v[0]; R.hearts = 3; R.pics = !!v[2];
+    R.left = R.cur.filter(x => !x).length; R.sel = R.cur.indexOf(0);
+    how = R.pics ? 'Each fruit goes once in every row, column and box.' : 'Each number from 1 to ' + v[0] + ' goes once in every row, column and box.';
+    tip = 'Tap an empty box, then tap what goes in it.';
+  }
+  $('#pzName').textContent = Z.name; $('#pzLv').textContent = 'Level ' + lv + ' · ' + Z.label(v);
+  $('#pzHow').textContent = how; pzNote(tip);
+  show('pz'); pzDraw(); pzFit();
+}
+function pzDraw(){
+  const R = pzRun, b = $('#pzBoard'), pad = $('#pzPad');
+  b.className = 'pzboard ' + R.g; b.dataset.g = R.g; b.dataset.lv = R.lv;
+  ['over', 'busy', 'w', 'h', 'open', 'goal', 'at', 'r', 'c', 't', 'n'].forEach(k => { delete b.dataset[k]; });
+  pad.className = 'pzpad'; pad.innerHTML = ''; pad.hidden = true;
+  if (R.g === 'maze') mazeDraw(); else if (R.g === 'pairs') pairsDraw(); else if (R.g === 'slide') slideDraw(); else sudokuDraw();
+  pzStat();
+}
+// The board takes the room that is left on the screen, whatever the screen's size.
+function pzFit(){
+  const R = pzRun; if (!R || screen !== 'pz') return;
+  const wrap = $('#pzWrap'), b = $('#pzBoard');
+  wrap.style.minHeight = '';
+  const W = wrap.clientWidth, H = Math.max(170, wrap.clientHeight);
+  const cap = R.g === 'maze' ? 190 : R.g === 'pairs' ? 150 : 130, cell = Math.max(18, Math.floor(Math.min(W / R.cols, H / (R.rows * R.tall), cap)));
+  b.style.width = cell * R.cols + 'px'; b.style.height = Math.round(cell * R.tall) * R.rows + 'px';
+  wrap.style.minHeight = Math.round(cell * R.tall) * R.rows + 'px';
+  b.style.fontSize = Math.round(cell * (R.g === 'maze' ? 0.62 : R.g === 'pairs' ? (R.sums ? 0.25 : 0.5) : R.g === 'slide' ? 0.42 : 0.5)) + 'px';
+}
+function pzStat(){
+  const R = pzRun, el = $('#pzStat'); if (!R) return;
+  if (R.g === 'sudoku'){
+    let h = ''; for (let i = 0; i < 3; i++) h += '<svg class="ht' + (i < R.hearts ? '' : ' lost') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.500 2.500 12.300 2.500 8.700 2.500 6 4.600 4 7.200 4c1.900 0 3.600 1 4.800 2.700C13.200 5 14.900 4 16.800 4c2.600 0 4.700 2 4.700 4.700 0 3.600-3 6.800-9.500 11.800Z"/></svg>';
+    el.innerHTML = h; el.setAttribute('aria-label', R.hearts + ' of 3 hearts left'); el.dataset.hearts = R.hearts;
+  } else { el.textContent = R.n + ' ' + PZ[R.g].unit + (R.n === 1 ? '' : 's'); el.removeAttribute('aria-label'); delete el.dataset.hearts; }
+}
+
+// --- maze ---
+function mazeSpot(el, c){
+  const m = pzRun.m, W = m.w * 100 + 16, H = m.h * 100 + 16;
+  el.style.left = (8 + (c % m.w) * 100) / W * 100 + '%'; el.style.top = (8 + Math.floor(c / m.w) * 100) / H * 100 + '%';
+  el.style.width = 10000 / W + '%'; el.style.height = 10000 / H + '%';
+}
+function mazePlace(){ const R = pzRun; mazeSpot($('#mzRun'), R.at); mazeSpot($('#mzGoal'), R.m.goal); $('#pzBoard').dataset.at = R.at; }
+function mazeDraw(){
+  const R = pzRun, m = R.m, b = $('#pzBoard'), W = m.w * 100, H = m.h * 100;
+  let d = 'M0 0H' + W + 'V' + H + 'H0Z';
+  for (let c = 0; c < m.w * m.h; c++){
+    const x = c % m.w, y = Math.floor(c / m.w);
+    if (x < m.w - 1 && !(m.open[c] & 1)) d += 'M' + (x + 1) * 100 + ' ' + y * 100 + 'v100';
+    if (y < m.h - 1 && !(m.open[c] & 2)) d += 'M' + x * 100 + ' ' + (y + 1) * 100 + 'h100';
+  }
+  b.innerHTML = '<svg class="mzsvg" viewBox="-8 -8 ' + (W + 16) + ' ' + (H + 16) + '" aria-hidden="true"><g id="mzTrail"></g><path class="mzw" stroke-width="' + (m.w <= 4 ? 6 : m.w <= 6 ? 8 : 10) + '" d="' + d + '"/></svg>' +
+    '<span class="mzg" id="mzGoal">⭐</span><span class="mzr" id="mzRun">' + R.pic + '</span>';
+  b.dataset.w = m.w; b.dataset.h = m.h; b.dataset.open = m.open.join(''); b.dataset.goal = m.goal;
+  const pad = $('#pzPad'); pad.hidden = false; pad.className = 'pzpad arrows';
+  pad.innerHTML = [['u', 0, 'Up'], ['l', 3, 'Left'], ['d', 2, 'Down'], ['r', 1, 'Right']].map(a => '<button type="button" class="arrow ' + a[0] + '" data-dir="' + a[1] + '" aria-label="' + a[2] + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 9h-5v7H9v-7H4z" fill="currentColor"/></svg></button>').join('');
+  mazePlace();
+}
+function mazeGo(dir){
+  const R = pzRun; if (!R || R.g !== 'maze' || R.busy || R.over) return;
+  const path = mazeRun(R.m, R.at, dir, R.run), b = $('#pzBoard'), run = $('#mzRun');
+  if (!path.length){ run.classList.remove('bump'); void run.offsetWidth; run.classList.add('bump'); sfx('bump'); return; } // a wall
+  R.busy = true; b.dataset.busy = '1';
+  let i = 0;
+  const step = () => {
+    if (pzRun !== R) return;
+    if (!R.trail[R.at]){ // a chalk dot where the runner has been
+      R.trail[R.at] = 1;
+      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      dot.setAttribute('class', 'mzd'); dot.setAttribute('r', 9); dot.setAttribute('cx', (R.at % R.m.w) * 100 + 50); dot.setAttribute('cy', Math.floor(R.at / R.m.w) * 100 + 50);
+      $('#mzTrail').appendChild(dot);
+    }
+    R.at = path[i++]; R.n++; mazePlace(); pzStat(); sfx('step');
+    if (R.at === R.m.goal){ R.busy = false; delete b.dataset.busy; pzOver(); run.classList.add('won'); sfx('ok'); later(pzWin, 650); return; }
+    if (i < path.length) later(step, 55); else { R.busy = false; delete b.dataset.busy; }
+  };
+  step();
+}
+// A tap on the maze: go toward the tap. If a wall is in the way and the tap also points along the other line, go that way.
+function mazeTap(e){
+  const R = pzRun, m = R.m; if (Date.now() - (R.swiped || 0) < 400) return;
+  const b = $('#pzBoard').getBoundingClientRect();
+  const dx = ((e.clientX - b.left) / b.width * (m.w * 100 + 16) - 8) / 100 - (R.at % m.w + 0.5), dy = ((e.clientY - b.top) / b.height * (m.h * 100 + 16) - 8) / 100 - (Math.floor(R.at / m.w) + 0.5);
+  if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return; // a tap on the runner itself
+  const h = dx > 0 ? 1 : 3, v = dy > 0 ? 2 : 0, wide = Math.abs(dx) >= Math.abs(dy), first = wide ? h : v, second = wide ? v : h;
+  mazeGo(mazeCan(m, R.at, first) || Math.abs(wide ? dy : dx) < 0.5 || !mazeCan(m, R.at, second) ? first : second);
+}
+
+// --- pairs ---
+function pairsDraw(){
+  const R = pzRun;
+  $('#pzBoard').innerHTML = '<div class="pgrid' + (R.sums ? ' sums' : '') + '" style="grid-template-columns:repeat(' + R.cols + ',minmax(0,1fr));grid-template-rows:repeat(' + R.rows + ',minmax(0,1fr))">' +
+    R.cards.map((c, i) => '<button type="button" class="pcard" data-i="' + i + '" aria-label="Card ' + (i + 1) + '"><span class="pf"></span></button>').join('') + '</div>';
+}
+function pairsFace(i){
+  const c = pzRun.cards[i], el = $('#pzBoard .pcard[data-i="' + i + '"]'), up = c.up || c.done;
+  el.classList.toggle('up', c.up && !c.done); el.classList.toggle('done', c.done);
+  $('.pf', el).textContent = up ? c.f : ''; el.setAttribute('aria-label', up ? c.f : 'Card ' + (i + 1));
+}
+function pairsHide(){ const R = pzRun; R.wait = false; R.open.forEach(i => { R.cards[i].up = false; pairsFace(i); }); R.open = []; }
+function pairsTap(i){
+  const R = pzRun; if (!R || R.g !== 'pairs' || R.over) return;
+  if (R.wait) pairsHide(); // two cards that did not match are still showing: turn them back now
+  const c = R.cards[i]; if (!c || c.up || c.done) return;
+  c.up = true; R.open.push(i); pairsFace(i); sfx('flip');
+  if (R.open.length < 2) return;
+  R.n++; pzStat();
+  const j = R.open[0], a = R.cards[j];
+  if (a.k === c.k){
+    a.done = c.done = true; a.up = c.up = false; R.open = []; pairsFace(j); pairsFace(i); R.left--; sfx('ok');
+    if (!R.left){ pzOver(); later(pzWin, 700); }
+  } else {
+    R.wait = true; const my = ++R.turn;
+    later(() => { if (pzRun === R && R.wait && R.turn === my) pairsHide(); }, 1000);
+  }
+}
+
+// --- slide ---
+function slidePlace(){
+  const R = pzRun, S = R.s, b = $('#pzBoard');
+  S.t.forEach((v, i) => {
+    if (!v) return;
+    const el = $('.sltile[data-v="' + v + '"]', b);
+    el.style.left = (i % S.c) * 100 / S.c + '%'; el.style.top = Math.floor(i / S.c) * 100 / S.r + '%';
+    el.classList.toggle('athome', v === i + 1);
+  });
+  b.dataset.t = S.t.join(',');
+}
+function slideDraw(){
+  const R = pzRun, S = R.s, b = $('#pzBoard'); let h = '';
+  for (let v = 1; v < S.r * S.c; v++) h += '<button type="button" class="sltile" data-v="' + v + '" aria-label="Tile ' + v + '" style="width:' + 100 / S.c + '%;height:' + 100 / S.r + '%"><i>' + v + '</i></button>';
+  b.innerHTML = h; b.dataset.r = S.r; b.dataset.c = S.c;
+  slidePlace();
+}
+function slideGo(v){
+  const R = pzRun; if (!R || R.g !== 'slide' || R.over) return;
+  const n = slideTap(R.s, R.s.t.indexOf(v));
+  if (!n){ sfx('bump'); return; } // not in line with the gap
+  R.n += n; slidePlace(); pzStat(); sfx('slide');
+  if (slideDone(R.s.t)){ pzOver(); sfx('ok'); later(pzWin, 600); }
+}
+
+// --- sudoku ---
+const sudokuSym = v => (pzRun.pics ? SUDOKU_PICS[v] : String(v));
+function sudokuMark(){ const R = pzRun; $$('#pzBoard .sucell').forEach(el => { el.classList.toggle('picked', +el.dataset.i === R.sel); }); }
+function sudokuDraw(){
+  const R = pzRun, n = R.s.n, bw = n === 6 ? 3 : 2; let h = '', keys = '';
+  for (let i = 0; i < n * n; i++){
+    const r = Math.floor(i / n), c = i % n, v = R.cur[i];
+    h += '<button type="button" class="sucell' + (v ? ' given' : '') + (c === n - 1 ? ' er' : c % bw === bw - 1 ? ' br' : '') + (r === n - 1 ? ' eb' : r % 2 === 1 ? ' bb' : '') + '" data-i="' + i + '"' +
+      (v ? ' aria-disabled="true"' : '') + ' aria-label="Row ' + (r + 1) + ', column ' + (c + 1) + (v ? ': ' + sudokuSym(v) : ', empty') + '">' + (v ? sudokuSym(v) : '') + '</button>';
+  }
+  for (let v = 1; v <= n; v++) keys += '<button type="button" class="sukey" data-v="' + v + '">' + sudokuSym(v) + '</button>';
+  const b = $('#pzBoard'); b.innerHTML = '<div class="sugrid" style="grid-template-columns:repeat(' + n + ',minmax(0,1fr));grid-template-rows:repeat(' + n + ',minmax(0,1fr))">' + h + '</div>'; b.dataset.n = n;
+  const pad = $('#pzPad'); pad.hidden = false; pad.className = 'pzpad supal'; pad.innerHTML = keys;
+  sudokuMark();
+}
+function sudokuPick(i){ const R = pzRun; if (!R || R.g !== 'sudoku' || R.over || R.cur[i]) return; R.sel = i; sudokuMark(); sfx('tick'); }
+function sudokuPut(v){
+  const R = pzRun; if (!R || R.g !== 'sudoku' || R.over) return;
+  if (R.sel < 0 || R.cur[R.sel]){ pzNote('Tap an empty box first.'); return; }
+  const i = R.sel, el = $('#pzBoard .sucell[data-i="' + i + '"]');
+  if (R.s.sol[i] === v){
+    R.cur[i] = v; R.left--; el.textContent = sudokuSym(v); el.classList.remove('bad'); el.classList.add('got'); sfx('ok'); pzNote('');
+    let nx = -1; for (let j = 1; j <= R.cur.length && nx < 0; j++){ const k = (i + j) % R.cur.length; if (!R.cur[k]) nx = k; } // on to the next empty box
+    R.sel = nx; sudokuMark();
+    if (!R.left){ pzOver(); later(pzWin, 600); }
+  } else {
+    R.hearts--; R.n++; pzStat(); sfx('no'); el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad');
+    if (R.hearts <= 0){ R.over = true; later(pzLose, 700); }
+    else pzNote('Not that one. Look along the row, down the column and in the box.', 'try');
+  }
+}
+
+// --- the end of a puzzle ---
+function pzStars(stars){
+  const box = $('#doneStars');
+  box.innerHTML = [1, 2, 3].map(i => '<svg viewBox="-14 -14 28 28" class="bigstar' + (i <= stars ? ' on' : '') + '" style="animation-delay:' + (i * 180) + 'ms"><path d="' + STAR + '"/></svg>').join('');
+  box.setAttribute('aria-label', stars + ' of 3 stars');
+}
+function pzToday(P){ const d = P && P.days[dayKey()], r = d ? d.r : 0; return 'Puzzles are extra. ' + (r >= GOAL ? 'All ' + GOAL + ' rounds are done today.' : r + ' of ' + GOAL + ' rounds done today.'); }
+function pzWin(){
+  const R = pzRun; if (!R) return;
+  stopTimers();
+  const g = R.g, Z = PZ[g], n = R.n, P = byId(R.p), day = dayKey();
+  const stars = g === 'maze' ? mazeStars(n, R.m.best) : g === 'pairs' ? pairsStars(n, R.k) : g === 'slide' ? slideStars(n, R.s.par) : clamp(R.hearts, 1, 3);
+  const topWas = P ? pzTop(P, g) : R.lv, kept = P ? P.pz[g].b[R.lv - 1] || 0 : 0, bestWas = kept - 1; // -1: this level was never solved before
+  const pet = P && P.pz[g].d !== day ? hatch(P, stars) : '', isNew = !!pet && !P.pets[pet];
+  const d = {t:'pz', p:R.p, day, g, lv:R.lv, sc:n}; if (pet) d.pet = pet;
+  commit(d);
+  pzRun = null;
+  const P2 = byId(R.p), top = P2 ? pzTop(P2, g) : topWas, next = R.lv < top ? R.lv + 1 : R.lv, s = n === 1 ? '' : 's';
+  pzAgain = {g, lv:next};
+  $('#doneTitle').textContent = stars === 3 ? 'Superstar!' : stars === 2 ? 'Great work!' : 'You did it!';
+  pzStars(stars);
+  $('#doneLine').textContent = (g === 'maze' ? 'You reached the star in ' + n + ' step' + s + '.' + (n <= R.m.best ? ' That is the shortest way!' : ' The shortest way is ' + R.m.best + '.')
+    : g === 'pairs' ? 'All ' + R.k + ' pairs in ' + n + ' turn' + s + '.'
+    : g === 'slide' ? 'All in order in ' + n + ' move' + s + '.'
+    : n ? 'Solved with ' + n + (n === 1 ? ' miss.' : ' misses.') : 'Solved with no misses!') +
+    (bestWas >= 0 && n < bestWas ? ' A new best!' : bestWas >= 0 && n > bestWas && g !== 'sudoku' ? ' Your best: ' + bestWas + '.' : '');
+  const lv = $('#doneLevel'); lv.classList.remove('down'); lv.hidden = top <= topWas;
+  if (top > topWas) lv.textContent = 'Level ' + top + ' unlocked: ' + Z.label(Z.levels[top - 1]) + '.';
+  $('#doneToday').textContent = pzToday(P2);
+  $('#doneWeek').hidden = true; $('#giftGo').hidden = true; $('#againBtn').className = 'big';
+  doneButtons(next > R.lv ? 'Next level' : 'Play again', 'More puzzles', 'puzz');
+  showHatch(pet, isNew, pet && P2 ? P2.pets[pet] : 0, pet ? '' : 'Today’s ' + Z.name + ' egg has hatched. The next one comes tomorrow.');
+  confetti(stars === 3 || isNew ? (pet ? 1450 : 0) : -1);
+  show('done'); sfx('win'); if (pet) sfx('hatch');
+}
+// Sudoku only: three wrong taps end the board. Nothing is saved, and a new board is one tap away.
+function pzLose(){
+  const R = pzRun; if (!R) return;
+  stopTimers(); pzRun = null; pzAgain = {g:R.g, lv:R.lv};
+  $('#doneTitle').textContent = 'Out of hearts!';
+  pzStars(0);
+  $('#doneLine').textContent = 'Before you tap, look along the row, down the column and inside the box.';
+  $('#doneLevel').hidden = true; $('#doneWeek').hidden = true; $('#giftGo').hidden = true; $('#againBtn').className = 'big';
+  $('#doneToday').textContent = 'A new board is ready.';
+  doneButtons('Try again', 'More puzzles', 'puzz');
+  showHatch('', false, 0); confetti(-1);
+  show('done'); sfx('no');
+}
+function pzQuit(){ const R = pzRun; if (R && R.won){ pzWin(); return; } stopTimers(); pzRun = null; openPuzz(); } // a puzzle that is stopped is not saved (one already solved is)
 
 /* ---------- the weekly task ---------- */
 function weekNow(P){
@@ -3357,7 +3933,9 @@ function renderHome(){
   $('#hiBud').textContent = face(P);
   $('#funrow').innerHTML = '<button type="button" class="fun" id="bookBtn"><span class="fp">' + (face(P) || '🥚') + '</span>My creatures<small>' + petCount(P) + ' of ' + CRE_LIST.length + '</small></button>' +
     (others ? '<button type="button" class="fun" id="raceBtn"><span class="fp">🏁</span>Star race<small>' + (mine ? 'You are ' + ordinal(place) : 'Win a star to start') + '</small></button>' : '') +
-    (kindOf(P) === 'little' ? '' : '<button type="button" class="fun" id="zapBtn"><span class="fp">⚡</span>Lightning<small>' + (P.zap.b ? 'Best: ' + P.zap.b : 'One minute') + '</small></button>');
+    (kindOf(P) === 'little' ? '' : '<button type="button" class="fun" id="zapBtn"><span class="fp">⚡</span>Lightning<small>' + (P.zap.b ? 'Best: ' + P.zap.b : 'One minute') + '</small></button>') +
+    (pzGames(P).length ? '<button type="button" class="fun" id="puzBtn"><span class="fp">🧩</span>Puzzles<small>' + (pzEggs(P) ? pzEggs(P) + (pzEggs(P) === 1 ? ' egg' : ' eggs') + ' to hatch' : 'Play for fun') + '</small></button>' : '');
+  $('#funrow').className = 'funrow n' + $$('#funrow .fun').length;
   $('#starCount').textContent = P.stars;
   $('#starBox').setAttribute('aria-label', P.stars + ' stars earned');
   let h = '';
@@ -3464,6 +4042,10 @@ function renderMom(){
       '<p class="goal" data-goal="' + goal + '">' + (g.level >= goal ? 'Goal reached: Level ' + goal + ' is one year ahead.' : 'Goal: <b>Level ' + goal + '</b>, ' + levelWork(G.id, goal) + '.') + '</p>' +
       (g.s > 0 && g.level < top ? '<p class="stepnote">Getting harder: ' + Math.min(g.s, little ? 2 : 3) + ' of ' + (little ? 5 : 8) + ' questions in a round now come from Level ' + (g.level + 1) + '.</p>' : '') + '</div>';
   }).join('')).join('') + '<p class="hint">Each game starts at the level for ' + nm + '’s grade. The lesson changes every day. After a good day, the next day brings one more question from the next level, up to 3 in a round. After a very good day the game moves up a level, and after two hard days it moves down. A perfect round also moves a game up right away until it reaches the goal. After that it takes two strong rounds. Two weak rounds in a row move it down one level, so the practice fits. Use the buttons to change a level yourself.</p></section>';
+
+  // Puzzles: extra play, shown apart from the lessons.
+  h += '<section><h2>Puzzles</h2><ul class="pzlist">' + pzGames(P).map(g => '<li><b>' + PZ[g].name + '</b>Level ' + pzTop(P, g) + ' of ' + PZ[g].levels.length + '<small>' + (P.pz[g].n ? P.pz[g].n + ' solved' : 'Not played yet') + '</small></li>').join('') +
+    '</ul><p class="hint">Puzzles train memory, planning and logic. They are extra: they give no stars and do not count as daily rounds, so the week’s boxes still fill from lessons only. Each puzzle game hatches one egg a day.</p></section>';
 
   const weak = weakFacts(P).slice(0, 8);
   if (!upper || weak.length) h += '<section><h2>Practice these together</h2>' + (weak.length
@@ -3572,9 +4154,30 @@ function wire(){
   $('#stage').addEventListener('click', e => { const h = e.target.closest('.hit'); if (h) onCount(+h.dataset.i); });
   $('#note').addEventListener('click', e => { if (e.target.closest('#helpBtn')) onHelp(); });
   $('#againBtn').addEventListener('click', () => { startRound(lastGame); });
-  $('#homeBtn').addEventListener('click', goHome);
+  $('#homeBtn').addEventListener('click', () => { if (doneBack === 'puzz') openPuzz(); else goHome(); });
   // creatures, the star race and the lightning round
-  $('#funrow').addEventListener('click', e => { const b = e.target.closest('.fun'); if (!b) return; sfx('tick'); if (b.id === 'bookBtn') openBook(); else if (b.id === 'raceBtn') openRace(); else if (b.id === 'zapBtn') startRound('zap'); });
+  $('#funrow').addEventListener('click', e => { const b = e.target.closest('.fun'); if (!b) return; sfx('tick'); if (b.id === 'bookBtn') openBook(); else if (b.id === 'raceBtn') openRace(); else if (b.id === 'zapBtn') startRound('zap'); else if (b.id === 'puzBtn') openPuzz(); });
+  // puzzles: the room, the board, the arrows or the keys under it, swipes and arrow keys in the maze
+  $('#puzzBack').addEventListener('click', goHome);
+  $('#puzzBody').addEventListener('click', e => { const b = e.target.closest('button[data-g]'); if (b && !b.disabled){ sfx('tick'); startPuzzle(b.dataset.g, +b.dataset.lv); } });
+  $('#pzQuit').addEventListener('click', pzQuit);
+  $('#pzBoard').addEventListener('click', e => {
+    const R = pzRun; if (!R || screen !== 'pz') return;
+    if (R.g === 'maze'){ mazeTap(e); return; }
+    const b = e.target.closest('button'); if (!b) return;
+    if (R.g === 'pairs') pairsTap(+b.dataset.i); else if (R.g === 'slide') slideGo(+b.dataset.v); else sudokuPick(+b.dataset.i);
+  });
+  $('#pzPad').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !pzRun) return; if (b.dataset.dir) mazeGo(+b.dataset.dir); else if (b.dataset.v) sudokuPut(+b.dataset.v); });
+  $('#pzBoard').addEventListener('touchstart', e => { const t = e.touches[0]; pzSwipe = pzRun && pzRun.g === 'maze' && t ? {x:t.clientX, y:t.clientY} : null; }, {passive:true});
+  $('#pzBoard').addEventListener('touchend', e => {
+    const t = e.changedTouches[0], from = pzSwipe; pzSwipe = null;
+    if (!from || !t || !pzRun || pzRun.g !== 'maze') return;
+    const dx = t.clientX - from.x, dy = t.clientY - from.y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 28) return; // a tap, not a swipe
+    pzRun.swiped = Date.now(); mazeGo(Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0));
+  }, {passive:true});
+  document.addEventListener('keydown', e => { if (screen !== 'pz' || !pzRun || pzRun.g !== 'maze') return; const d = {ArrowUp:0, ArrowRight:1, ArrowDown:2, ArrowLeft:3}[e.key]; if (d !== undefined){ e.preventDefault(); mazeGo(d); } });
+  window.addEventListener('resize', pzFit);
   $('#bookGo').addEventListener('click', openBook);
   $('#bookBack').addEventListener('click', goHome);
   $('#raceBack').addEventListener('click', goHome);
@@ -3640,7 +4243,7 @@ function wire(){
     // Left alone for a minute with codes on: the names screen comes back.
     if (codesOn() && hiddenAt && Date.now() - hiddenAt > 60000){
       unlocked = ''; momOK = false;
-      if (screen !== 'game' && screen !== 'lock'){ goHome(); return; } // a round in play may be finished first
+      if (screen !== 'game' && screen !== 'pz' && screen !== 'lock'){ goHome(); return; } // a round or a puzzle in play may be finished first
     }
     if (screen === 'home') renderHome(); if (screen === 'home' || screen === 'mom') pullSoon();
   });
