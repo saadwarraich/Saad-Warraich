@@ -38,3 +38,4 @@ The live site is at https://saadwarraich.github.io/Saad-Warraich/ and is served 
 - `sw.js`: keeps a copy on the device for playing offline
 - `icon.png`: the Home Screen icon
 - `manifest.json`: lets Android install it as an app
+- `icon-192.png`, `icon-maskable.png`: the icon sizes Android asks for (the second has room around the picture, so a round icon cuts nothing off)
