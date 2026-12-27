@@ -262,6 +262,10 @@ button:disabled{cursor:default}
 .giftbig svg,.treat svg{width:100%;height:100%;display:block}
 .treat{flex:none;width:min(64vw,260px);aspect-ratio:1;animation:starpop .5s both}
 .treatName{font-family:var(--display);font-size:54px;line-height:1;color:var(--sun)}
+.treatName.long{font-size:40px;line-height:1.08}
+.treatName.xlong{font-size:30px;line-height:1.12}
+.treatName,.wkNote,.owe span,#momBody .lead{max-width:100%;overflow-wrap:anywhere}
+@media (max-width:360px){.treatName.long{font-size:34px}.treatName.xlong{font-size:25px}}
 .owehead{font-weight:700}
 .owe{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--slab);border-radius:14px;padding:10px 14px}
 .owe span{flex:1;min-width:11em}
@@ -434,6 +438,28 @@ button:disabled{cursor:default}
 .supal{grid-auto-flow:column;grid-auto-columns:minmax(40px,62px)}
 .sukey{appearance:none;height:54px;padding:0;border:3px solid var(--chalk);border-radius:15px 18px 14px 19px/18px 14px 19px 15px;background:var(--slab);color:var(--chalk);font-weight:700;font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
 .sukey:active{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.pzc{position:relative}
+.check input{flex:none}
+.pznew{position:absolute;top:-12px;left:18px;padding:2px 10px;border-radius:999px;background:var(--sun);color:var(--ink);font-size:12.5px;font-weight:700;line-height:1.4;box-shadow:0 2px 0 #b8952f}
+.pzstat.low{color:var(--rose)}
+.hgoal{display:inline-block;margin-left:7px;padding:0 13px;border-radius:13px;background:var(--sun);color:var(--ink);font-size:1.4em;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hw{position:relative;width:100%;height:100%}
+.hbg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.hbg circle{fill:none;stroke:var(--seam);stroke-width:.7;stroke-dasharray:2.4 3.2}
+.hring{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.hring.turn{animation:hturn 150s linear infinite}
+.hring.turn.back{animation-direction:reverse}
+.hn{position:absolute;appearance:none;padding:0;border:0;border-radius:50%;background:transparent;color:var(--chalk);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;pointer-events:auto;display:grid;place-items:center}
+.hring.turn .hn{animation:hturn 150s linear infinite reverse}
+.hring.turn.back .hn{animation-direction:normal}
+.hn i{display:block;font-style:normal}
+.hn.mid{box-shadow:inset 0 0 0 2px var(--seam)}
+.hn.got{pointer-events:none}
+.hn.got i{animation:pop .3s}
+.hn.no i{animation:shake .3s}
+.hn.hint{box-shadow:0 0 0 3px var(--sun)}
+.hn.hint i{animation:pulse 1s ease-in-out infinite}
+@keyframes hturn{to{transform:rotate(360deg)}}
 @media (max-height:600px){.arrows{grid-template-rows:repeat(2,46px)}.sukey{height:46px}}
 
 /* secret codes: four dots and a number pad */
@@ -521,6 +547,8 @@ button:disabled{cursor:default}
   .giftbig{width:300px}
   .treat{width:330px}
   .treatName{font-size:70px}
+  .treatName.long{font-size:54px}
+  .treatName.xlong{font-size:42px}
   .owe,.owehead{font-size:18px}
   .doneBtns .plain{font-size:20px;padding:15px 18px}
   .eq.sent{font-size:38px;min-height:96px}
@@ -902,9 +930,31 @@ const schoolYearOf = (y, m) => (m >= 9 ? y : y - 1); // a school year starts in 
 const schoolYear = () => { const d = new Date(); return schoolYearOf(d.getFullYear(), d.getMonth() + 1); };
 const GOAL = 3; // rounds a day, about 10 minutes
 // The weekly task: a box fills on each day the day's rounds are done. Enough boxes between Monday and Sunday open a surprise.
-const TREATS = ['pizza', 'burger', 'bbq'];
-const TREAT_NAME = {pizza:'Pizza', burger:'Burger', bbq:'Bar-B-Q'};
-const TREAT_SAY = {pizza:'pizza', burger:'a burger', bbq:'barbecue'};
+// Surprises: food (f), toys (t) and things to do (o). Each row: id, name, how it is said aloud, picture, kind.
+// The first three have chalk drawings of their own; the others show a large picture. An id is saved with a win, so ids never change.
+const SURPRISES = ('pizza|Pizza|pizza||f;burger|Burger|a burger||f;bbq|Bar-B-Q|barbecue||f;' +
+  'icecream|Ice cream|ice cream|🍦|f;donuts|Donuts|donuts|🍩|f;chicken|Fried chicken|fried chicken|🍗|f;fries|Fries|fries|🍟|f;tacos|Tacos|tacos|🌮|f;' +
+  'noodles|Noodles|noodles|🍜|f;cake|Cake|cake|🍰|f;shake|Milkshake|a milkshake|🥤|f;cookies|Cookies|cookies|🍪|f;pancakes|Pancakes|pancakes|🥞|f;' +
+  'chocolate|Chocolate|chocolate|🍫|f;popcorn|Popcorn|popcorn|🍿|f;' +
+  'softtoy|Soft toy|a soft toy|🧸|t;car|Toy car|a toy car|🚗|t;bricks|Building bricks|building bricks|🧱|t;ball|Ball|a ball|⚽|t;boardgame|Board game|a board game|🎲|t;' +
+  'artset|Art set|an art set|🎨|t;book|New book|a new book|📚|t;train|Toy train|a toy train|🚂|t;jigsaw|Jigsaw puzzle|a jigsaw puzzle|🧩|t;dino|Toy dinosaur|a toy dinosaur|🦖|t;' +
+  'robot|Toy robot|a toy robot|🤖|t;balloons|Balloons|balloons|🎈|t;cards|Card game|a card game|🃏|t;science|Science kit|a science kit|🔬|t;magic|Magic set|a magic set|🎩|t;' +
+  'movie|Movie night|a movie night|🎬|o;park|Trip to the park|a trip to the park|🌳|o;picnic|Picnic|a picnic|🧺|o;late|Stay up late|staying up late|🌙|o;' +
+  'baking|Baking together|baking together|🧁|o;dinner|You choose dinner|you choose dinner|🍽️|o')
+  .split(';').map(x => { const q = x.split('|'); return {id:q[0], name:q[1], say:q[2], pic:q[3], kind:q[4]}; });
+const SURPRISE = Object.create(null), POOL = {f:[], t:[], o:[]};
+SURPRISES.forEach(x => { SURPRISE[x.id] = x; POOL[x.kind].push(x); });
+const TREATS = SURPRISES.map(x => x.id);
+const TREAT_KINDS = {f:'Food', t:'Toys', o:'Things to do'};
+// A surprise a parent types in is kept as "x:" and its words. "*t" and "*o" ask the app to pick a toy, or something to do, that week.
+const ownTreat = t => typeof t === 'string' && t.slice(0, 2) === 'x:' && t.length > 2 && t.length <= 32 && !/[\u0000-\u001f<>]/.test(t);
+const okTreat = t => (typeof t === 'string' && !!SURPRISE[t]) || ownTreat(t);
+const okPick = t => okTreat(t) || t === '*t' || t === '*o';
+const treatName = t => (SURPRISE[t] ? SURPRISE[t].name : ownTreat(t) ? t.slice(2) : '');
+const treatSay = t => (SURPRISE[t] ? SURPRISE[t].say : treatName(t));
+// What the app picks from when it is left to choose: food ("f"), with toys ("t") and things to do ("o") if those are switched on.
+const okMix = m => m === 'f' || m === 'ft' || m === 'fo' || m === 'fto';
+const mixOf = st => (okMix(st.mix) ? st.mix : 'ft');
 const WEEK_FROM = '2026-11-19'; // the day the weekly task was added
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const isDay = k => typeof k === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k);
@@ -912,12 +962,31 @@ const keyOfNum = n => { const d = new Date(n * 864e5); return d.getUTCFullYear()
 const mondayOf = k => { const n = dayNum(k); return n - ((n + 3) % 7); }; // the day number of that week's Monday
 const dayLabel = k => MONTHS[+k.slice(5, 7) - 1] + ' ' + (+k.slice(8, 10));
 // The app's own pick for a week. It looks random, is the same on every device, and never repeats the week before.
+// Until the week of 28 Dec 2026 there were three foods. Those weeks keep the picks they had.
 const autoMemo = {};
-function autoTreat(mon){
-  const w = Math.round((mon + 3) / 7);
+function autoOld(w){
   if (autoMemo[w] == null){ let t = 0; for (let i = 1; i <= w; i++) t = (t + 1 + ((Math.imul(i, 2654435761) >>> 15) & 1)) % 3; autoMemo[w] = t; }
-  return TREATS[autoMemo[w]];
+  return autoMemo[w];
 }
+// From that week on the app takes turns: a food most weeks, a toy every third week, and something to do every sixth week
+// (the last two only while they are switched on).
+const MORE_FROM = Math.round((dayNum('2026-12-28') + 3) / 7);
+const weekIdx = mon => Math.round((mon + 3) / 7) - MORE_FROM; // 0 for the week of 28 Dec 2026
+const rotaKind = (mix, j) => (j % 3 === 2 && mix.indexOf('t') > 0 ? 't' : j % 6 === 4 && mix.indexOf('o') > 0 ? 'o' : 'f');
+const rotaAt = (kind, j) => (kind === 't' ? Math.floor(j / 3) : kind === 'o' ? Math.floor((j + 1) / 6) : j); // the week's place in that kind's list
+// Each list is gone through in a new order every time round, so a surprise does not come back while others are still waiting.
+const deckMemo = {};
+function deckOrder(kind, salt, c){
+  const key = kind + salt + '.' + c; if (deckMemo[key]) return deckMemo[key];
+  const n = POOL[kind].length, B = Math.min(3, Math.floor(n / 3)), a = []; for (let i = 0; i < n; i++) a.push(i);
+  let x = (Math.imul(c + 1, 2654435761) ^ Math.imul(kind.charCodeAt(0) + 131 * salt, 40503)) >>> 0;
+  for (let i = n - 1; i > 0; i--){ x = (Math.imul(x, 1664525) + 1013904223) >>> 0; const j = (x >>> 8) % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
+  // a round does not open with what closed the round before (the first round of foods: with the last picks from the short list)
+  const ban = c ? deckOrder(kind, salt, c - 1).slice(-B) : kind === 'f' && !salt ? [1, 2, 3].map(k => autoOld(MORE_FROM - k)) : [];
+  for (let q = 0; q < B; q++) if (ban.indexOf(a[q]) >= 0){ let r = B; while (ban.indexOf(a[r]) >= 0) r++; const t = a[q]; a[q] = a[r]; a[r] = t; }
+  return (deckMemo[key] = a);
+}
+const deckAt = (kind, salt, i) => { const n = POOL[kind].length; return POOL[kind][deckOrder(kind, salt, Math.floor(i / n))[i % n]].id; };
 const C = {sun:'#ffd65a', sky:'#7ecbff', rose:'#ff93b2', mint:'#8ee9b8', chalk:'#f4f0e6', ink:'#1b1e21'};
 const TINTS = [C.sun, C.sky, C.rose, C.mint];
 const STAR = (() => { let d = ''; for (let i = 0; i < 10; i++){ const r = i % 2 ? 5.2 : 12, a = -Math.PI / 2 + i * Math.PI / 5; d += (i ? 'L' : 'M') + (r * Math.cos(a)).toFixed(2) + ' ' + (r * Math.sin(a)).toFixed(2); } return d + 'Z'; })();
@@ -958,7 +1027,10 @@ function giftPic(on){
     '<rect x="26" y="17" width="8" height="36"' + b + '/><path d="M30 17C24 4 9 6 13 13.5c2 4 10 4.5 17 3.5z"' + b + '/><path d="M30 17c6-13 21-11 17-3.5-2 4-10 4.5-17 3.5z"' + b + '/></svg>';
 }
 function treatPic(t){
-  const TAN = '#e2b56d', BROWN = '#a06d4c';
+  const TAN = '#e2b56d', BROWN = '#a06d4c', X = SURPRISE[t];
+  // all but the first three: a large picture in a chalk ring (a party popper for a surprise a parent typed in)
+  if (!X || X.pic) return '<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46" fill="none" stroke="' + C.chalk + '" stroke-width="2.2" stroke-dasharray="6 7" stroke-linecap="round" filter="url(#dust)"/>' +
+    '<text class="treatpic" y="1" dy=".35em" font-size="54" text-anchor="middle">' + (X ? X.pic : '🎉') + '</text></svg>';
   let s;
   if (t === 'pizza'){
     s = '<path d="M-36-22Q0-44 36-22L2 42Q0 45-2 42Z" fill="' + C.sun + '"/><path d="M-37-21Q0-45 37-21" fill="none" stroke="' + TAN + '" stroke-width="10" stroke-linecap="round"/>' +
@@ -2454,9 +2526,16 @@ function renderStage(){
 }
 
 /* ---------- puzzles: the boards ---------- */
-// Four puzzle games, eight levels each. They are extra play: no stars, and they do not count as rounds.
+// Six puzzle games, eight levels each. They are extra play: no stars, and they do not count as rounds.
 // This part is plain arithmetic on arrays (no screen), so every board can be checked on its own.
 const PZ = Object.assign(Object.create(null), {
+  // Number hunt. A level: how many numbers, how the rings turn (0 still, 1 all one way, 2 each ring its own way), seconds allowed.
+  hunt:{name:'Number hunt', pic:'🔎', unit:'second', fresh:true, kinds:['little', 'big', 'upper'], start:{little:1, big:3, upper:5},
+    levels:[[5, 0, 60], [10, 0, 80], [15, 0, 100], [20, 1, 120], [30, 1, 180], [40, 1, 240], [50, 2, 330], [60, 2, 420]], label:v => '1 to ' + v[0]},
+  // Count by. A level: the steps it may count by, how many numbers to find, how many others are mixed in, how the rings turn, seconds allowed.
+  skip:{name:'Count by', pic:'🦘', unit:'second', fresh:true, kinds:['big', 'upper'], start:{big:1, upper:4},
+    levels:[[[2], 10, 6, 0, 90], [[10], 10, 8, 0, 90], [[5], 12, 8, 1, 110], [[3], 12, 10, 1, 120], [[4], 12, 12, 1, 120], [[6], 12, 12, 1, 130], [[7, 8], 12, 14, 2, 140], [[9, 12], 12, 16, 2, 150]],
+    label:v => 'by ' + v[0].join('s or ') + 's'},
   maze:{name:'Maze', pic:'🧭', unit:'step', kinds:['little', 'big', 'upper'], start:{little:1, big:3, upper:5},
     levels:[3, 4, 5, 6, 8, 10, 12, 14], label:v => v + ' by ' + v},
   pairs:{name:'Pairs', pic:'🃏', unit:'turn', kinds:['little', 'big', 'upper'], start:{little:1, big:3, upper:4},
@@ -2600,6 +2679,44 @@ function sudokuMake(n, blanks){
   return {n, given, sol};
 }
 
+// --- number hunts. The first number sits in the middle and the rest on rings round it. Sizes are parts of half the board's width.
+// Rings are one gap apart, the outer one far enough in for its numbers to stay on the board, and each holds a share that matches its length.
+function huntRings(n){
+  const k = n <= 6 ? 1 : n <= 21 ? 2 : n <= 43 ? 3 : 4, gap = 1 / (k + 0.62), radii = [];
+  for (let i = 0; i < k; i++) radii.push((1.15 + i) * gap);
+  const sum = radii.reduce((a, b) => a + b, 0), counts = radii.map(r => Math.floor(n * r / sum));
+  let left = n - counts.reduce((a, b) => a + b, 0);
+  // what is left over goes to the rings that were rounded down the most, outer rings first
+  const order = radii.map((r, i) => [n * r / sum - counts[i], i]).sort((a, b) => b[0] - a[0] || b[1] - a[1]);
+  for (let j = 0; left > 0; j++, left--) counts[order[j % k][1]]++;
+  return radii.map((r, i) => ({r, n:counts[i]}));
+}
+// The width of the round space each number gets: as large as the rings and the gaps between neighbours allow.
+function huntCell(rings){
+  let c = Math.min(0.42, rings[0].r);
+  rings.forEach((g, i) => { c = Math.min(c, 2 * Math.PI * g.r / g.n); if (i) c = Math.min(c, g.r - rings[i - 1].r); });
+  return c * 0.94;
+}
+// seq: the numbers to find, in order. extra: others mixed in to mislead. a: where a number sits on its ring, in degrees.
+function huntMake(seq, extra, spin){
+  const others = shuffle(seq.slice(1).concat(extra)), rings = huntRings(others.length), cells = [{v:seq[0], ring:-1, a:0}];
+  let at = 0;
+  rings.forEach((g, i) => {
+    const phase = Math.random() * 360;
+    for (let j = 0; j < g.n; j++) cells.push({v:others[at++], ring:i, a:(phase + j * 360 / g.n) % 360});
+    g.dir = spin === 2 && i % 2 ? -1 : 1;
+  });
+  return {seq, cells, rings, spin};
+}
+// Counting by a step: the numbers to find, and others from the same stretch that are not on the way.
+function skipMake(step, count, extra){
+  const seq = [], pool = [];
+  for (let i = 1; i <= count; i++) seq.push(i * step);
+  for (let v = 1; v < step * (count + 1); v++) if (v % step) pool.push(v);
+  return {seq, extra:shuffle(pool).slice(0, extra)};
+}
+const huntStars = (used, limit) => (used <= limit * 0.5 ? 3 : used <= limit * 0.8 ? 2 : 1);
+
 // --- which puzzles a child has, and how far along ---
 const pzGames = P => PZ_IDS.filter(g => PZ[g].kinds.indexOf(kindOf(P)) >= 0);
 // The highest level that is open: what solving has opened, or where a child of this age starts, whichever is higher.
@@ -2621,7 +2738,7 @@ function newPlayer(id, name, kind, grade, gy){
 // This copy sits at a public address, so it names nobody: a personal link (#kids=Name.grade,...) fills the names in.
 const FIRST = {p1:['Player 1', 1], p2:['Player 2', 0], p3:['Little one', -3]};
 const STAND_IN = {};
-function fresh(){ return {v:2, players:Object.keys(FIRST).map(id => placeFresh(newPlayer(id, FIRST[id][0], 'auto', FIRST[id][1], 2026))), picks:{}, lock:'', lr:0, updatedAt:0}; }
+function fresh(){ return {v:2, players:Object.keys(FIRST).map(id => placeFresh(newPlayer(id, FIRST[id][0], 'auto', FIRST[id][1], 2026))), picks:{}, mix:'ft', lock:'', lr:0, updatedAt:0}; }
 state = fresh();
 function me(){ return state.players.find(p => p.id === prefs.player) || state.players[0]; }
 function byId(id){ return state.players.find(p => p.id === id) || null; }
@@ -2649,12 +2766,23 @@ function targetFor(P, mon, todayN){
 }
 function boxesIn(P, mon, need){ let c = 0; for (let i = 0; i < 7; i++){ const v = P.days[keyOfNum(mon + i)]; if (v && v.r >= need) c++; } return c; }
 const winOf = (P, mon) => P.wk.wins.find(w => w.k === keyOfNum(mon)) || null;
-const treatFor = (st, mon) => st.picks[keyOfNum(mon)] || autoTreat(mon);
+// The surprise for a week. v is what a parent chose for that week: a surprise, "*t" or "*o" for the app's pick of a toy or of
+// something to do, or nothing at all.
+function pickAs(st, mon, v, deep){
+  if (v && v[0] !== '*') return v;
+  const j = weekIdx(mon), star = v ? v[1] : '';
+  if (!star && j < 0) return TREATS[autoOld(j + MORE_FROM)]; // the short list of three, as it was
+  const kind = star || rotaKind(mixOf(st), j), i = star ? Math.max(0, j + 1) : rotaAt(kind, j), at = k => deckAt(kind, star ? 1 : 0, i + k), a = at(0);
+  // never the same as the week before, whoever chose that one
+  return j < 0 || deep > 80 || treatFor(st, mon - 7, (deep || 0) + 1) !== a ? a : at(2); // two places on is never the same one
+}
+function treatFor(st, mon, deep){ return pickAs(st, mon, st.picks[keyOfNum(mon)], deep); }
 // The surprise is written down the moment the week's boxes are full, so it cannot change afterwards.
 function checkWin(st, P, k){
   const mon = mondayOf(k);
   if (winOf(P, mon) || boxesIn(P, mon, needOn(P, k)) < targetFor(P, mon, dayNum(k))) return;
-  P.wk.wins.push({k:keyOfNum(mon), t:treatFor(st, mon), g:0, o:0});
+  const first = st.players.map(x => winOf(x, mon)).find(Boolean); // every child gets the same one that week, whatever has been changed since
+  P.wk.wins.push({k:keyOfNum(mon), t:first ? first.t : treatFor(st, mon), g:0, o:0});
   if (P.wk.wins.length > 12) P.wk.wins = P.wk.wins.slice(-12);
 }
 function gamesOf(P){ const k = kindOf(P); return k === 'little' ? LITTLE : k === 'upper' ? UPPER : BIG; }
@@ -2745,16 +2873,16 @@ function normPlayer(a, i){
   P.wk.n = w.n == null ? 5 : num(w.n, 3, 7);
   P.wk.b = isDay(w.b) ? w.b : '';
   (Array.isArray(w.wins) ? w.wins : []).slice(-12).forEach(x => {
-    if (x && typeof x === 'object' && isDay(x.k) && TREATS.includes(x.t) && !P.wk.wins.some(y => y.k === x.k)) P.wk.wins.push({k:x.k, t:x.t, g:x.g ? 1 : 0, o:x.o ? 1 : 0});
+    if (x && typeof x === 'object' && isDay(x.k) && okTreat(x.t) && !P.wk.wins.some(y => y.k === x.k)) P.wk.wins.push({k:x.k, t:x.t, g:x.g ? 1 : 0, o:x.o ? 1 : 0});
   });
   return P;
 }
 function normalize(s){
   if (!s || typeof s !== 'object') return fresh();
-  const st = {v:2, players:[], picks:{}, lock:okHash(s.lock) ? s.lock : '', lr:num(s.lr, 0, 9e15), updatedAt:num(s.updatedAt, 0, 9e15)};
+  const st = {v:2, players:[], picks:{}, mix:okMix(s.mix) ? s.mix : 'ft', lock:okHash(s.lock) ? s.lock : '', lr:num(s.lr, 0, 9e15), updatedAt:num(s.updatedAt, 0, 9e15)};
   // Mom's own choice of surprise for a week, saved as rows.
   const pk = s.picks;
-  (Array.isArray(pk) ? pk : pk && typeof pk === 'object' ? Object.keys(pk).map(k => ({k, t:pk[k]})) : []).slice(-8).forEach(x => { if (x && typeof x === 'object' && isDay(x.k) && TREATS.includes(x.t)) st.picks[x.k] = x.t; });
+  (Array.isArray(pk) ? pk : pk && typeof pk === 'object' ? Object.keys(pk).map(k => ({k, t:pk[k]})) : []).slice(-8).forEach(x => { if (x && typeof x === 'object' && isDay(x.k) && okPick(x.t)) st.picks[x.k] = x.t; });
   if (Array.isArray(s.players)){
     const seen = {};
     s.players.slice(0, 8).forEach((a, i) => {
@@ -2784,7 +2912,8 @@ function okDelta(d){
   if (d.t === 'grade') return Number.isFinite(d.grade) && Number.isFinite(d.gy);
   if (d.t === 'add') return typeof d.id === 'string' && /^[a-z0-9]{1,16}$/.test(d.id) && typeof d.name === 'string';
   if (d.t === 'level') return !!BYID[d.game] && Number.isFinite(d.level);
-  if (d.t === 'wpick') return isDay(d.k) && (d.treat === '' || TREATS.includes(d.treat));
+  if (d.t === 'wpick') return isDay(d.k) && (d.treat === '' || okPick(d.treat));
+  if (d.t === 'wmix') return okMix(d.mix);
   if (d.t === 'wdays') return Number.isFinite(d.n) && isDay(d.day);
   if (d.t === 'wcheck') return isDay(d.day);
   if (d.t === 'pw') return d.h === '' || d.h === '-' || okHash(d.h);
@@ -2833,9 +2962,11 @@ function apply(st, d){
   } else if (d.t === 'wpick'){
     // Mom's choice of surprise for one week. Once a child has earned that week's surprise it stays as it is.
     if (!st.players.some(x => x.wk.wins.some(w => w.k === d.k))){
-      if (TREATS.includes(d.treat)) st.picks[d.k] = d.treat; else delete st.picks[d.k];
+      if (okPick(d.treat)) st.picks[d.k] = d.treat; else delete st.picks[d.k];
       const ks = Object.keys(st.picks).sort(); while (ks.length > 8) delete st.picks[ks.shift()];
     }
+  } else if (d.t === 'wmix'){
+    st.mix = d.mix; // what the app picks from when it is left to choose
   } else if (d.t === 'lock'){
     // The grown-up code: set, changed or (empty) switched off. Each child's own code stays as it is.
     st.lock = d.h; if (d.r) st.lr = Math.max(st.lr || 0, num(d.r, 0, 9e15));
@@ -2926,7 +3057,7 @@ function apply(st, d){
 }
 // The saved copy lists facts and days as rows, so no fact text is ever used as a field name.
 function pack(st){
-  return {v:2, updatedAt:st.updatedAt, lock:st.lock, lr:st.lr, picks:Object.keys(st.picks).sort().map(k => ({k, t:st.picks[k]})), players:st.players.map(P => {
+  return {v:2, updatedAt:st.updatedAt, lock:st.lock, lr:st.lr, mix:mixOf(st), picks:Object.keys(st.picks).sort().map(k => ({k, t:st.picks[k]})), players:st.players.map(P => {
     const o = clone(P);
     o.facts = Object.keys(P.facts).map(k => Object.assign({k}, P.facts[k]));
     o.days = Object.keys(P.days).sort().map(k => Object.assign({k}, P.days[k]));
@@ -3506,7 +3637,9 @@ function pzPics(){
   shuffle(CRE_LIST).forEach(c => { const grp = PZ_ALIKE.findIndex(a => a.indexOf(c.id) >= 0); if (grp >= 0){ if (used[grp]) return; used[grp] = 1; } out.push(c.pic); });
   return out;
 }
-const pzHow = (P, g) => (g === 'maze' ? 'Help ' + (face(P) ? 'your buddy' : 'the chick') + ' reach the star.' : g === 'pairs' ? 'Find the two cards that go together.'
+const pzHow = (P, g) => (g === 'hunt' ? 'Tap the numbers in order before the time runs out.'
+  : g === 'skip' ? (kindOf(P) === 'upper' ? 'Count by 3s, 4s, 6s and more to find the numbers.' : 'Count by 2s, 10s and 5s to find the numbers.')
+  : g === 'maze' ? 'Help ' + (face(P) ? 'your buddy' : 'the chick') + ' reach the star.' : g === 'pairs' ? 'Find the two cards that go together.'
   : g === 'slide' ? 'Slide the tiles to put the numbers in order.' : 'Each picture or number goes once in every row, column and box.');
 // The two buttons under a finished round or puzzle, and where the second one leads.
 function doneButtons(again, back, where){ $('#againBtn').textContent = again; $('#homeBtn').textContent = back; doneBack = where; }
@@ -3515,7 +3648,7 @@ function renderPuzz(){
   $('#puzzBody').innerHTML = pzGames(P).map(g => {
     const Z = PZ[g], top = pzTop(P, g), egg = P.pz[g].d !== day; let lv = '';
     for (let i = 1; i <= Z.levels.length; i++) lv += '<button type="button" class="pzlv' + (i === top ? ' top' : '') + '" data-g="' + g + '" data-lv="' + i + '"' + (i > top ? ' disabled aria-label="Level ' + i + ', not open yet"' : ' aria-label="Play level ' + i + '"') + '>' + i + '</button>';
-    return '<div class="pzc" data-g="' + g + '"><div class="pzh"><span class="pzi" aria-hidden="true">' + (g === 'maze' && face(P) ? face(P) : Z.pic) + '</span>' +
+    return '<div class="pzc" data-g="' + g + '">' + (Z.fresh ? '<span class="pznew">New</span>' : '') + '<div class="pzh"><span class="pzi" aria-hidden="true">' + (g === 'maze' && face(P) ? face(P) : Z.pic) + '</span>' +
       '<div class="pzn"><h3>' + Z.name + '</h3><p>' + pzHow(P, g) + '</p></div>' +
       '<span class="pzegg' + (egg ? '' : ' got') + '">' + (egg ? eggPic(0) + 'Egg today' : 'Hatched today') + '</span></div>' +
       '<div class="pzlvs" role="group" aria-label="Levels of ' + Z.name + '">' + lv + '</div>' +
@@ -3545,22 +3678,31 @@ function startPuzzle(g, lv){
   } else if (g === 'slide'){
     R.s = slideMake(v[0], v[1], v[2]); R.rows = v[0]; R.cols = v[1];
     tip = 'Tap a tile next to the gap.';
+  } else if (g === 'hunt' || g === 'skip'){
+    const seq = []; for (let i = 1; g === 'hunt' && i <= v[0]; i++) seq.push(i);
+    R.step = g === 'hunt' ? 1 : v[0][Math.floor(Math.random() * v[0].length)];
+    const S = g === 'hunt' ? {seq, extra:[]} : skipMake(R.step, v[1], v[2]);
+    R.h = huntMake(S.seq, S.extra, g === 'hunt' ? v[1] : v[3]); R.limit = g === 'hunt' ? v[2] : v[4];
+    R.at = 0; R.miss = 0; R.go = false; R.paused = false; R.hinted = false; R.last = Date.now(); R.aloud = g === 'hunt' && kindOf(P) === 'little';
+    R.fine = lv >= 4 ? 2 : 0; R.wait = lv >= 4 ? 12 : 6; // seconds a wrong tap costs, and seconds before the next number is pointed out
+    tip = 'The clock starts when you tap ' + S.seq[0] + '.' + (R.fine ? ' A wrong tap costs ' + R.fine + ' seconds.' : '');
   } else {
     R.s = sudokuMake(v[0], v[1]); R.cur = R.s.given.slice(); R.cols = R.rows = v[0]; R.hearts = 3; R.pics = !!v[2];
     R.left = R.cur.filter(x => !x).length; R.sel = R.cur.indexOf(0);
     how = R.pics ? 'Each fruit goes once in every row, column and box.' : 'Each number from 1 to ' + v[0] + ' goes once in every row, column and box.';
     tip = 'Tap an empty box, then tap what goes in it.';
   }
-  $('#pzName').textContent = Z.name; $('#pzLv').textContent = 'Level ' + lv + ' · ' + Z.label(v);
+  $('#pzName').textContent = Z.name; $('#pzLv').textContent = 'Level ' + lv + ' · ' + (g === 'skip' ? 'by ' + R.step + 's' : Z.label(v));
   $('#pzHow').textContent = how; pzNote(tip);
-  show('pz'); pzDraw(); pzFit();
+  show('pz'); pzDraw(); if (R.h) huntGoal(); pzFit();
+  if (R.h) huntTick();
 }
 function pzDraw(){
   const R = pzRun, b = $('#pzBoard'), pad = $('#pzPad');
   b.className = 'pzboard ' + R.g; b.dataset.g = R.g; b.dataset.lv = R.lv;
-  ['over', 'busy', 'w', 'h', 'open', 'goal', 'at', 'r', 'c', 't', 'n'].forEach(k => { delete b.dataset[k]; });
+  ['over', 'busy', 'w', 'h', 'open', 'goal', 'at', 'r', 'c', 't', 'n', 'next', 'found', 'go'].forEach(k => { delete b.dataset[k]; });
   pad.className = 'pzpad'; pad.innerHTML = ''; pad.hidden = true;
-  if (R.g === 'maze') mazeDraw(); else if (R.g === 'pairs') pairsDraw(); else if (R.g === 'slide') slideDraw(); else sudokuDraw();
+  if (R.h) huntDraw(); else if (R.g === 'maze') mazeDraw(); else if (R.g === 'pairs') pairsDraw(); else if (R.g === 'slide') slideDraw(); else sudokuDraw();
   pzStat();
 }
 // The board takes the room that is left on the screen, whatever the screen's size.
@@ -3568,15 +3710,21 @@ function pzFit(){
   const R = pzRun; if (!R || screen !== 'pz') return;
   const wrap = $('#pzWrap'), b = $('#pzBoard');
   wrap.style.minHeight = '';
-  const W = wrap.clientWidth, H = Math.max(170, wrap.clientHeight);
-  const cap = R.g === 'maze' ? 190 : R.g === 'pairs' ? 150 : 130, cell = Math.max(18, Math.floor(Math.min(W / R.cols, H / (R.rows * R.tall), cap)));
+  const W = wrap.clientWidth, H = Math.max(R.h ? Math.min(W, 300) : 170, wrap.clientHeight); // a wheel is never squeezed small: a short screen scrolls instead
+  const cap = R.h ? 600 : R.g === 'maze' ? 190 : R.g === 'pairs' ? 150 : 130, cell = Math.max(18, Math.floor(Math.min(W / R.cols, H / (R.rows * R.tall), cap)));
   b.style.width = cell * R.cols + 'px'; b.style.height = Math.round(cell * R.tall) * R.rows + 'px';
   wrap.style.minHeight = Math.round(cell * R.tall) * R.rows + 'px';
-  b.style.fontSize = Math.round(cell * (R.g === 'maze' ? 0.62 : R.g === 'pairs' ? (R.sums ? 0.25 : 0.5) : R.g === 'slide' ? 0.42 : 0.5)) + 'px';
+  b.style.fontSize = Math.round(cell * (R.h ? 0.05 : R.g === 'maze' ? 0.62 : R.g === 'pairs' ? (R.sums ? 0.25 : 0.5) : R.g === 'slide' ? 0.42 : 0.5)) + 'px';
+  if (R.h) huntFit(cell);
 }
 function pzStat(){
   const R = pzRun, el = $('#pzStat'); if (!R) return;
-  if (R.g === 'sudoku'){
+  el.classList.remove('low'); delete el.dataset.left;
+  if (R.h){ // the clock, counting down
+    const sec = Math.max(0, Math.ceil(huntLeft() / 1000));
+    el.textContent = Math.floor(sec / 60) + ':' + pad(sec % 60); el.classList.toggle('low', sec <= 10);
+    el.setAttribute('aria-label', sec + ' seconds left'); el.dataset.left = sec; delete el.dataset.hearts;
+  } else if (R.g === 'sudoku'){
     let h = ''; for (let i = 0; i < 3; i++) h += '<svg class="ht' + (i < R.hearts ? '' : ' lost') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.500 2.500 12.300 2.500 8.700 2.500 6 4.600 4 7.200 4c1.900 0 3.600 1 4.800 2.700C13.200 5 14.900 4 16.800 4c2.600 0 4.700 2 4.700 4.700 0 3.600-3 6.800-9.500 11.800Z"/></svg>';
     el.innerHTML = h; el.setAttribute('aria-label', R.hearts + ' of 3 hearts left'); el.dataset.hearts = R.hearts;
   } else { el.textContent = R.n + ' ' + PZ[R.g].unit + (R.n === 1 ? '' : 's'); el.removeAttribute('aria-label'); delete el.dataset.hearts; }
@@ -3720,6 +3868,71 @@ function sudokuPut(v){
   }
 }
 
+// --- number hunts: Number hunt (1, 2, 3 ...) and Count by (2s, 5s, 10s and the times tables) ---
+const HUNT_COLS = [C.sun, C.sky, C.rose, C.mint];
+// Milliseconds left on the clock. It starts with the first number, and stops while the app is out of sight.
+const huntLeft = () => { const R = pzRun; return !R.go ? R.limit * 1000 : R.paused ? R.rem : R.end - Date.now(); };
+// What to find next, written above the wheel. In Count by it is asked as a sum: the last number and one more step.
+function huntGoal(){
+  const R = pzRun, H = R.h, want = H.seq[R.at];
+  $('#pzHow').innerHTML = '<span>' + (R.g === 'hunt' ? 'Find <b class="hgoal">' + want + '</b>'
+    : R.at ? 'Find <b class="hgoal">' + H.seq[R.at - 1] + ' + ' + R.step + '</b>' : 'Count by ' + R.step + 's from <b class="hgoal">' + want + '</b>') + '</span>';
+  const b = $('#pzBoard'); b.dataset.next = want; b.dataset.found = R.at; b.dataset.go = R.go ? 1 : 0;
+  if (R.aloud && prefs.read) say('Find ' + want);
+}
+function huntBtn(c, T){
+  const r = c.ring < 0 ? 0 : pzRun.h.rings[c.ring].r * 50, rad = c.a * Math.PI / 180;
+  return '<button type="button" class="hn' + (c.ring < 0 ? ' mid' : '') + '" data-v="' + c.v + '" style="left:' + (50 + r * Math.cos(rad)).toFixed(2) + '%;top:' + (50 + r * Math.sin(rad)).toFixed(2) + '%' +
+    (T ? ';animation-duration:' + T + 's' : '') + '"><i>' + c.v + '</i></button>';
+}
+function huntDraw(){
+  const R = pzRun, H = R.h;
+  let h = '<svg class="hbg" viewBox="-100 -100 200 200" aria-hidden="true">' + H.rings.map(g => '<circle r="' + (g.r * 100).toFixed(1) + '"/>').join('') + '</svg>';
+  H.rings.forEach((g, i) => {
+    const T = H.spin && !reduced ? (H.spin === 2 ? 96 + i * 16 : 150) : 0; // seconds for one full turn; 0 for a wheel that stays still
+    h += '<div class="hring' + (T ? ' turn' + (g.dir < 0 ? ' back' : '') : '') + '"' + (T ? ' style="animation-duration:' + T + 's"' : '') + '>' + H.cells.filter(c => c.ring === i).map(c => huntBtn(c, T)).join('') + '</div>';
+  });
+  $('#pzBoard').innerHTML = '<div class="hw">' + h + '<div class="hring">' + huntBtn(H.cells[0], 0) + '</div></div>';
+}
+// Every number gets the same round space to be tapped in.
+function huntFit(size){
+  const H = pzRun.h, d = Math.max(20, Math.floor(huntCell(H.rings) * size / 2)), wide = H.cells.some(c => c.v > 99);
+  $$('#pzBoard .hn').forEach(el => { el.style.width = el.style.height = d + 'px'; el.style.margin = -d / 2 + 'px 0 0 ' + -d / 2 + 'px'; el.style.fontSize = Math.round(d * (wide ? 0.42 : 0.56)) + 'px'; });
+}
+// Four times a second: the clock, the end of the time, and a ring round the next number when it has not been found for a while.
+function huntTick(){
+  const R = pzRun; if (!R || !R.h || R.over) return;
+  pzStat();
+  if (huntLeft() <= 0){ R.over = true; pzLose('Time is up!', 'You found ' + R.at + ' of ' + R.h.seq.length + ' numbers. Have another go!'); return; }
+  if (!document.hidden && !R.hinted && Date.now() - R.last > R.wait * 1000){ R.hinted = true; const el = $('#pzBoard .hn[data-v="' + R.h.seq[R.at] + '"]'); if (el) el.classList.add('hint'); }
+  later(huntTick, 250);
+}
+function huntTap(v, el){
+  const R = pzRun, H = R && R.h; if (!H || R.over || el.classList.contains('got')) return;
+  const want = H.seq[R.at];
+  if (v === want){
+    if (!R.go){ R.go = true; R.end = Date.now() + R.limit * 1000; } // the clock starts with the first number
+    el.classList.remove('hint', 'no'); el.classList.add('got'); el.style.color = HUNT_COLS[R.at % 4];
+    R.at++; R.last = Date.now(); R.hinted = false; sfx('flip'); pzNote('');
+    if (R.at >= H.seq.length){
+      R.n = Math.max(1, Math.ceil((R.limit * 1000 - huntLeft()) / 1000)); // the score: seconds used, with any lost to wrong taps
+      const b = $('#pzBoard'); b.dataset.found = R.at; delete b.dataset.next;
+      pzOver(); sfx('ok'); later(pzWin, 500); return;
+    }
+    huntGoal();
+  } else {
+    R.miss++; el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); sfx('bump');
+    if (R.fine && R.go){ R.end -= R.fine * 1000; pzStat(); }
+    pzNote(R.g === 'hunt' ? 'That is ' + v + '. Look for ' + want + '.' : v + ' does not come next.', 'try');
+  }
+}
+// The clock stops while the app is out of sight.
+function huntPause(){
+  const R = pzRun; if (!R || !R.h || R.over || !R.go) return;
+  if (document.hidden){ if (!R.paused){ R.rem = huntLeft(); R.paused = true; } }
+  else if (R.paused){ R.end = Date.now() + R.rem; R.paused = false; R.last = Date.now(); }
+}
+
 // --- the end of a puzzle ---
 function pzStars(stars){
   const box = $('#doneStars');
@@ -3731,7 +3944,7 @@ function pzWin(){
   const R = pzRun; if (!R) return;
   stopTimers();
   const g = R.g, Z = PZ[g], n = R.n, P = byId(R.p), day = dayKey();
-  const stars = g === 'maze' ? mazeStars(n, R.m.best) : g === 'pairs' ? pairsStars(n, R.k) : g === 'slide' ? slideStars(n, R.s.par) : clamp(R.hearts, 1, 3);
+  const stars = R.h ? huntStars(n, R.limit) : g === 'maze' ? mazeStars(n, R.m.best) : g === 'pairs' ? pairsStars(n, R.k) : g === 'slide' ? slideStars(n, R.s.par) : clamp(R.hearts, 1, 3);
   const topWas = P ? pzTop(P, g) : R.lv, kept = P ? P.pz[g].b[R.lv - 1] || 0 : 0, bestWas = kept - 1; // -1: this level was never solved before
   const pet = P && P.pz[g].d !== day ? hatch(P, stars) : '', isNew = !!pet && !P.pets[pet];
   const d = {t:'pz', p:R.p, day, g, lv:R.lv, sc:n}; if (pet) d.pet = pet;
@@ -3744,8 +3957,10 @@ function pzWin(){
   $('#doneLine').textContent = (g === 'maze' ? 'You reached the star in ' + n + ' step' + s + '.' + (n <= R.m.best ? ' That is the shortest way!' : ' The shortest way is ' + R.m.best + '.')
     : g === 'pairs' ? 'All ' + R.k + ' pairs in ' + n + ' turn' + s + '.'
     : g === 'slide' ? 'All in order in ' + n + ' move' + s + '.'
+    : g === 'hunt' ? 'All ' + R.h.seq.length + ' numbers in ' + n + ' second' + s + '.'
+    : g === 'skip' ? 'You counted by ' + R.step + 's to ' + R.h.seq[R.h.seq.length - 1] + ' in ' + n + ' second' + s + '.'
     : n ? 'Solved with ' + n + (n === 1 ? ' miss.' : ' misses.') : 'Solved with no misses!') +
-    (bestWas >= 0 && n < bestWas ? ' A new best!' : bestWas >= 0 && n > bestWas && g !== 'sudoku' ? ' Your best: ' + bestWas + '.' : '');
+    (bestWas >= 0 && n < bestWas ? ' A new best!' : bestWas >= 0 && n > bestWas && g !== 'sudoku' ? ' Your best: ' + bestWas + (R.h ? ' second' + (bestWas === 1 ? '' : 's') : '') + '.' : '');
   const lv = $('#doneLevel'); lv.classList.remove('down'); lv.hidden = top <= topWas;
   if (top > topWas) lv.textContent = 'Level ' + top + ' unlocked: ' + Z.label(Z.levels[top - 1]) + '.';
   $('#doneToday').textContent = pzToday(P2);
@@ -3755,13 +3970,13 @@ function pzWin(){
   confetti(stars === 3 || isNew ? (pet ? 1450 : 0) : -1);
   show('done'); sfx('win'); if (pet) sfx('hatch');
 }
-// Sudoku only: three wrong taps end the board. Nothing is saved, and a new board is one tap away.
-function pzLose(){
+// A board that is lost: three wrong taps in Sudoku, or the clock running out in a number hunt. Nothing is saved, and a new board is one tap away.
+function pzLose(title, line){
   const R = pzRun; if (!R) return;
   stopTimers(); pzRun = null; pzAgain = {g:R.g, lv:R.lv};
-  $('#doneTitle').textContent = 'Out of hearts!';
+  $('#doneTitle').textContent = typeof title === 'string' ? title : 'Out of hearts!';
   pzStars(0);
-  $('#doneLine').textContent = 'Before you tap, look along the row, down the column and inside the box.';
+  $('#doneLine').textContent = typeof line === 'string' ? line : 'Before you tap, look along the row, down the column and inside the box.';
   $('#doneLevel').hidden = true; $('#doneWeek').hidden = true; $('#giftGo').hidden = true; $('#againBtn').className = 'big';
   $('#doneToday').textContent = 'A new board is ready.';
   doneButtons('Try again', 'More puzzles', 'puzz');
@@ -3786,11 +4001,11 @@ function settleWeek(P){
 }
 let giftWin = null;
 function drawGift(win){
-  const open = !!win.o, name = TREAT_NAME[win.t];
+  const open = !!win.o, name = treatName(win.t);
   $('#giftTitle').textContent = open ? 'Surprise!' : 'You filled every box!';
   const box = $('#giftBox'); box.hidden = open; if (!open) box.innerHTML = giftPic(true);
   const tr = $('#giftTreat'); tr.hidden = !open; if (open){ tr.innerHTML = treatPic(win.t); tr.setAttribute('aria-label', name); }
-  const nm = $('#giftName'); nm.hidden = !open; nm.textContent = name + '!';
+  const nm = $('#giftName'); nm.hidden = !open; nm.textContent = name + '!'; nm.className = 'treatName' + (name.length > 18 ? ' xlong' : name.length > 10 ? ' long' : '');
   $('#giftLine').textContent = open ? (win.g ? 'That was your surprise.' : 'Show this to Mom or Dad.') : 'Tap the gift to open it!';
   $('#giftHome').className = open ? 'big' : 'plain';
 }
@@ -3803,7 +4018,7 @@ function tapGift(){
   const win = find(); if (!win || win.o) return;
   commit({t:'wopen', p:giftWin.p, k:win.k});
   const now = find(); if (!now) return;
-  drawGift(now); sfx('win'); if (prefs.read) say('Surprise! ' + TREAT_SAY[now.t] + '!');
+  drawGift(now); sfx('win'); if (prefs.read) say('Surprise! ' + treatSay(now.t) + '!');
 }
 
 // The first look at the games on a new day: yesterday's results set today's steps and levels.
@@ -3974,9 +4189,9 @@ function renderHome(){
   const gb = $('#giftBtn');
   gb.className = 'gift' + ((W.win && !opened) || late ? ' ready' : '');
   gb.innerHTML = opened ? treatPic(W.win.t) : giftPic(!!(W.win || late));
-  gb.setAttribute('aria-label', opened ? 'Your surprise: ' + TREAT_NAME[W.win.t] : W.win || late ? 'Open your surprise' : 'The surprise opens when the boxes are full');
+  gb.setAttribute('aria-label', opened ? 'Your surprise: ' + treatName(W.win.t) : W.win || late ? 'Open your surprise' : 'The surprise opens when the boxes are full');
   $('#wkNote').innerHTML = late ? '<b>Last week’s surprise is waiting!</b> Tap the gift to open it.'
-    : opened ? (W.win.g ? '<b>' + TREAT_NAME[W.win.t] + ' was this week’s surprise.</b> New boxes start on Monday.' : '<b>Your surprise: ' + TREAT_NAME[W.win.t] + '!</b> Show Mom or Dad.')
+    : opened ? (W.win.g ? '<b>' + esc(treatName(W.win.t)) + ' was this week’s surprise.</b> New boxes start on Monday.' : '<b>Your surprise: ' + esc(treatName(W.win.t)) + '!</b> Show Mom or Dad.')
     : W.win ? '<b>You filled every box!</b> Tap the gift to open it.'
     : W.filled === 0 ? '<b>Fill ' + W.target + (W.target === 1 ? ' box' : ' boxes') + ' this week.</b> ' + (W.need === 1 ? 'A box fills each day you play.' : 'A box fills when all ' + GOAL + ' rounds are done.')
     : W.target - W.filled === 1 ? '<b>' + W.filled + ' of ' + W.target + ' boxes filled.</b> One more opens the surprise!'
@@ -4012,19 +4227,36 @@ function renderMom(){
     (engOn && !engList.length ? ' The English games stop at Grade 2 work, so ' + nm + ' has none for now.' : '') + '</p>';
 
   // This week's task, Mom's choices for it, and the surprises still to give.
-  const W = weekNow(P), monKey = keyOfNum(W.mon), lastMon = keyOfNum(W.mon - 7), auto = autoTreat(W.mon), owe = [];
+  const W = weekNow(P), monKey = keyOfNum(W.mon), lastMon = keyOfNum(W.mon - 7), auto = pickAs(state, W.mon, ''), mix = mixOf(state), owe = [];
   const earned = state.players.map(x => winOf(x, W.mon)).find(Boolean) || null, chosen = earned ? earned.t : state.picks[monKey] || '';
   state.players.forEach(x => x.wk.wins.forEach(w => { if (!w.g || w.k >= lastMon) owe.push({x, w}); }));
   owe.sort((a, b) => (a.w.k < b.w.k ? -1 : a.w.k > b.w.k ? 1 : 0));
+  const own = ownTreat(chosen) || (!earned && momOwn), wkOpt = (v, label) => '<option value="' + v + '"' + (!own && chosen === v ? ' selected' : '') + '>' + esc(label) + '</option>';
+  // When the app's next week of toys (or of things to do) comes, and what it will be, so there is time to get it.
+  const soon = (kind, now, next) => {
+    for (let i = 0; i < 7; i++){
+      const m = W.mon + 7 * i, j = weekIdx(m);
+      if (j < 0 || rotaKind(mix, j) !== kind || (!i && (earned || state.picks[monKey]))) continue;
+      return ' ' + (i ? next + dayLabel(keyOfNum(m)) + ': ' + esc(treatName(treatFor(state, m))) + '.' : now);
+    }
+    return '';
+  };
   h += '<section><h2>This week’s task</h2>' +
-    '<p class="lead">' + (W.win ? nm + ' filled every box this week. The surprise: <b>' + TREAT_NAME[W.win.t] + '</b>.' : nm + ' has filled <b>' + W.filled + ' of ' + W.target + '</b> boxes this week.') + '</p>' +
+    '<p class="lead">' + (W.win ? nm + ' filled every box this week. The surprise: <b>' + esc(treatName(W.win.t)) + '</b>.' : nm + ' has filled <b>' + W.filled + ' of ' + W.target + '</b> boxes this week.') + '</p>' +
     '<p class="hint">A box fills on each day ' + nm + ' finishes ' + (W.need === 1 ? 'one round' : W.need + ' rounds') + '. The week runs Monday to Sunday. Full boxes open a gift on ' + nm + '’s screen, and it shows the surprise.' +
     (!W.win && W.target < P.wk.n ? ' This first week is a short one, so it needs only ' + W.target + '.' : '') + '</p>' +
     '<label class="field" for="wkDays">Days needed each week<select id="wkDays">' + [3, 4, 5, 6, 7].map(n => '<option value="' + n + '"' + (n === P.wk.n ? ' selected' : '') + '>' + n + ' days</option>').join('') + '</select></label>' +
-    '<label class="field" for="wkTreat">This week’s surprise<select id="wkTreat"' + (earned ? ' disabled' : '') + '><option value="">Let the app pick: ' + TREAT_NAME[auto] + '</option>' +
-    TREATS.map(t => '<option value="' + t + '"' + (chosen === t ? ' selected' : '') + '>' + TREAT_NAME[t] + '</option>').join('') + '</select></label>' +
-    '<p class="hint">' + (earned ? 'This week’s surprise has been earned, so it stays as it is.' : 'It is the same for every child this week, and it stays hidden from them until the boxes are full. The app does not pick the same one two weeks in a row.') + '</p>' +
-    (owe.length ? '<p class="owehead">Surprises earned</p>' + owe.map(o => '<div class="owe' + (o.w.g ? ' given' : '') + '"><span><b>' + esc(o.x.name) + '</b>: ' + TREAT_NAME[o.w.t] + ', week of ' + dayLabel(o.w.k) + (o.w.g ? '. Given.' : '') + '</span>' +
+    '<label class="field" for="wkTreat">This week’s surprise<select id="wkTreat"' + (earned ? ' disabled' : '') + '>' +
+    wkOpt('', 'Let the app pick: ' + treatName(auto)) + // ... and its pick of a toy or of something to do, unless this is already such a week
+    ['t', 'o'].map(k => (SURPRISE[auto].kind === k && chosen !== '*' + k ? '' : wkOpt('*' + k, 'Let the app pick ' + (k === 't' ? 'a toy' : 'something to do') + ': ' + treatName(pickAs(state, W.mon, '*' + k))))).join('') +
+    ['f', 't', 'o'].map(k => '<optgroup label="' + TREAT_KINDS[k] + '">' + POOL[k].map(x => wkOpt(x.id, x.name)).join('') + '</optgroup>').join('') +
+    '<option value="*own"' + (own ? ' selected' : '') + '>Something else: type it in</option></select></label>' +
+    (own ? '<label class="field" for="wkOwn">Your own surprise<input id="wkOwn" type="text" maxlength="30" autocomplete="off" placeholder="For example: A trip to the zoo" value="' + esc(ownTreat(chosen) ? chosen.slice(2) : '') + '"' + (earned ? ' disabled' : '') + '></label>' : '') +
+    '<p class="hint">' + (earned ? 'This week’s surprise has been earned, so it stays as it is.' : 'It is the same for every child this week, and it stays hidden from them until the boxes are full.') + '</p>' +
+    '<label class="check" for="mixToy"><input id="mixToy" type="checkbox"' + (mix.indexOf('t') > 0 ? ' checked' : '') + '>The app picks a toy every third week</label>' +
+    '<label class="check" for="mixDo"><input id="mixDo" type="checkbox"' + (mix.indexOf('o') > 0 ? ' checked' : '') + '>The app picks something to do every sixth week</label>' +
+    '<p class="hint" id="mixHint">Left alone, the app picks a food, a different one each week.' + soon('t', 'This week is a toy week.', 'The next toy week starts on ') + soon('o', 'This week is a week with something to do.', 'The next week with something to do starts on ') + '</p>' +
+    (owe.length ? '<p class="owehead">Surprises earned</p>' + owe.map(o => '<div class="owe' + (o.w.g ? ' given' : '') + '"><span><b>' + esc(o.x.name) + '</b>: ' + esc(treatName(o.w.t)) + ', week of ' + dayLabel(o.w.k) + (o.w.g ? '. Given.' : '') + '</span>' +
       '<button type="button" class="plain" data-given="' + o.w.k + '" data-pid="' + o.x.id + '"' + (o.w.g ? ' data-undo="1">Undo' : '>Mark as given') + '</button></div>').join('') : '') + '</section>';
 
   h += '<section><h2>Last 7 days</h2><div class="week">' + days.map(d => '<div class="wd' + (d.today ? ' today' : '') + '"><span class="wl">' + d.w + '</span><span class="wc' + (d.r >= GOAL ? ' full' : d.q > 0 ? ' some' : '') + '">' + (d.r || '') + '</span></div>').join('') + '</div>' +
@@ -4110,7 +4342,8 @@ function renderMom(){
 
   $('#momBody').innerHTML = h;
 }
-function openMom(){ renderMom(); show('mom'); pullSoon(); }
+let momOwn = false; // "Something else" is chosen for the surprise, and nothing has been typed yet
+function openMom(){ momOwn = false; renderMom(); show('mom'); pullSoon(); }
 
 /* ---------- wiring ---------- */
 function paint(){
@@ -4165,7 +4398,7 @@ function wire(){
     const R = pzRun; if (!R || screen !== 'pz') return;
     if (R.g === 'maze'){ mazeTap(e); return; }
     const b = e.target.closest('button'); if (!b) return;
-    if (R.g === 'pairs') pairsTap(+b.dataset.i); else if (R.g === 'slide') slideGo(+b.dataset.v); else sudokuPick(+b.dataset.i);
+    if (R.h) huntTap(+b.dataset.v, b); else if (R.g === 'pairs') pairsTap(+b.dataset.i); else if (R.g === 'slide') slideGo(+b.dataset.v); else sudokuPick(+b.dataset.i);
   });
   $('#pzPad').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !pzRun) return; if (b.dataset.dir) mazeGo(+b.dataset.dir); else if (b.dataset.v) sudokuPut(+b.dataset.v); });
   $('#pzBoard').addEventListener('touchstart', e => { const t = e.touches[0]; pzSwipe = pzRun && pzRun.g === 'maze' && t ? {x:t.clientX, y:t.clientY} : null; }, {passive:true});
@@ -4178,6 +4411,7 @@ function wire(){
   }, {passive:true});
   document.addEventListener('keydown', e => { if (screen !== 'pz' || !pzRun || pzRun.g !== 'maze') return; const d = {ArrowUp:0, ArrowRight:1, ArrowDown:2, ArrowLeft:3}[e.key]; if (d !== undefined){ e.preventDefault(); mazeGo(d); } });
   window.addEventListener('resize', pzFit);
+  document.addEventListener('visibilitychange', huntPause);
   $('#bookGo').addEventListener('click', openBook);
   $('#bookBack').addEventListener('click', goHome);
   $('#raceBack').addEventListener('click', goHome);
@@ -4227,7 +4461,14 @@ function wire(){
     } else if (t.id === 'gradeSel'){ commit({t:'grade', p:P.id, grade:+t.value, gy:schoolYear()}); renderMom(); }
     else if (t.id === 'kindSel'){ commit({t:'kind', p:P.id, kind:t.value}); renderMom(); }
     else if (t.id === 'wkDays'){ commit({t:'wdays', p:P.id, n:+t.value, day:dayKey()}); renderMom(); }
-    else if (t.id === 'wkTreat'){ commit({t:'wpick', k:keyOfNum(mondayOf(dayKey())), treat:t.value}); renderMom(); }
+    else if (t.id === 'wkTreat'){
+      if (t.value === '*own'){ momOwn = true; renderMom(); const box = $('#wkOwn'); if (box) box.focus(); } // nothing changes until words are typed
+      else { momOwn = false; commit({t:'wpick', k:keyOfNum(mondayOf(dayKey())), treat:t.value}); renderMom(); }
+    } else if (t.id === 'wkOwn'){
+      const words = t.value.replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 30).trim();
+      if (words){ momOwn = false; commit({t:'wpick', k:keyOfNum(mondayOf(dayKey())), treat:'x:' + words.charAt(0).toUpperCase() + words.slice(1)}); }
+      renderMom();
+    } else if (t.id === 'mixToy' || t.id === 'mixDo'){ commit({t:'wmix', mix:'f' + ($('#mixToy').checked ? 't' : '') + ($('#mixDo').checked ? 'o' : '')}); renderMom(); }
     else if (t.id === 'pwChk'){ commit({t:'pw', p:P.id, h:t.checked ? '' : '-'}); if (unlocked === P.id) unlocked = ''; renderMom(); }
     else if (t.id === 'engChk'){
       engOn = t.checked; try { localStorage.setItem(ENG_KEY, engOn ? '1' : '0'); } catch (e){}
